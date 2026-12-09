@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1f33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Procedures">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Procedure Trainer</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#14202e;--mut:#5b6b7c;--line:#dde3ea;--navy:#0b1f33;--teal:#0d9488;--good:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:80px}
+header{background:var(--navy);color:#fff;padding:14px 16px calc(12px);padding-top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header svg{width:30px;height:30px}header b{font-size:18px}header small{display:block;opacity:.7;font-size:12px}
+#main{max-width:720px;margin:0 auto;padding:14px}
+h1{font-size:22px;margin:4px 0 6px}h2{font-size:18px;margin:22px 0 10px}h3{font-size:16px;margin:18px 0 8px}
+.hero{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:linear-gradient(135deg,#0b1f33,#0d9488);color:#fff;border-radius:16px;padding:16px 12px;text-align:center}
+.big{font-size:28px;font-weight:800}.sub{font-size:12px;opacity:.85}
+.bar{height:8px;background:var(--line);border-radius:9px;margin:10px 0 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.pcard{display:grid;grid-template-columns:1fr auto;gap:2px 8px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:12px 14px;margin:0 0 8px;font:inherit;color:inherit;cursor:pointer}
+.pcard .pt{font-weight:700}.pcard .pr{grid-column:1;font-size:13px;color:var(--mut)}.pcard .st{grid-row:1/3;grid-column:2;align-self:center;color:#f59e0b;font-size:18px}
+.cathead{font-weight:800;color:var(--c);margin:16px 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.game{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:14px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:110px}
+.game b{display:block;font-size:16px;margin-bottom:4px}.game span{font-size:13px;color:var(--mut)}
+.phead{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:14px;padding:14px}
+.pcat{font-size:12px;font-weight:800;color:var(--c);text-transform:uppercase}.ref{font-size:14px;color:var(--mut)}.phead .st{color:#f59e0b;margin-top:4px}
+.trig{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:12px 14px;margin:12px 0}.trig b{display:block;font-size:12px;text-transform:uppercase;color:#c2410c}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 48px;margin-bottom:8px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:10px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips i{font-style:normal;font-size:12px;padding:2px 8px;border-radius:20px}
+.who{background:#e0f2fe;color:#075985}.form{background:#fef3c7;color:#92400e;font-weight:700}
+.ft{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}.ft td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.trick{background:#f3e8ff;border-left:5px solid #7c3aed;border-radius:10px;padding:10px 12px;margin:14px 0}.trick b{display:block;font-size:12px;text-transform:uppercase;color:#6d28d9}
+.traps{padding-left:20px}.traps li{margin-bottom:6px}
+.ans{background:#ecfdf5;border-left:5px solid var(--good);border-radius:10px;padding:10px 12px;margin:14px 0}.ans b{display:block;font-size:12px;text-transform:uppercase;color:var(--good)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.btn{flex:1;min-width:120px;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;cursor:pointer}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.mhead{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.mhead>div{flex:1}.stg{font-size:13px;color:var(--mut)}.x{border:0;background:#eef2f6;border-radius:10px;width:36px;height:36px;font-size:16px;cursor:pointer}.err{font-weight:700}
+.hint{color:var(--mut);font-size:14px}
+.built{padding-left:24px;margin:8px 0}.built li{background:#ecfdf5;border-radius:8px;padding:6px 8px;margin-bottom:6px}.built li.ph{background:#fff;border:2px dashed var(--line);color:var(--mut)}
+.pool{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.chip{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;color:inherit;cursor:pointer}
+.shake{animation:sh .35s;border-color:var(--bad)!important;background:#fee2e2!important}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;font-size:17px}
+.ctx{display:block;font-size:12px;font-weight:800;color:var(--teal);text-transform:uppercase;margin-bottom:4px}
+.stepq{background:#f1f5f9;border-radius:8px;padding:8px 10px;margin-top:8px;font-weight:600}
+.qn{font-size:13px;color:var(--mut);margin-top:10px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;font:inherit;color:inherit;cursor:pointer}
+.opt.good{border-color:var(--good);background:#dcfce7}.opt.bad{border-color:var(--bad);background:#fee2e2}
+.why{border-radius:12px;padding:12px;margin-top:10px}.why.g{background:#dcfce7}.why.b{background:#fee2e2}
+.result{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}.stars{font-size:40px;color:#f59e0b}
+.score{text-align:right;font-weight:800;margin:6px 4px}
+.tabs{display:flex;gap:6px;margin:8px 0}.tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;cursor:pointer}.tabs .on{background:var(--navy);color:#fff}
+.flash{background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:230px;padding:18px;cursor:pointer;display:flex;flex-direction:column;justify-content:center}
+.ff{font-size:24px;font-weight:800;text-align:center}.ff small{display:block;font-size:13px;color:var(--mut);font-weight:400;margin-top:10px}.fn{font-size:12px;color:var(--mut)}.fb b{font-size:20px}
+.match{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}.match>div{display:flex;flex-direction:column;gap:8px}
+.mb{background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:14px;text-align:left;cursor:pointer}.mb.sel{border-color:var(--navy);background:#e0f2fe}.mb.ok{border-color:var(--good);background:#dcfce7;opacity:.7}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.nav button{flex:1;border:0;background:none;padding:10px 0;font:inherit;font-size:12px;color:var(--mut);cursor:pointer}.nav button b{display:block;font-size:20px}.nav .on{color:var(--navy);font-weight:800}
+.foot{color:var(--mut);font-size:12px;text-align:center}
+</style></head><body>
+<header><svg viewBox="0 0 64 64"><g transform="rotate(45 32 32)" fill="#fff"><path d="M32 4c2 0 3 2 3 5v16l20 12v5l-20-6v12l6 5v4l-9-3-9 3v-4l6-5V36L9 42v-5l20-12V9c0-3 1-5 3-5z"/></g></svg>
+<div><b>Procedure Trainer</b><small>B1L-Cabin · Base certifying staff</small></div></header>
+<main id="main"></main>
+<nav class="nav"><button data-go="home"><b>🏠</b>Home</button><button data-go="lib"><b>📋</b>Procedures</button><button data-go="sim"><b>🛫</b>Simulator</button><button data-go="board"><b>📚</b>Board 20</button><button data-go="exam"><b>🎓</b>Mock</button></nav>
+<script>
+// Procedure data. Each step: [text, who, form]. dec: [question, answer, "wrong1|wrong2|wrong3", why]
+const CATS=[
+ ["def","Defects & Deferrals","#0d9488"],
+ ["crs","Tech Log & CRS","#2563eb"],
+ ["parts","Parts & Tools","#d97706"],
+ ["safe","Reporting & Safety","#dc2626"],
+ ["docs","Documents & Approvals","#7c3aed"]
+];
+const PROCS=[
+{id:"mel",cat:"def",t:"Defer a defect under the MEL",ref:"CAP 1.1.1.4.5, CAP 1.1.2",
+ trig:"Doha transit. Pilot writes \"PACK 1 FAULT\". The MEL allows dispatch.",
+ steps:[["Check the MEL item, category, conditions and preamble","CS",""],
+  ["Call MOCC to confirm the defect can be deferred under the MEL / CDL","CS + MOCC",""],
+  ["MOCC gives the MEL Control Number","MOCC",""],
+  ["Tech log: MEL ref, 4-digit ATA, MEL / CDL / NEF in the DEFERRAL block, mark MDD, sign the CRS","CS","TLP"],
+  ["Record it on the Deferral Index / Clearance Sheet with the expiry date or FH / FC limit","CS","QTR/PLN/056"],
+  ["Remove the yellow coupon and put it in the RED pouch","CS",""],
+  ["(O) or (M) procedure? Enter it on the Notice to Flight and Maintenance Crew","CS","QTR/PLN/066"],
+  ["Outstation: send scans of the TLP and CLP to MOCC before departure","CS",""]],
+ forms:[["QTR/PLN/056","Deferral Index / Clearance Sheet"],["QTR/PLN/066","Notice to Flight and Maintenance Crew"]],
+ traps:["Never release before MOCC confirms the deferral and gives the MEL Control Number.","Station without AMOS: MOCC also gives the AMOS work order number for the ACTION block (CAP 1.1.1.4.5 E).","MEL and CDL coupons go in the RED pouch. Other DDs go in the YELLOW pouch.","The deferral number is the TLP page number."],
+ trick:"MOCC first, pouch last. Repair intervals: B 3, C 10, D 120 days.",
+ board:"I check the MEL item and conditions, call MOCC to confirm and get the MEL Control Number, then write the MDD in the tech log and sign the CRS. I record it on QTR/PLN/056, put the coupon in the red pouch and add any (O) or (M) procedure to the Notice to Crew. Reference: CAP 1.1.1 and 1.1.2.",
+ dec:[["The MEL allows dispatch. Before you write the deferral you must:","Call MOCC for confirmation and the MEL Control Number","Ask the captain only|Write it and tell MOCC later|Raise a TOR","CAP 1.1.1: release only after MOCC confirms."],
+  ["Where does the MEL coupon go?","RED pouch","YELLOW pouch|Documents folder|Cabin log","Red = MEL / CDL. Yellow = DD."],
+  ["A Cat C MEL item must be fixed within:","10 calendar days","3 days|120 days|30 days","B 3, C 10, D 120 (CAP 1.1.2)."],
+  ["The MEL item has an (M) procedure. Where do you tell the crew?","Notice to Flight and Maintenance Crew QTR/PLN/066","Cabin log|An email|Nowhere, the MEL is enough","QTR/PLN/066."]]},
+
+{id:"clear",cat:"def",t:"Clear a deferred defect",ref:"CAP 1.1.1.4.5",
+ trig:"The part for an open MEL item arrives. You fit it and the test is good.",
+ steps:[["Rectify to the AMM / TSM, latest revision","CS",""],
+  ["Record all actions in DEFECT RESOLUTION and in the AMOS work order","CS","TLP"],
+  ["End with \"MEL / CDL / NEF / DD CLEARED AND AMOS NO XXXXXXX WORKORDER CLOSED\"","CS","TLP"],
+  ["Sign the CRS","CS",""],
+  ["Sign and date the clearance column on the Deferral Index","CS","QTR/PLN/056"],
+  ["Remove the deferral coupon from the pouch and discard it","CS",""],
+  ["Strike the Notice to Crew entry with one diagonal line and sign","CS","QTR/PLN/066"]],
+ forms:[["QTR/PLN/056","Deferral Index / Clearance Sheet"],["QTR/PLN/066","Notice to Flight and Maintenance Crew"]],
+ traps:["Not cleared? End the entry with \"... REMAINS OPEN\".","Forgetting the index sheet and the Notice to Crew are common mistakes."],
+ trick:"Fix, Write, Close, Sign, then clean up: Index, Coupon, Notice.",
+ board:"I rectify to approved data, record it in defect resolution ending with \"CLEARED AND AMOS NO ... WORKORDER CLOSED\", sign the CRS, clear the index sheet QTR/PLN/056, discard the coupon and strike the Notice to Crew entry. CAP 1.1.1.",
+ dec:[["The repair attempt failed. The entry must end with:","MEL / CDL / NEF / DD REMAINS OPEN","CLEARED|NIL DEFECTS|TRANSFERRED TO TECH LOG","CAP 1.1.1.4.5."],
+  ["After clearing, the old coupon is:","Removed from the pouch and discarded","Kept in the red pouch|Sent to MOCC|Stapled to the TLP",""],
+  ["How do you cancel the Notice to Crew entry?","One diagonal line and sign","Erase it|Tear the page out|Two lines and VOID",""]]},
+
+{id:"rie",cat:"def",t:"MEL Repair Interval Extension (RIE)",ref:"CAP 1.1.2",
+ trig:"A Cat C MEL item expires tomorrow. The part arrives in 3 days.",
+ steps:[["Tell MOCC the part will not arrive before expiry","CS",""],
+  ["MOCC starts a one-time RIE at least 24 hours before expiry (Cat B and C only)","MOCC",""],
+  ["MOCC coordinates with Supply Chain, Planning, MOCC Manager and Flight Ops","MOCC",""],
+  ["MOCC sends a unique RIE number to line maintenance","MOCC",""],
+  ["Tech log: \"remain operational IAW MEL ... extension authority no.\"; add the extension number to QTR/PLN/056","CS","QTR/PLN/056"],
+  ["Add the Notice to Crew and brief the pilot","CS","QTR/PLN/066"]],
+ forms:[["QTR/PLN/056","Deferral Index (extension number)"],["QTR/PLN/066","Notice to Crew"]],
+ traps:["Cat A or a second extension needs QCAA approval.","Running out of time with no extension = TOR.","RIE records kept 36 months."],
+ trick:"One time, 24 hours before, B and C only.",
+ board:"MOCC can grant a one-time RIE for Cat B or C, started 24 hours before expiry. Cat A or a second extension needs QCAA. I record the extension number in the tech log and on QTR/PLN/056. CAP 1.1.2.",
+ dec:[["Which MEL categories can get a company RIE?","B and C only","A only|All categories|D only","CAP 1.1.2."],
+  ["A second extension is needed. Who approves?","The QCAA","MOCC again|The captain|Engineering",""],
+  ["When does MOCC start the RIE?","At least 24 hours before expiry","After expiry|1 hour before|7 days before",""]]},
+
+{id:"adom",cat:"def",t:"Dispatch outside the MEL limits",ref:"CAP 1.1.5",
+ trig:"AOG. The MEL interval is finished even after the one-time extension. No part.",
+ steps:[["Confirm dispatch is not possible under the MEL","MOCC",""],
+  ["MOCC / Engineering ask Airbus or Boeing for concurrence (technical query in AMOS)","MOCC + Eng",""],
+  ["The manufacturer issues an ADOM / NTO for this aircraft, condition and time","OEM",""],
+  ["MOCC fills QTR/FO/899 and sends it with the ADOM / NTO to Flight Ops","MOCC","QTR/FO/899"],
+  ["The Chief Flight Operations and CAMO Officer (QCAA authorised) approves","CFCO",""],
+  ["MOCC sends the approval to the maintenance organisation","MOCC",""],
+  ["CS puts a copy of QTR/FO/899 in the TLP and raises a Notice to Crew","CS","QTR/PLN/066"],
+  ["VP Regulatory Affairs informs the QCAA within 5 days","VP-RA",""]],
+ forms:[["QTR/FO/899","Dispatch outside MEL approval"],["QTR/PLN/066","Notice to Crew: operating beyond MEL interval"]],
+ traps:["The aircraft can never operate beyond the ADOM / NTO limits.","Approved ADOM / NTO documents are archived in FLYdocs."],
+ trick:"ADOM from the maker, 899 from MOCC, 5 days to tell the QCAA.",
+ board:"Only in AOG, the manufacturer issues an ADOM / NTO, MOCC raises QTR/FO/899 and the CFCO approves. I place a copy in the TLP and raise a Notice to Crew. VP Regulatory Affairs informs the QCAA within 5 days. CAP 1.1.5.",
+ dec:[["Which form carries the dispatch-outside-MEL approval?","QTR/FO/899","QTR/PLN/066|QTR/QA/032|QTR/MNT/584",""],
+  ["Who informs the QCAA, and when?","VP Regulatory Affairs within 5 days","MOCC within 72 hours|The captain before flight|Nobody",""],
+  ["Who issues the ADOM / NTO?","Airbus or Boeing","MOCC|The QCAA|Qatar Airways Engineering",""]]},
+
+{id:"cdd",cat:"def",t:"Defer a cabin defect (CDD)",ref:"CAP 1.1.3.3.4",
+ trig:"Doha transit. Cabin log: \"Reading light 23A inoperative\". No spare now.",
+ steps:[["Read the cabin log entry at the transit check","CS",""],
+  ["Check: not airworthiness, not Appendix 1, not MEL related","CS",""],
+  ["Enter the defect on the CDD Record","CS","QTR/PLN/068"],
+  ["CDD number = current cabin log sheet serial number + defect number","CS",""],
+  ["Record it in full on both the cabin log sheet and the CDD Record","CS","QTR/PLN/065"],
+  ["Important for the crew? Add it to the Notice to Cabin Crew","CS","QTR/PLN/067"],
+  ["Clear or defer all cabin entries before you sign the CRS","CS",""]],
+ forms:[["QTR/PLN/065","Cabin Discrepancy Log"],["QTR/PLN/067","Notice to Cabin Crew"],["QTR/PLN/068","CDD Record"]],
+ traps:["Appendix 1 or MEL items cannot be a CDD: they go to the tech log.","A cabin log signature is not a CRS."],
+ trick:"Not airworthy, not Appendix 1, not MEL = CDD on 068.",
+ board:"If the defect is not airworthiness, not Appendix 1 and not MEL related, I defer it on the CDD Record QTR/PLN/068, numbered sheet serial plus defect number, recorded in full on both sheets, and add it to QTR/PLN/067 if the crew needs to know. CAP 1.1.3.3.4.",
+ dec:[["\"Reading light 23A inoperative\" with no spare. Where do you defer it?","CDD Record QTR/PLN/068","Tech log as an MDD|Notice to Cabin Crew only|ADBC","CAP 1.1.3.3.4."],
+  ["The CDD number is:","Cabin log sheet serial number + defect number","The MEL control number|The TLP page|A MOCC number",""],
+  ["\"Life jacket missing 14A\". Can it be a CDD?","No, it is Appendix 1: transfer to the tech log","Yes, on QTR/PLN/068|Yes, on the Notice to Cabin Crew|No, ignore it",""]]},
+
+{id:"cddclr",cat:"def",t:"Clear a cabin deferred defect",ref:"CAP 1.1.3.3.4",
+ trig:"A spare reading light arrives for a CDD raised earlier.",
+ steps:[["Do the work (component change goes in the Aircraft Technical Log)","CS",""],
+  ["Write the clearance on the current cabin log sheet","CS","QTR/PLN/065"],
+  ["Cross-refer it in the CDD Record","CS","QTR/PLN/068"],
+  ["Record the clearance in full on both sheets","CS",""],
+  ["When the CDD sheet is full and all defects are closed, remove and discard it","CS",""]],
+ forms:[["QTR/PLN/065","Cabin Discrepancy Log"],["QTR/PLN/068","CDD Record"]],
+ traps:["A part change must also be recorded in the tech log."],
+ trick:"Clear it twice: cabin log and CDD Record.",
+ board:"I do the work, write the clearance on the current cabin log sheet, cross-refer it in the CDD Record and record it in full on both. CAP 1.1.3.3.4.",
+ dec:[["The fix needs a component change. Where is it recorded?","In the Aircraft Technical Log","Only in the cabin log|On a sticky note|Nowhere",""],
+  ["When can a CDD Record sheet be discarded?","When it is full and all its defects are closed","Every C-check|After 30 days|Never",""]]},
+
+{id:"app1",cat:"def",t:"Appendix 1 cabin defect",ref:"CAP 1.1.3.4 Appx 1, LSM 3.4",
+ trig:"Transit check. Cabin log: \"PA inoperative in zone C\".",
+ steps:[["Read the cabin log at the transit check","CS",""],
+  ["Check if it is an Appendix 1 item (32 items) or MEL related","CS",""],
+  ["Check the Commander wrote \"TRANSFERRED TO AIRCRAFT TECH. LOG\"","CS",""],
+  ["If not transferred, transfer it to the tech log yourself","CS","TLP"],
+  ["Clear it, or defer it under the MEL, in the tech log with a CRS","CS",""]],
+ forms:[["QTR/PLN/065","Cabin Discrepancy Log"]],
+ traps:["The cabin log is not a CRS. Appendix 1 items always end in the tech log."],
+ trick:"Appendix 1 = 32 items that must jump to the tech log.",
+ board:"Appendix 1 cabin defects must be transferred to the tech log, marked TRANSFERRED TO AIRCRAFT TECH. LOG, and cleared or deferred there with a CRS. CAP 1.1.3.4 Appendix 1.",
+ dec:[["How many items are on Appendix 1?","32","10|20|50",""],
+  ["Who normally transfers cabin defects to the tech log in flight?","The Commander","The purser|MOCC|Stores",""],
+  ["Who must make sure Appendix 1 defects are cleared or deferred at transit?","The staff certifying the transit check","The cabin crew|The planner|Stores","LSM 3.4.2."]]},
+
+{id:"tlb",cat:"crs",t:"Write a tech log entry",ref:"CAP 1.1.1.4.4 / 1.1.1.4.5",
+ trig:"You fix a pilot-reported defect and must record it.",
+ steps:[["Write in BLOCK LETTERS, blue or black ballpoint","CS",""],
+  ["Tick MAREP and enter your staff number (pilot defects are PIREP)","CS",""],
+  ["One defect per ITEM number; resolution uses the same ITEM number","CS",""],
+  ["Give the TSM / FIM / AMM reference with revision (month / year)","CS",""],
+  ["Parts: IPC reference; record them in the P/N ON-OFF table","CS",""],
+  ["CDCCL disturbed? Write \"CDCCL requirements fulfilled\"; add the 4-digit ATA","CS",""],
+  ["Sign the CRS with your authorisation","CS",""]],
+ forms:[["TLP","Technical Log Page (4 copies)"]],
+ traps:["Two trades on one defect: the one who did most of the work clears it; raise a new TLP for the other.","During a C-check the TLB stays in the Dock Planner's office."],
+ trick:"Copies: White, Yellow, Blue, White = Records, Deferral, Station, Stays.",
+ board:"I write in block letters, tick MAREP, keep the same ITEM number, quote the approved data with revision, record parts in the P/N ON-OFF table and sign the CRS. CAP 1.1.1.",
+ dec:[["The yellow TLP copy is used for:","Deferrals","Station records|Technical Records|Stays in the book",""],
+  ["The blue TLP copy is:","The station copy, removed before flight","Kept by Tech Records 36 months|Used for deferrals|Thrown away",""],
+  ["How long are the white top copies kept?","At least 36 months","3 months|12 months|5 years",""],
+  ["TLB page continuation code for a C-check:","CCHK","CHK|ACHK|WCHK",""]]},
+
+{id:"void",cat:"crs",t:"Correct a tech log mistake",ref:"CAP 1.1.1.4.9",
+ trig:"You wrote a wrong entry in the tech log.",
+ steps:[["Never erase or delete the entry","CS",""],
+  ["Draw two diagonal lines across the defect and action columns","CS",""],
+  ["Write VOID between the lines so it stays readable","CS",""],
+  ["Add your initials and approval number (no CRS needed)","CS",""]],
+ forms:[],
+ traps:["A small word error: one horizontal line, correction above, initials.","A whole page: two diagonal lines across the page and VOID."],
+ trick:"Two lines, VOID, initials. Never erase.",
+ board:"I draw two diagonal lines, write VOID, add my initials and approval number. No CRS is needed for a void entry. CAP 1.1.1.4.9.",
+ dec:[["Does a VOID entry need a CRS?","No","Yes|Only at Doha|Only for MEL items",""],
+  ["You wrote one wrong word. You:","Draw one line through it, write the correction above and initial","Use correction fluid|VOID the whole page|Tear the page",""]]},
+
+{id:"crs8",cat:"crs",t:"Before you sign the CRS",ref:"TPM 2.2.4, TPM 3.2.14, MOE 2.16",
+ trig:"The job is finished. Check everything before you sign.",
+ steps:[["Work done to approved maintenance data, latest revision","CS",""],
+  ["Approved parts from Stores with a serviceable label","CS",""],
+  ["Serviceable, calibrated tools and test equipment","CS",""],
+  ["Work done in a controlled environment","CS",""],
+  ["Task cards signed step by step","CS",""],
+  ["Date and time of the maintenance recorded","CS",""],
+  ["AMO approval number recorded","CS",""],
+  ["Your authorisation number recorded","CS",""]],
+ forms:[],
+ traps:["Sign only for work you did or supervised, inside your scope (TPM 3.2.14).","All cabin log entries cleared or deferred first."],
+ trick:"Data, Parts, Tools, Place, Cards, Date, AMO, Me.",
+ board:"Before I sign I confirm approved data, approved parts, calibrated tools, a controlled environment, task cards signed, date, AMO approval and my authorisation number. I certify only what I did or supervised. TPM 3.2.14.",
+ dec:[["You may certify work:","That you personally did or supervised, inside your scope","Done by anyone on shift|Approved by phone|Outside scope if urgent","TPM 3.2.14."],
+  ["Which AMO approval number does a base CRS use?","QCAA/AMO/03","OT/002|EASA.145.0115|QTR/DOC/201",""]]},
+
+{id:"hmcrs",cat:"crs",t:"C-check release to service",ref:"TPM 2.2.8",
+ trig:"End of a C-check. The aircraft must be released.",
+ steps:[["All tasks E-signed in the M&E system by authorised staff","All",""],
+  ["B1-Cabin completes the cabin acceptance form","B1-Cabin","QTR/MNT/631"],
+  ["B1 / B2 complete the aircraft systems acceptance form","B1 / B2","QTR/MNT/632"],
+  ["HM Release to Service completed with SMBM written consent","SMBM","QTR/MNT/745"],
+  ["Cat C checks: no overdue DD, tools returned, ADs done, CMTs reviewed, tech log correct","Cat C",""],
+  ["Cat C does the final walkaround","Cat C",""],
+  ["Cat C E-signs one CRS with QCAA/AMO/03","Cat C",""]],
+ forms:[["QTR/MNT/631","Post HM acceptance, cabin"],["QTR/MNT/632","Post HM acceptance, systems"],["QTR/MNT/745","HM Release to Service"],["QTR/MNT/584","CRS when M&E system is down"]],
+ traps:["QTR/MNT/584 only if the M&E system is down."],
+ trick:"631 cabin, 632 systems, 745 release, Cat C signs.",
+ board:"After a C-check, I complete QTR/MNT/631 for the cabin, QTR/MNT/745 is done with SMBM consent, and Category C E-signs one CRS in the M&E system under QCAA/AMO/03. QTR/MNT/584 only if the system is down. TPM 2.2.8.",
+ dec:[["As B1-Cabin, which form do you complete after a C-check?","QTR/MNT/631","QTR/MNT/632|QTR/MNT/584|QTR/MNT/706",""],
+  ["Who signs the final C-check CRS?","Category C certifying staff","B1-Cabin|The planner|The SMBM",""],
+  ["The M&E system is down. The CRS is issued on:","QTR/MNT/584","QTR/MNT/745|QTR/MNT/631|Plain paper",""]]},
+
+{id:"handover",cat:"crs",t:"Shift / task handover",ref:"TPM 2.3.5, MOE 2.26",
+ trig:"Your shift ends. The job is not finished.",
+ steps:[["Stop at a safe stage","CS",""],
+  ["Record the work up to the stage reached","CS",""],
+  ["Sign for the work completed","CS",""],
+  ["Make an open entry in the handover for the remaining work","CS",""],
+  ["Report completion and any problems to the supervisor","CS",""],
+  ["Line / outstation: use the Shift / Task Handover Log","CS","QTR/MNT/706"]],
+ forms:[["QTR/MNT/706","Shift / Task Handover Log"]],
+ traps:["The SMBM reviews base handover reports daily.","Never leave work unrecorded at shift change."],
+ trick:"Stop, Sign, Open, Tell.",
+ board:"I record the work to the stage reached, sign what is done, make an open entry for the rest and tell the supervisor, so the next shift can finish and a CRS can be issued. TPM 2.3.5, form QTR/MNT/706.",
+ dec:[["The open entry must allow:","The next shift to finish and a CRS to be issued","The supervisor to sign for you|The task to be closed|Nothing",""],
+  ["Line handover form:","QTR/MNT/706","QTR/MNT/631|QTR/QA/011|QTR/MNT/072",""]]},
+
+{id:"rob",cat:"parts",t:"Robbery (AOG)",ref:"TPM 2.5.3",
+ trig:"The aircraft is AOG. The part is not in Stores.",
+ steps:[["E-AMR shows the part NOTSTK / N/LSTK; all supply sources checked","CS + Stores",""],
+  ["MOCC Duty Manager authorises the robbery","MOCC",""],
+  ["Engineering (Component Configuration) confirms interchangeability","Eng",""],
+  ["Choose the donor: bonded store, workshop, C-check, A-check, standby aircraft","CS",""],
+  ["Have the E-AMR copy, approved data and MOCC approval in hand","CS",""],
+  ["Inspect, remove the part and fit blanking caps","CS",""],
+  ["Fit 2 robbery labels: where removed, and captain's side stick (or work package)","CS","QTR/MNT/007"],
+  ["TLP entry; NRC if the donor is in a check","CS","TLP"],
+  ["Fit to the receiver; upload labels and photos to SharePoint","CS",""]],
+ forms:[["QTR/MNT/007","Robbery label (2)"],["QTR/MNT/011","Internal Release Form"],["QTR/MAT/015","Credit Note"],["QTR/MAT/038","U/S label (from higher assembly)"]],
+ traps:["Flight data recorder: only after data transfer.","Accident aircraft: only after investigation clearance.","First hot spare engine / APU: only in AOG after all sourcing fails.","Life-limited parts: check with Planning / Configuration."],
+ trick:"B-W-C-A-S: Bonded, Workshop, C-check, A-check, Standby.",
+ board:"Robbery is only for AOG, when the part is not in stock and MOCC approves. I rob in the order bonded store, workshop, C-check, A-check, standby, fit two robbery labels QTR/MNT/007, make the TLP entry and an NRC if in a check. TPM 2.5.3.",
+ dec:[["Who authorises an unplanned robbery?","MOCC Duty Manager","The captain|Stores|The SMBM",""],
+  ["First choice of donor?","Spare assembly in the bonded store","Standby aircraft|Aircraft in A-check|Operational aircraft",""],
+  ["How many robbery labels?","2 (QTR/MNT/007)","1|3|None",""],
+  ["Can you rob a flight data recorder?","Only after its data is transferred","Never|Yes, anytime|Only at outstations",""]]},
+
+{id:"hold",cat:"parts",t:"Component hold",ref:"TPM 2.6.5",
+ trig:"You replaced a part during troubleshooting but the fault is not confirmed.",
+ steps:[["Fill a Hold label; do NOT sign it","CS","QTR/MNT/008"],
+  ["Use ESD caps / bags if needed and give it to Stores","CS",""],
+  ["Stores list it and email MOCC by 08:00","Stores",""],
+  ["MOCC FSE decides serviceable or unserviceable within 4 days or 8 sectors","MOCC FSE",""],
+  ["Serviceable: credit note + serviceable label. U/S: label signed, sent for repair","Stores",""]],
+ forms:[["QTR/MNT/008","Hold label"]],
+ traps:["The hold label is not signed by the CS.","Purpose: fewer No Fault Found (NFF) repairs."],
+ trick:"Hold, don't sign. 4 days or 8 sectors.",
+ board:"If I am not sure a removed part is faulty, I fit an unsigned Hold label QTR/MNT/008 and give it to Stores. MOCC FSE decides within 4 days or 8 sectors. TPM 2.6.5.",
+ dec:[["Hold label form:","QTR/MNT/008","QTR/MNT/007|QTR/MAT/038|QTR/MAT/049",""],
+  ["Do you sign the hold label?","No","Yes|Only at Doha|Only for engines",""],
+  ["Who decides if the held part is serviceable?","MOCC FSE","Stores|The CS who removed it|The QCAA",""]]},
+
+{id:"tool",cat:"parts",t:"Lost tool",ref:"Tool control procedure",
+ trig:"After the job, a torque wrench is missing.",
+ steps:[["Inform the shift manager or deputy","CS",""],
+  ["Inform the duty storekeeper","CS",""],
+  ["Search the aircraft","Team",""],
+  ["Shift manager does a safety risk assessment before release","Shift manager",""],
+  ["Record it on the lost or damaged tool report","CS","QTR/MAT/049"]],
+ forms:[["QTR/MAT/049","Lost or damaged tool"]],
+ traps:["A lost tool is possible FOD: no release until assessed."],
+ trick:"Tell, Tell, Search, Assess, 049.",
+ board:"I tell the shift manager and storekeeper, we search the aircraft, the shift manager does a risk assessment before release, and I record it on QTR/MAT/049.",
+ dec:[["Lost tool form:","QTR/MAT/049","QTR/MAT/038|QTR/QA/032|QTR/MNT/008",""],
+  ["Who decides release after a lost tool?","Shift manager after a safety risk assessment","Nobody, just release|The captain|Stores",""]]},
+
+{id:"cmt",cat:"parts",t:"Critical Maintenance Task",ref:"TPM 2.3.12, MOE 2.23",
+ trig:"Both pressure controllers must be replaced on the same aircraft.",
+ steps:[["Identify it as a critical / identical task on more than one system","CS",""],
+  ["Stagger the tasks if possible","Planning",""],
+  ["If not, give them to different teams","Supervisor",""],
+  ["If one team must do both, add an independent inspection","CS",""],
+  ["Independent inspection within 24 hours by someone not involved","Inspector",""],
+  ["Sign the CRS after a good inspection","CS",""]],
+ forms:[],
+ traps:["Engineering Documents must show space for both certifying staff to sign."],
+ trick:"Stagger, Split, Inspect.",
+ board:"For identical critical tasks I stagger them, split them between teams, or add an independent inspection within 24 hours. TPM 2.3.12.",
+ dec:[["First choice for identical critical tasks?","Stagger them","Same team, faster|Skip the inspection|Ask the captain",""],
+  ["Independent inspection must be done within:","24 hours","72 hours|7 days|Next C-check",""]]},
+
+{id:"tor",cat:"safe",t:"Occurrence report (TOR / MOR)",ref:"CAP 1.8, CAP 2.8.10, TPM 2.3.1",
+ trig:"A tug hits the aircraft door during pushback.",
+ steps:[["Make it safe; quarantine parts with an investigation label","CS",""],
+  ["Raise a TOR in AQD within 12 hours","CS",""],
+  ["Include who, what, where, when, how and evidence","CS",""],
+  ["Technical Safety reviews it; rejects it with a reason if outside the criteria","Tech Safety",""],
+  ["Meets MOR criteria: reported to the authority within 72 hours; VP-E told for OEM","Tech Safety",""],
+  ["Investigated by risk level; stored in AQD for 5 years","Tech Safety",""]],
+ forms:[["AQD","Aviation Quality Database (eReport)"]],
+ traps:["Staff may report an MOR directly if VP-C&S disagrees.","GOR = General Occurrence Report (CAP 2.8.10.3.3).","Reporting is non-punitive."],
+ trick:"12 to tell, 72 to the authority, 5 years in AQD.",
+ board:"I make it safe, quarantine parts and raise a TOR in AQD within 12 hours. If it meets the MOR criteria it goes to the authority within 72 hours. Reports stay in AQD 5 years. CAP 1.8 and 2.8.10.",
+ dec:[["TOR deadline?","12 hours","72 hours|24 hours|5 days",""],
+  ["MOR to the authority within:","72 hours","12 hours|7 days|30 days",""],
+  ["What does GOR mean?","General Occurrence Report","Ground Occurrence Report|General Operations Report|Government Occurrence Record",""],
+  ["Where are the MOR criteria?","CAP 2.11.1 Appx-01","CAP 1.9.1|TPM 3.2.14|CAP 1.11.5",""]]},
+
+{id:"risk",cat:"safe",t:"Risk assessment",ref:"Safety Procedures Manual 8.3",
+ trig:"A new hazard is found: oil on the hangar floor near the stairs.",
+ steps:[["Identify the hazard and its possible harm","Staff",""],
+  ["Rate likelihood 1 to 5 (5 Frequent)","Assessor",""],
+  ["Rate severity A to E (A Catastrophic)","Assessor",""],
+  ["Combine on the 5x5 matrix, e.g. 2A","Assessor",""],
+  ["Read the colour: Red stop, Yellow add controls, Green OK","Assessor",""],
+  ["Not acceptable: eliminate, mitigate or cancel (ALARP)","Manager",""],
+  ["Record it in QRISP; review significant risks yearly","Assessor",""]],
+ forms:[["QRISP","Risk record portal"]],
+ traps:["Hazard = what can harm. Risk = how likely x how bad.","Technical uses ARMS (TPM 3.6.1 Appx-01)."],
+ trick:"5 Frequent, A Catastrophic. Red stop, Yellow control, Green go.",
+ board:"Risk assessment is in the Safety Procedures Manual 8.3: likelihood 1 to 5 times severity A to E on the matrix, act on the colour, record in QRISP.",
+ dec:[["Likelihood 5 means:","Frequent","Extremely improbable|Catastrophic|Negligible",""],
+  ["Severity A means:","Catastrophic","Negligible|Frequent|Minor",""],
+  ["A red risk is:","Intolerable: mitigate or stop","Acceptable|Tolerable with controls|Not recorded",""]]},
+
+{id:"dent",cat:"safe",t:"New damage found (ADBC)",ref:"CAP 1.11.6",
+ trig:"During a walk-around you find a new dent on the fuselage.",
+ steps:[["Enter it in the tech log","CS","TLP"],
+  ["Inspect it to the SRM / AMM","CS",""],
+  ["Within limits: record size, limit and reference","CS",""],
+  ["Out of limits: repair, or Engineering approval (deviation / concession)","Eng",""],
+  ["Transfer it to the Aircraft Dent and Buckle Chart","CS","ADBC"]],
+ forms:[["ADBC","Aircraft Dent and Buckle Chart (Section 2 of folder)"]],
+ traps:["A new ADBC every 4A or C check."],
+ trick:"Log it, Measure it, Chart it.",
+ board:"I enter new damage in the tech log, inspect it to the SRM, record size, limit and reference, and transfer it to the ADBC.",
+ dec:[["New dent within SRM limits. Where does it end up?","On the ADBC after the tech log entry","Only in the cabin log|Nowhere|In a TOR only",""]]},
+
+{id:"doc1",cat:"docs",t:"Section 1 document missing",ref:"CAP 1.11.5.3.4",
+ trig:"Before departure, the ARC is not in the Aircraft Document Folder.",
+ steps:[["Inform MOCC about the discrepancy","CS",""],
+  ["Raise a TOR","CS",""],
+  ["Duty Manager places a CERTIFIED TRUE COPY from FLYdocs","Duty Manager",""],
+  ["MOCC emails the copy to Compliance and Safety; Regulatory Affairs gets a new original","MOCC",""],
+  ["Raise an ADD to replace the copy with the original","CS",""],
+  ["CAMO Planning issues a work package to place the original","CAMO Planning",""]],
+ forms:[["QTR/PLN/026","Aircraft Documents Folder Contents List"]],
+ traps:["Section 1 = 6 documents, checked before every departure.","Illegible Section 1 document: raise an ADD."],
+ trick:"6-5-3: every flight, Doha, weekly. Section 1 missing = MOCC + TOR + copy + ADD.",
+ board:"For a missing Section 1 document I inform MOCC and raise a TOR, a certified true copy from FLYdocs is placed, and I raise an ADD to replace it with the original. CAP 1.11.5.",
+ dec:[["How many Section 1 documents?","6","10|5|3",""],
+  ["Which is Section 1?","Radio Station Licence","Weight and Balance Report|Fuel Credit Card|BRAKE-OFF placard",""],
+  ["Who makes the certified true copy?","Line Maintenance Duty Shift Manager or MOCC Duty Manager","The captain|Stores|The QCAA",""]]},
+
+{id:"conc",cat:"docs",t:"Concession (company procedure)",ref:"QTR/QA/032",
+ trig:"The MRO system is down; work orders cannot be raised in it.",
+ steps:[["Fill the concession request: reason, risk, safe alternative, duration","Requester","QTR/QA/032"],
+  ["Section Manager checks it is needed","Section Mgr",""],
+  ["Department Head (VP / SVP) signs","VP / SVP",""],
+  ["C&S Engineer reviews; Manager C&S validates","C&S",""],
+  ["VP-C&S approves with a number and validity","VP-C&S",""],
+  ["Use it exactly as approved","All",""],
+  ["Close it with proof; keep it 5 years","Requester",""]],
+ forms:[["QTR/QA/032","Concession request"]],
+ traps:["Concession = company procedure. Deviation = approved data (needs Engineering / OEM)."],
+ trick:"Request, Manager, Head, C&S, VP-C&S, Use, Close.",
+ board:"A concession is a temporary relief from a company procedure, raised on QTR/QA/032 and approved by VP-C&S with a number and validity. A deviation from approved data needs Engineering and OEM approval.",
+ dec:[["Concession request form:","QTR/QA/032","QTR/QA/011|QTR/MAT/049|QTR/MNT/584",""],
+  ["Who gives final approval of a concession?","VP-C&S","Section Manager|The CS|MOCC",""]]},
+
+{id:"dev",cat:"docs",t:"Cannot follow the AMM (deviation)",ref:"Engineering Authorization (APN 63)",
+ trig:"The AMM rivet is not available and the aircraft is AOG.",
+ steps:[["Stop the job; do not improvise","CS",""],
+  ["Inform Engineering","CS",""],
+  ["Engineering gets OEM approval","Eng",""],
+  ["One EDE prepares the Engineering Authorization, another checks it","EDE",""],
+  ["Do the work exactly as per the EA","CS",""],
+  ["Close it before expiry","Eng / CS",""]],
+ forms:[],
+ traps:["Never deviate from approved data on your own."],
+ trick:"Stop, Ask, Approve, Follow.",
+ board:"I stop, inform Engineering, who get OEM approval and issue an Engineering Authorization, then I work exactly to it.",
+ dec:[["The AMM part is not available. You:","Stop and inform Engineering","Use a similar part|Ask the captain|Raise a concession",""]]},
+
+{id:"eo",cat:"docs",t:"Engineering Order / special request",ref:"CAP 1.9.1, CAP 1.9.7",
+ trig:"A cabin modification and a one-time troubleshooting job arrive for your aircraft.",
+ steps:[["Modification or inspection: Engineering Document (EO / ESWC) in AMOS APN 63","Eng","APN 63"],
+  ["Prepared by EDE / SDE / EM, checked, approved by ME, SME, VP-E","Eng",""],
+  ["One-time job on one aircraft: special request work order in APN 1418","EDE","APN 1418"],
+  ["Planning schedules; Supply Chain provides parts and tools","Planning",""],
+  ["Do the work step by step; record removed / installed P/N and S/N","CS",""],
+  ["FAL / CDCCL or independent inspection: both certifying staff sign","CS",""],
+  ["Technical Records archives the completed document","Tech Records",""]],
+ forms:[["APN 63","Engineering Documents"],["APN 1418","Special request work order"]],
+ traps:["Special request is NOT for SBs, fleet tasks, mods, making parts or deviations.","SVP-CAMO approval not needed for cabin configuration changes or IFE software loads."],
+ trick:"EO = Every mOdification (APN 63). Special request = one tail, one time (APN 1418).",
+ board:"Modifications and inspections come as Engineering Documents, EO or ESWC, under CAP 1.9.1 in APN 63. One-time jobs on one aircraft are special requests under CAP 1.9.7 in APN 1418.",
+ dec:[["Engineering Documents are issued in:","AMOS APN 63","APN 1418|APN 565|APN 869",""],
+  ["Making a part needs:","An approved engineering drawing (CAP 1.9.2)","A special request|A Technical Notice|A concession",""]]},
+
+{id:"ptf",cat:"docs",t:"Permit to Fly",ref:"CAME 4B",
+ trig:"An aircraft must fly to a repair shop with an invalid C of A.",
+ steps:[["ARS issues the permit on QCAA Form 20b (deactivated)","ARS","Form 20b"],
+  ["Engineering reviews the flight conditions and maintenance instructions","Eng",""],
+  ["Line Maintenance activates it","Line Mx","QTR/QA/036"],
+  ["B1 issues the Fitness for Flight","B1","QTR/QA/037"],
+  ["The aircraft flies; the permit is used once","Crew",""],
+  ["Original returned marked Activated; replaced within 72 hours","Line Mx",""]],
+ forms:[["QCAA Form 20b","Permit to Fly"],["QTR/QA/036","Activation"],["QTR/QA/037","Fitness for Flight"]],
+ traps:["Records kept 2 years."],
+ trick:"4B = Bye, one flight. 20b, 036, 037.",
+ board:"A Permit to Fly is issued by ARS on QCAA Form 20b, activated on QTR/QA/036 with Fitness for Flight QTR/QA/037, and used once. CAME Part 4B.",
+ dec:[["Fitness for Flight form:","QTR/QA/037","QTR/QA/036|QTR/QA/032|Form 20b",""]]}
+];
+
+// 20 board documents: [doc, where, what to say, trick]
+const BOARD=[
+ ["Qatar Aviation Law","Law 15 of 2002","Governs all civil aviation (15 chapters, 113 articles), amended by Law 15 of 2018. Law 16 of 2001 created the authority.","4 joins, 16 builds, 15 runs"],
+ ["QCARs","QCAR 1003/2006","Continuing airworthiness: Annex I Part M, II 145, III 66, IV 147, Vc CAMO.","1001 registers, 1002 designs, 1003 keeps it flying"],
+ ["MOE","QCAA/AMO/03","1.6 certifying staff, 2.16 CRS, 2.23 critical tasks, 2.26 handover.","MOE = HOW we fix"],
+ ["CAME","CAMO OT/002","4A ARC, 4B Permit to Fly. Approved by QCAA Airworthiness.","CAME = WHEN to fix"],
+ ["CAP","Rev 5.2.0","1.1.1 tech log, 1.1.2 MEL, 1.1.3 cabin log, 1.8 reports, 1.9 engineering, 1.11.5 folder.","CAP 1.1 = my 3 logs"],
+ ["TPM","QTR/TEC/DOC/002","3.2.3 Appx-06 my scope, 3.2.14 privileges, 2.2.8 HM CRS, 2.3.5 handover, 2.5.3 robbery.","Part 2 do, Part 3 manage"],
+ ["Capability Register","QTR/DOC/026","What the AMO may work on. Approved by the QCAA.","Can we do it?"],
+ ["Register of Approved Companies","QTR/TEC/DOC/005","Approved vendors and subcontractors. Appendices A1 to A6.","Who can we buy from?"],
+ ["Register of Forms and Documents","QTR/DOC/034","All approved forms with current revision.","Which form?"],
+ ["Line Station Manual","QTR/TEC/DOC/008","Chapter 3 documentation: 3.3 tech log, 3.4 cabin log, 3.7 QN, 3.9 folder.","Line = 008, ch 3 = papers"],
+ ["Engineering Orders","CAP 1.9.1","All modifications, issued in AMOS APN 63.","EO = Every mOdification"],
+ ["Engineering Special Work Card","CAP 1.9.1 / 1.9.7","ESWC = inspections. Special request = one aircraft, APN 1418.","ESWC = Eyes"],
+ ["MEL / CDL","CAP 1.1.2","Repair intervals B 3, C 10, D 120. MOCC gives the control number.","Red = MEL, Yellow = DD"],
+ ["TOR / MOR / GOR / VIR","CAP 1.8, CAP 2.8.10","TOR 12 h, MOR 72 h, AQD 5 years. GOR = General Occurrence Report.","12 tell, 72 authority"],
+ ["Maintenance Programme Variation","CAP 1.2.2","Temporary interval change, limits in AMP Section 1, trial max 50 FH.","Vary the interval"],
+ ["Technical Log Book","CAP 1.1.1","4 copies, block letters, MAREP, VOID rules.","White Yellow Blue White"],
+ ["Documents carried on board","CAP 1.11.5","Folder QTR/PLN/026: Section 1 (6), 2 (5), 3 (3).","6-5-3"],
+ ["Quality Notices","TPM 3.3.1, LSM 3.7","From Compliance and Safety. Implementation mandatory.","Q goes with C"],
+ ["Shift / task handover","TPM 2.3.5","Record, sign, open entry, tell. Form QTR/MNT/706.","Stop, Sign, Open, Tell"],
+ ["Technical Notices","CAP 1.9.13","From Engineering: safety/mandatory, advice, information.","T goes with E"]
+];
+const BOARD_DATE="2026-12-23";
+
+// ---------- helpers
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const CAT=Object.fromEntries(CATS.map(c=>[c[0],{name:c[1],col:c[2]}]));
+const PBY=Object.fromEntries(PROCS.map(p=>[p.id,p]));
+let LS=null;try{LS=window.localStorage;LS.setItem('_t','1')}catch(e){LS=null}
+let S={p:{},xp:0,streak:0,day:''};
+try{const r=LS&&LS.getItem('pt1');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{LS&&LS.setItem('pt1',JSON.stringify(S))}catch(e){}};
+const today=()=>new Date().toISOString().slice(0,10);
+function touchDay(){const t=today();if(S.day===t)return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=(S.day===y)?S.streak+1:1;S.day=t;save()}
+const stars=id=>(S.p[id]&&S.p[id].stars)||0;
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const daysLeft=()=>Math.max(0,Math.ceil((new Date(BOARD_DATE+'T08:00:00+03:00')-new Date())/864e5));
+const mastery=()=>Math.round(PROCS.reduce((a,p)=>a+stars(p.id),0)/(PROCS.length*3)*100);
+const level=()=>1+Math.floor(S.xp/200);
+function addXP(n){S.xp+=n;save()}
+const allForms=()=>{const m={};PROCS.forEach(p=>p.forms.forEach(f=>{m[f[0]]=f[1]}));return m};
+const FORMS=allForms();
+function vibrate(){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
+
+// ---------- question generators: {q, a, opts[], why, pid}
+function mk(q,a,wr,why,pid){const w=shuffle([...new Set(wr.filter(x=>x&&x!==a))]).slice(0,3);return{q,a,opts:shuffle([a,...w]),why:why||'',pid}}
+function qDec(p){return p.dec.map(d=>mk(d[0],d[1],d[2].split('|'),d[3]||p.trick,p.id))}
+function qNext(p){if(p.steps.length<3)return null;const i=Math.floor(Math.random()*(p.steps.length-1));
+ return mk('<span class="ctx">'+esc(p.t)+'</span>After this step, what comes NEXT?<div class="stepq">'+esc(p.steps[i][0])+'</div>',p.steps[i+1][0],p.steps.filter((s,k)=>k!==i&&k!==i+1).map(s=>s[0]),'Step '+(i+2)+' of '+p.steps.length+'. '+p.trick,p.id)}
+function qFirst(p){return mk('<span class="ctx">'+esc(p.t)+'</span>'+esc(p.trig)+'<br><b>What is your FIRST step?</b>',p.steps[0][0],p.steps.slice(1).map(s=>s[0]),p.trick,p.id)}
+function qForm(p){if(!p.forms.length)return null;const f=pick(p.forms);const codes=Object.keys(FORMS).filter(c=>c!==f[0]&&/^(QTR|QCAA)/.test(c));
+ return mk('<span class="ctx">'+esc(p.t)+'</span>Which form / record is the <b>'+esc(f[1])+'</b>?',f[0],codes,'Where to find: '+p.ref,p.id)}
+function qRef(p){return mk('Where do you find the procedure: <b>'+esc(p.t)+'</b>?',p.ref,PROCS.filter(x=>x.ref!==p.ref).map(x=>x.ref),p.trick,p.id)}
+function qWho(p){const s=p.steps.filter(x=>x[1]&&x[1]!=='CS'&&x[1]!=='All'&&x[1]!=='Team');if(!s.length)return null;const st=pick(s);
+ const whos=[...new Set(PROCS.flatMap(x=>x.steps.map(y=>y[1])))].filter(w=>w&&w!==st[1]&&w!=='All'&&w!=='Team');
+ return mk('<span class="ctx">'+esc(p.t)+'</span>Who does this?<div class="stepq">'+esc(st[0])+'</div>',st[1],whos,p.trick,p.id)}
+function qMix(p){return [qFirst(p),qNext(p),qForm(p),qRef(p),qWho(p),...qDec(p)].filter(Boolean)}
+
+// ---------- router
+let view='home',cur=null,G=null;
+function go(v,arg){view=v;cur=arg||cur;G=null;render();window.scrollTo(0,0)}
+function render(){touchDay();const m=$('#main');
+ ({home:vHome,proc:vProc,mission:vMission,sim:vSim,board:vBoard,forms:vForms,exam:vExam,lib:vLib})[view](m);
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===view||(view==='proc'&&b.dataset.go==='lib')||(view==='mission'&&b.dataset.go==='lib')));}
+
+// ---------- home
+function recommend(){return PROCS.slice().sort((a,b)=>{const sa=stars(a.id),sb=stars(b.id);if(sa!==sb)return sa-sb;const la=(S.p[a.id]||{}).last||'',lb=(S.p[b.id]||{}).last||'';return la<lb?-1:1})}
+function vHome(m){const r=recommend().slice(0,3),d=daysLeft(),ms=mastery();
+ m.innerHTML=`<div class="hero"><div><div class="big">${d}</div><div class="sub">days to the board</div></div>
+ <div><div class="big">${ms}%</div><div class="sub">procedures mastered</div></div>
+ <div><div class="big">${S.streak||0}🔥</div><div class="sub">day streak · Lv ${level()}</div></div></div>
+ <div class="bar"><i style="width:${ms}%"></i></div>
+ <h2>Today's missions</h2>
+ ${r.map(p=>card(p)).join('')}
+ <h2>Games</h2>
+ <div class="games">
+  <button class="game" data-go="sim" style="--c:#dc2626"><b>🛫 Shift Simulator</b><span>Real situations, all procedures mixed. 3 lives.</span></button>
+  <button class="game" data-go="board" style="--c:#0d9488"><b>📚 Board 20</b><span>The 20 documents: where to find, what to say.</span></button>
+  <button class="game" data-go="forms" style="--c:#d97706"><b>🧾 Form Match</b><span>Match every form number to its use.</span></button>
+  <button class="game" data-go="exam" style="--c:#2563eb"><b>🎓 Mock Board</b><span>25 questions. Pass mark 75%.</span></button>
+ </div>
+ <h2>All procedures</h2>${CATS.map(c=>`<div class="cathead" style="--c:${c[2]}">${c[1]}</div>`+PROCS.filter(p=>p.cat===c[0]).map(p=>card(p)).join('')).join('')}
+ <p class="foot">Progress is saved on this device.</p>`}
+function card(p){const c=CAT[p.cat];return `<button class="pcard" data-proc="${p.id}" style="--c:${c.col}"><span class="pt">${esc(p.t)}</span><span class="pr">${esc(p.ref)}</span><span class="st">${starStr(stars(p.id))}</span></button>`}
+function vLib(m){m.innerHTML=`<h2>Procedure library</h2>`+CATS.map(c=>`<div class="cathead" style="--c:${c[2]}">${c[1]}</div>`+PROCS.filter(p=>p.cat===c[0]).map(p=>card(p)).join('')).join('')}
+
+// ---------- learn
+function vProc(m){const p=PBY[cur],c=CAT[p.cat];
+ m.innerHTML=`<div class="phead" style="--c:${c.col}"><div class="pcat">${c.name}</div><h1>${esc(p.t)}</h1><div class="ref">📍 Where to find: <b>${esc(p.ref)}</b></div><div class="st">${starStr(stars(p.id))}</div></div>
+ <div class="trig"><b>Situation</b>${esc(p.trig)}</div>
+ <h3>Steps</h3><ol class="steps">${p.steps.map(s=>`<li><span>${esc(s[0])}</span><span class="chips">${s[1]?`<i class="who">${esc(s[1])}</i>`:''}${s[2]?`<i class="form">${esc(s[2])}</i>`:''}</span></li>`).join('')}</ol>
+ ${p.forms.length?`<h3>Forms</h3><table class="ft">${p.forms.map(f=>`<tr><td><b>${esc(f[0])}</b></td><td>${esc(f[1])}</td></tr>`).join('')}</table>`:''}
+ <div class="trick"><b>Memory trick</b>${esc(p.trick)}</div>
+ <h3>Traps</h3><ul class="traps">${p.traps.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ <div class="ans"><b>Board answer</b>${esc(p.board)}</div>
+ <div class="ctl"><button class="btn" data-mission="${p.id}">▶ Start mission</button><button class="btn ghost" data-go="home">Home</button></div>`}
+
+// ---------- mission: stage 1 order, stage 2 missing step, stage 3 questions
+function vMission(m){const p=PBY[cur];
+ if(!G){G={p,stage:1,err:0,ok:0,ord:[],pool:shuffle(p.steps.map((s,i)=>i)),miss:null,qs:shuffle(qMix(p)).slice(0,8),qi:0,ans:null}}
+ const hdr=`<div class="mhead"><button class="x" data-proc="${p.id}">✕</button><div><b>${esc(p.t)}</b><div class="stg">${['','1/3 Put the steps in order','2/3 Find the missing step','3/3 Board questions'][G.stage]||'Result'}</div></div><div class="err">❌ ${G.err}</div></div>`;
+ if(G.stage===1){const done=G.ord.length;
+  m.innerHTML=hdr+`<div class="trig"><b>Situation</b>${esc(p.trig)}</div><p class="hint">Tap the steps in the right order.</p>
+  <ol class="built">${G.ord.map(i=>`<li>${esc(p.steps[i][0])}</li>`).join('')}${done<p.steps.length?`<li class="ph">Step ${done+1}?</li>`:''}</ol>
+  <div class="pool">${G.pool.filter(i=>!G.ord.includes(i)).map(i=>`<button class="chip" data-ord="${i}">${esc(p.steps[i][0])}</button>`).join('')}</div>`;
+  if(done===p.steps.length){G.stage=2;setTimeout(()=>render(),500)}return}
+ if(G.stage===2){if(!G.miss){const i=Math.floor(Math.random()*p.steps.length);const others=PROCS.filter(x=>x.id!==p.id).flatMap(x=>x.steps.map(s=>s[0]));G.miss={i,q:mk('',p.steps[i][0],shuffle(others).slice(0,6),'',p.id),pick:null}}
+  const M=G.miss;
+  m.innerHTML=hdr+`<p class="hint">One step is missing. Which one?</p><ol class="built">${p.steps.map((s,k)=>k===M.i?`<li class="ph">?</li>`:`<li>${esc(s[0])}</li>`).join('')}</ol>
+  <div class="opts">${M.q.opts.map((o,k)=>`<button class="opt ${M.pick!==null?(o===M.q.a?'good':(k===M.pick?'bad':'')):''}" data-miss="${k}" ${M.pick!==null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+  ${M.pick!==null?`<div class="ctl"><button class="btn" id="toQ">Next ▶</button></div>`:''}`;return}
+ if(G.stage===3){if(G.qi>=G.qs.length){G.stage=4;return vMission(m)}const q=G.qs[G.qi];
+  m.innerHTML=hdr+`<div class="qn">Question ${G.qi+1} of ${G.qs.length}</div><div class="q">${q.q}</div>
+  <div class="opts">${q.opts.map((o,k)=>`<button class="opt ${G.ans!==null?(o===q.a?'good':(k===G.ans?'bad':'')):''}" data-qa="${k}" ${G.ans!==null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+  ${G.ans!==null?`<div class="why ${q.opts[G.ans]===q.a?'g':'b'}"><b>${q.opts[G.ans]===q.a?'Correct!':'Not quite.'}</b> ${esc(q.why)}</div><div class="ctl"><button class="btn" id="nextQ">Next ▶</button></div>`:''}`;return}
+ // result
+ const e=G.err,st=e===0?3:e<=2?2:1;
+ if(!G.saved){const prev=S.p[p.id]||{stars:0,plays:0};S.p[p.id]={stars:Math.max(prev.stars||0,st),plays:(prev.plays||0)+1,last:today()};addXP(20+st*10);G.saved=1}
+ m.innerHTML=hdr+`<div class="result"><div class="stars">${starStr(st)}</div><h2>${st===3?'Perfect mission!':st===2?'Good job!':'Keep training'}</h2><p>${e} mistake${e===1?'':'s'}. +${20+st*10} XP</p></div>
+ <div class="ans"><b>Say this at the board</b>${esc(p.board)}</div><div class="trick"><b>Memory trick</b>${esc(p.trick)}</div>
+ <div class="ctl"><button class="btn" data-mission="${p.id}">↻ Again</button><button class="btn ghost" data-nextp="1">Next mission ▶</button><button class="btn ghost" data-go="home">Home</button></div>`}
+
+// ---------- shift simulator
+function vSim(m){
+ if(!G){const qs=shuffle(PROCS).flatMap(p=>shuffle(qMix(p)).slice(0,1));G={qs:shuffle(qs).slice(0,15),qi:0,lives:3,pts:0,combo:0,ans:null,missed:new Set()}}
+ const hud=`<div class="mhead"><button class="x" data-go="home">✕</button><div><b>Shift Simulator</b><div class="stg">Card ${Math.min(G.qi+1,G.qs.length)} of ${G.qs.length}</div></div><div class="err">${'❤️'.repeat(G.lives)}${'🖤'.repeat(3-G.lives)}</div></div><div class="score">⭐ ${G.pts}${G.combo>1?` · combo x${G.combo}`:''}</div>`;
+ if((G.lives<=0&&G.ans===null)||G.qi>=G.qs.length){if(!G.saved){addXP(G.pts);G.saved=1;S.best=Math.max(S.best||0,G.pts);save()}
+  m.innerHTML=hud+`<div class="result"><h2>${G.lives>0?'Shift complete! ✈️':'Out of lives'}</h2><p>Score ${G.pts} · Best ${S.best||0}</p></div>
+  ${G.missed.size?`<h3>Review these procedures</h3>${[...G.missed].map(id=>card(PBY[id])).join('')}`:'<p class="hint">No mistakes. Excellent shift.</p>'}
+  <div class="ctl"><button class="btn" data-go="sim">↻ New shift</button><button class="btn ghost" data-go="home">Home</button></div>`;return}
+ const q=G.qs[G.qi];
+ m.innerHTML=hud+`<div class="q">${q.q}</div><div class="opts">${q.opts.map((o,k)=>`<button class="opt ${G.ans!==null?(o===q.a?'good':(k===G.ans?'bad':'')):''}" data-sa="${k}" ${G.ans!==null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+ ${G.ans!==null?`<div class="why ${q.opts[G.ans]===q.a?'g':'b'}"><b>${q.opts[G.ans]===q.a?'Correct!':'Not quite.'}</b> ${esc(q.why)}<br><small>📍 ${esc(PBY[q.pid].ref)} · ${esc(PBY[q.pid].t)}</small></div><div class="ctl"><button class="btn" id="simNext">Next ▶</button></div>`:''}`}
+
+// ---------- board 20
+function vBoard(m){
+ if(!G){G={mode:'cards',i:0,flip:false,qs:null,qi:0,ans:null,ok:0}}
+ const tabs=`<div class="tabs"><button class="${G.mode==='cards'?'on':''}" data-bm="cards">Flashcards</button><button class="${G.mode==='quiz'?'on':''}" data-bm="quiz">Quiz</button><button class="${G.mode==='list'?'on':''}" data-bm="list">One page</button></div>`;
+ if(G.mode==='list'){m.innerHTML=`<h2>Board 20: procedure assessment</h2>${tabs}<table class="ft">${BOARD.map((b,i)=>`<tr><td>${i+1}. <b>${esc(b[0])}</b><br><small>${esc(b[3])}</small></td><td>${esc(b[1])}</td></tr>`).join('')}</table>`;return}
+ if(G.mode==='cards'){const b=BOARD[G.i];
+  m.innerHTML=`<h2>Board 20</h2>${tabs}<div class="flash" id="flip"><div class="fn">${G.i+1} / 20</div>${G.flip?`<div class="fb"><b>${esc(b[1])}</b><p>${esc(b[2])}</p><div class="trick"><b>Trick</b>${esc(b[3])}</div></div>`:`<div class="ff">${esc(b[0])}<small>Tap: where is it, what to say?</small></div>`}</div>
+  <div class="ctl"><button class="btn ghost" data-bc="-1">◀</button><button class="btn ghost" data-bc="1">▶</button></div>`;return}
+ if(!G.qs){const a=shuffle(BOARD.map(b=>mk('Where do you find / what is the reference for: <b>'+esc(b[0])+'</b>?',b[1],BOARD.filter(x=>x[1]!==b[1]).map(x=>x[1]),b[2]+' Trick: '+b[3],null)));const t=shuffle(BOARD.map(b=>mk('Which memory trick belongs to <b>'+esc(b[0])+'</b>?',b[3],BOARD.filter(x=>x!==b).map(x=>x[3]),b[1],null))).slice(0,10);G.qs=a.concat(t);G.qi=0}
+ if(G.qi>=G.qs.length){m.innerHTML=`<h2>Board 20</h2>${tabs}<div class="result"><h2>${Math.round(G.ok/G.qs.length*100)}%</h2><p>${G.ok} of ${G.qs.length} correct</p></div><div class="ctl"><button class="btn" data-bm="quiz">↻ Again</button></div>`;return}
+ const q=G.qs[G.qi];
+ m.innerHTML=`<h2>Board 20</h2>${tabs}<div class="qn">${G.qi+1} / ${G.qs.length}</div><div class="q">${q.q}</div><div class="opts">${q.opts.map((o,k)=>`<button class="opt ${G.ans!==null?(o===q.a?'good':(k===G.ans?'bad':'')):''}" data-ba="${k}" ${G.ans!==null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+ ${G.ans!==null?`<div class="why ${q.opts[G.ans]===q.a?'g':'b'}">${esc(q.why)}</div><div class="ctl"><button class="btn" id="bNext">Next ▶</button></div>`:''}`}
+
+// ---------- form match
+function vForms(m){
+ if(!G){const all=shuffle(Object.entries(FORMS));G={set:all.slice(0,6),sel:null,done:[],err:0,right:shuffle(all.slice(0,6).map(x=>x[1]))}}
+ if(G.done.length===G.set.length){if(!G.saved){addXP(30);G.saved=1}m.innerHTML=`<h2>Form Match</h2><div class="result"><h2>Matched! 🧾</h2><p>${G.err} mistakes. +30 XP</p></div><table class="ft">${G.set.map(f=>`<tr><td><b>${esc(f[0])}</b></td><td>${esc(f[1])}</td></tr>`).join('')}</table><div class="ctl"><button class="btn" data-go="forms">↻ New set</button><button class="btn ghost" data-go="home">Home</button></div>`;return}
+ m.innerHTML=`<h2>Form Match</h2><p class="hint">Tap a form, then its use. Mistakes: ${G.err}</p><div class="match"><div>${G.set.map((f,i)=>`<button class="mb ${G.done.includes(f[0])?'ok':''} ${G.sel===i?'sel':''}" data-ml="${i}" ${G.done.includes(f[0])?'disabled':''}>${esc(f[0])}</button>`).join('')}</div><div>${G.right.map((u,i)=>`<button class="mb ${G.set.some(f=>f[1]===u&&G.done.includes(f[0]))?'ok':''}" data-mr="${i}">${esc(u)}</button>`).join('')}</div></div>`}
+
+// ---------- mock board
+function vExam(m){
+ if(!G){const qs=shuffle(PROCS.flatMap(p=>qMix(p))).slice(0,20).concat(shuffle(BOARD).slice(0,5).map(b=>mk('Where do you find: <b>'+esc(b[0])+'</b>?',b[1],BOARD.filter(x=>x[1]!==b[1]).map(x=>x[1]),b[2],null)));G={qs:shuffle(qs),qi:0,ok:0,ans:null,missed:new Set()}}
+ if(G.qi>=G.qs.length){const pc=Math.round(G.ok/G.qs.length*100);if(!G.saved){addXP(G.ok*5);G.saved=1}
+  m.innerHTML=`<h2>Mock Board</h2><div class="result"><div class="big">${pc}%</div><h2>${pc>=75?'PASS ✅':'Below 75% ❌'}</h2><p>${G.ok} / ${G.qs.length}. Pass mark 75% (QTR/DOC/201).</p></div>${G.missed.size?`<h3>Review</h3>${[...G.missed].map(id=>card(PBY[id])).join('')}`:''}<div class="ctl"><button class="btn" data-go="exam">↻ New exam</button><button class="btn ghost" data-go="home">Home</button></div>`;return}
+ const q=G.qs[G.qi];
+ m.innerHTML=`<div class="mhead"><button class="x" data-go="home">✕</button><div><b>Mock Board</b><div class="stg">${G.qi+1} / ${G.qs.length}</div></div><div class="err">✅ ${G.ok}</div></div><div class="q">${q.q}</div><div class="opts">${q.opts.map((o,k)=>`<button class="opt ${G.ans!==null?(o===q.a?'good':(k===G.ans?'bad':'')):''}" data-ea="${k}" ${G.ans!==null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+ ${G.ans!==null?`<div class="why ${q.opts[G.ans]===q.a?'g':'b'}">${esc(q.why)}</div><div class="ctl"><button class="btn" id="eNext">Next ▶</button></div>`:''}`}
+
+// ---------- events
+document.addEventListener('click',e=>{const t=e.target.closest('button,#flip');if(!t)return;const d=t.dataset;
+ if(d.go){go(d.go);return}
+ if(d.proc){go('proc',d.proc);return}
+ if(d.mission){cur=d.mission;view='mission';G=null;render();window.scrollTo(0,0);return}
+ if(d.nextp){const r=recommend().filter(p=>p.id!==cur);cur=r[0].id;view='proc';G=null;render();window.scrollTo(0,0);return}
+ if(d.ord!==undefined){const i=+d.ord,need=G.ord.length;if(i===need){G.ord.push(i)}else{G.err++;vibrate();t.classList.add('shake');setTimeout(()=>t.classList.remove('shake'),400);$('.err').textContent='❌ '+G.err;return}render();return}
+ if(d.miss!==undefined){const M=G.miss;M.pick=+d.miss;if(M.q.opts[M.pick]!==M.q.a){G.err++;vibrate()}render();return}
+ if(t.id==='toQ'){G.stage=3;G.ans=null;render();return}
+ if(d.qa!==undefined){G.ans=+d.qa;const q=G.qs[G.qi];if(q.opts[G.ans]!==q.a){G.err++;vibrate()}render();return}
+ if(t.id==='nextQ'){G.qi++;G.ans=null;render();window.scrollTo(0,0);return}
+ if(d.sa!==undefined){G.ans=+d.sa;const q=G.qs[G.qi];if(q.opts[G.ans]===q.a){G.combo++;G.pts+=10*Math.min(G.combo,5)}else{G.combo=0;G.lives--;G.missed.add(q.pid);vibrate()}render();return}
+ if(t.id==='simNext'){G.qi++;G.ans=null;render();window.scrollTo(0,0);return}
+ if(d.bm){G={mode:d.bm,i:0,flip:false,qs:null,qi:0,ans:null,ok:0};render();return}
+ if(t.id==='flip'){G.flip=!G.flip;render();return}
+ if(d.bc){G.i=(G.i+(+d.bc)+20)%20;G.flip=false;render();return}
+ if(d.ba!==undefined){G.ans=+d.ba;const q=G.qs[G.qi];if(q.opts[G.ans]===q.a)G.ok++;else vibrate();render();return}
+ if(t.id==='bNext'){G.qi++;G.ans=null;render();return}
+ if(d.ml!==undefined){G.sel=+d.ml;render();return}
+ if(d.mr!==undefined){if(G.sel===null)return;const f=G.set[G.sel];if(f[1]===G.right[+d.mr]){G.done.push(f[0]);G.sel=null}else{G.err++;vibrate()}render();return}
+ if(d.ea!==undefined){G.ans=+d.ea;const q=G.qs[G.qi];if(q.opts[G.ans]===q.a)G.ok++;else{vibrate();q.pid&&G.missed.add(q.pid)}render();return}
+ if(t.id==='eNext'){G.qi++;G.ans=null;render();window.scrollTo(0,0);return}
+});
+render();
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+
+</script></body></html>

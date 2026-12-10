@@ -62,6 +62,7 @@ h1{font-size:22px;margin:4px 0 6px}h2{font-size:18px;margin:22px 0 10px}h3{font-
 .mb{background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:14px;text-align:left;cursor:pointer}.mb.sel{border-color:var(--navy);background:#e0f2fe}.mb.ok{border-color:var(--good);background:#dcfce7;opacity:.7}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 .nav button{flex:1;border:0;background:none;padding:10px 0;font:inherit;font-size:12px;color:var(--mut);cursor:pointer}.nav button b{display:block;font-size:20px}.nav .on{color:var(--navy);font-weight:800}
+.rcard{background:var(--card);border:1px solid var(--line);border-left:5px solid #7c3aed;border-radius:12px;padding:10px 12px;margin-bottom:8px}.rcard p{margin:6px 0}.rh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.rh span{font-size:13px;color:var(--mut)}.rf{font-size:14px}.rt{font-size:14px;color:#6d28d9}
 .foot{color:var(--mut);font-size:12px;text-align:center}
 </style></head><body>
 <header><svg viewBox="0 0 64 64"><g transform="rotate(45 32 32)" fill="#fff"><path d="M32 4c2 0 3 2 3 5v16l20 12v5l-20-6v12l6 5v4l-9-3-9 3v-4l6-5V36L9 42v-5l20-12V9c0-3 1-5 3-5z"/></g></svg>
@@ -487,6 +488,44 @@ const BOARD=[
 ];
 const BOARD_DATE="2026-12-23";
 
+// Regulation parts: [part, group, where, what it does, who it is for, trick]
+const REGS=[
+ ["Part 47","Registration","QCAR 1001/2006","Registration of aircraft in Qatar. Gives the Certificate of Registration (C of R) and nationality marks.","The aircraft owner / operator","47 = the aircraft's name tag"],
+ ["Part 21","Design and production","QCAR 1002/2006","Certification of aircraft and parts: type design, production, Certificate of Airworthiness (C of A), noise certificate, design and production organisations.","Design organisations (DOA), production organisations (POA)","21 = the birth of the aircraft"],
+ ["Part M","Continuing airworthiness","QCAR 1003/2006 Annex I","Keeping the aircraft and its parts airworthy: maintenance programme, tech log, records, components, Airworthiness Review Certificate (ARC).","The owner / operator and the aircraft","M = Maintain the aircraft airworthy"],
+ ["Part 145","Continuing airworthiness","QCAR 1003/2006 Annex II","Approval of Maintenance Organisations (AMO): facilities, staff, tools, data, certifying staff, CRS, MOE. Qatar Airways: QCAA/AMO/03.","The maintenance organisation (the workshop / hangar)","145 = the workshop"],
+ ["Part 66","Continuing airworthiness","QCAR 1003/2006 Annex III","The Aircraft Maintenance Licence (AML): categories A, B1, B2, B3 and C, basic knowledge modules and experience.","Engineers and technicians (the person)","66 = my licence"],
+ ["Part 147","Continuing airworthiness","QCAR 1003/2006 Annex IV","Approval of Maintenance Training Organisations: basic training, type training and exams.","Training schools","147 = the school"],
+ ["Part CAMO","Continuing airworthiness","QCAR 1003/2006 Annex Vc","Continuing Airworthiness Management Organisation: plans and controls airworthiness, CAME, airworthiness reviews. Qatar Airways: OT/002.","The CAMO (the airworthiness brain / planner)","CAMO = the brain that plans"],
+ ["Part ARO","Air operations","QCAR 002 (Air Operations)","Authority Requirements for Air Operations: how the authority oversees operators, issues the AOC, audits and findings.","The authority (QCAA)","ARO = Authority"],
+ ["Part ORO","Air operations","QCAR 002 (Air Operations)","Organisation Requirements for Air Operations: the operator's management system, manuals, crew training and flight time.","The air operator (AOC holder)","ORO = Organisation (Operator)"],
+ ["Part CAT","Air operations","QCAR 002 (Air Operations)","Commercial Air Transport operations: how airline flights are flown, fuel, performance, MEL use.","Airlines (commercial flights)","CAT = Commercial Air Transport"],
+ ["Part SPA","Air operations","QCAR 002 (Air Operations)","Specific Approvals: ETOPS, PBN / RNAV, low visibility operations, dangerous goods.","Operators that need special approvals","SPA = Special Approvals"],
+ ["Part FCL","Aircrew","QCAR 001 Annex I","Flight Crew Licensing: pilot licences (PPL, CPL, ATPL), ratings and checks.","Pilots","FCL = Flight Crew Licence"],
+ ["Part ORA","Aircrew","QCAR 001","Organisation Requirements for Aircrew: approval of pilot training organisations (ATO).","Pilot training schools","ORA = Organisation for Aircrew"],
+ ["QCAR-004","Reporting","QCAR-004 of 2017","Occurrence reporting: what must be reported to the QCAA (MOR) and when.","Everyone: operators, AMOs, staff","004 = report it"]
+];
+// Key paragraphs: [paragraph, title, meaning]
+const PARAS=[
+ ["M.A.201","Responsibilities","The owner / operator is responsible for the continuing airworthiness of the aircraft."],
+ ["M.A.202","Occurrence reporting","Report any condition that seriously endangers flight safety."],
+ ["M.A.301","Continuing airworthiness tasks","Pre-flight checks, defect rectification, maintenance programme, ADs and modifications."],
+ ["M.A.302","Aircraft maintenance programme","Every aircraft must follow an approved AMP."],
+ ["M.A.306","Aircraft technical log","The operator must use a technical log system (tech log and cabin log)."],
+ ["M.A.901","Aircraft airworthiness review","The Airworthiness Review Certificate (ARC), renewed every year."],
+ ["145.A.30","Personnel requirements","Accountable manager, nominated persons and enough qualified staff."],
+ ["145.A.35","Certifying staff","Authorisation, training and experience of certifying staff."],
+ ["145.A.40","Equipment and tools","Tools must be available and calibrated."],
+ ["145.A.42","Components","Acceptance of parts: approved parts with release certificates."],
+ ["145.A.45","Maintenance data","Use current, approved maintenance data (AMM, IPC, SRM)."],
+ ["145.A.47","Production planning","Planning of work and shift / task handover."],
+ ["145.A.48","Performance of maintenance","Error capturing and independent inspections for critical tasks."],
+ ["145.A.50","Certification of maintenance","Issuing the Certificate of Release to Service (CRS)."],
+ ["145.A.55","Maintenance records","Keep maintenance records and the CRS."],
+ ["145.A.60","Occurrence reporting","The AMO reports unsafe conditions to the authority."],
+ ["145.A.70","Maintenance Organisation Exposition","The MOE describes how the AMO complies with Part 145."]
+];
+
 // ---------- helpers
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -528,7 +567,7 @@ function qMix(p){return [qFirst(p),qNext(p),qForm(p),qRef(p),qWho(p),...qDec(p)]
 let view='home',cur=null,G=null;
 function go(v,arg){view=v;cur=arg||cur;G=null;render();window.scrollTo(0,0)}
 function render(){touchDay();const m=$('#main');
- ({home:vHome,proc:vProc,mission:vMission,sim:vSim,board:vBoard,forms:vForms,exam:vExam,lib:vLib})[view](m);
+ ({home:vHome,proc:vProc,mission:vMission,sim:vSim,board:vBoard,forms:vForms,exam:vExam,lib:vLib,regs:vRegs,paras:vParas})[view](m);
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===view||(view==='proc'&&b.dataset.go==='lib')||(view==='mission'&&b.dataset.go==='lib')));}
 
 // ---------- home
@@ -546,6 +585,8 @@ function vHome(m){const r=recommend().slice(0,3),d=daysLeft(),ms=mastery();
   <button class="game" data-go="board" style="--c:#0d9488"><b>📚 Board 20</b><span>The 20 documents: where to find, what to say.</span></button>
   <button class="game" data-go="forms" style="--c:#d97706"><b>🧾 Form Match</b><span>Match every form number to its use.</span></button>
   <button class="game" data-go="exam" style="--c:#2563eb"><b>🎓 Mock Board</b><span>25 questions. Pass mark 75%.</span></button>
+  <button class="game" data-go="regs" style="--c:#7c3aed"><b>⚖️ Regulations</b><span>Every Part: what it does, who it is for, where it is.</span></button>
+  <button class="game" data-go="paras" style="--c:#0891b2"><b>🔢 Key Paragraphs</b><span>145.A.50, M.A.901 and more: what each one means.</span></button>
  </div>
  <h2>All procedures</h2>${CATS.map(c=>`<div class="cathead" style="--c:${c[2]}">${c[1]}</div>`+PROCS.filter(p=>p.cat===c[0]).map(p=>card(p)).join('')).join('')}
  <p class="foot">Progress is saved on this device.</p>`}
@@ -622,15 +663,52 @@ function vForms(m){
 
 // ---------- mock board
 function vExam(m){
- if(!G){const qs=shuffle(PROCS.flatMap(p=>qMix(p))).slice(0,20).concat(shuffle(BOARD).slice(0,5).map(b=>mk('Where do you find: <b>'+esc(b[0])+'</b>?',b[1],BOARD.filter(x=>x[1]!==b[1]).map(x=>x[1]),b[2],null)));G={qs:shuffle(qs),qi:0,ok:0,ans:null,missed:new Set()}}
+ if(!G){const qs=shuffle(PROCS.flatMap(p=>qMix(p))).slice(0,16).concat(shuffle(regQs()).slice(0,4),shuffle(BOARD).slice(0,5).map(b=>mk('Where do you find: <b>'+esc(b[0])+'</b>?',b[1],BOARD.filter(x=>x[1]!==b[1]).map(x=>x[1]),b[2],null)));G={qs:shuffle(qs),qi:0,ok:0,ans:null,missed:new Set()}}
  if(G.qi>=G.qs.length){const pc=Math.round(G.ok/G.qs.length*100);if(!G.saved){addXP(G.ok*5);G.saved=1}
   m.innerHTML=`<h2>Mock Board</h2><div class="result"><div class="big">${pc}%</div><h2>${pc>=75?'PASS ✅':'Below 75% ❌'}</h2><p>${G.ok} / ${G.qs.length}. Pass mark 75% (QTR/DOC/201).</p></div>${G.missed.size?`<h3>Review</h3>${[...G.missed].map(id=>card(PBY[id])).join('')}`:''}<div class="ctl"><button class="btn" data-go="exam">↻ New exam</button><button class="btn ghost" data-go="home">Home</button></div>`;return}
  const q=G.qs[G.qi];
  m.innerHTML=`<div class="mhead"><button class="x" data-go="home">✕</button><div><b>Mock Board</b><div class="stg">${G.qi+1} / ${G.qs.length}</div></div><div class="err">✅ ${G.ok}</div></div><div class="q">${q.q}</div><div class="opts">${q.opts.map((o,k)=>`<button class="opt ${G.ans!==null?(o===q.a?'good':(k===G.ans?'bad':'')):''}" data-ea="${k}" ${G.ans!==null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
  ${G.ans!==null?`<div class="why ${q.opts[G.ans]===q.a?'g':'b'}">${esc(q.why)}</div><div class="ctl"><button class="btn" id="eNext">Next ▶</button></div>`:''}`}
 
+
+// ---------- regulations
+function regQs(){const q=[];REGS.forEach(r=>{
+ q.push(mk('What does <b>'+esc(r[0])+'</b> do?',r[3],REGS.filter(x=>x!==r).map(x=>x[3]),'Where: '+r[2]+'. Trick: '+r[5],null));
+ q.push(mk('Where do you find <b>'+esc(r[0])+'</b>?',r[2],[...new Set(REGS.filter(x=>x[2]!==r[2]).map(x=>x[2]))],r[5],null));
+ q.push(mk('Which Part is this?<div class="stepq">'+esc(r[3])+'</div>',r[0],REGS.filter(x=>x!==r).map(x=>x[0]),r[5],null));
+ q.push(mk('<b>'+esc(r[0])+'</b> is mainly for:',r[4],[...new Set(REGS.filter(x=>x[4]!==r[4]).map(x=>x[4]))],r[5],null));});
+ q.push(mk('In each QCAR 1003 annex, <b>Section A</b> is for:','The organisation (company requirements)',['The authority (QCAA procedures)','The pilots','The passengers'],'Section A = organisation, Section B = authority.',null));
+ q.push(mk('In each QCAR 1003 annex, <b>Section B</b> is for:','The authority (QCAA procedures)',['The organisation (company requirements)','The certifying staff','The manufacturer'],'Section A = organisation, Section B = authority.',null));
+ return q}
+function paraQs(){const q=[];PARAS.forEach(p=>{
+ q.push(mk('What is <b>'+esc(p[0])+'</b>?',p[1]+': '+p[2],PARAS.filter(x=>x!==p).map(x=>x[1]+': '+x[2]),'',null));
+ q.push(mk('Which paragraph covers: <b>'+esc(p[1])+'</b>?',p[0],PARAS.filter(x=>x!==p).map(x=>x[0]),p[2],null));});return q}
+function vStudy(m,title,tabsKey,items,cardHtml,listHtml,qfn){
+ if(!G){G={mode:'list',i:0,flip:false,qs:null,qi:0,ans:null,ok:0}}
+ const tabs=`<div class="tabs"><button class="${G.mode==='list'?'on':''}" data-sm="list">Learn</button><button class="${G.mode==='cards'?'on':''}" data-sm="cards">Flashcards</button><button class="${G.mode==='quiz'?'on':''}" data-sm="quiz">Quiz</button></div>`;
+ if(G.mode==='list'){m.innerHTML=`<h2>${title}</h2>${tabs}${listHtml}`;return}
+ if(G.mode==='cards'){const it=items[G.i];m.innerHTML=`<h2>${title}</h2>${tabs}<div class="flash" id="flip"><div class="fn">${G.i+1} / ${items.length}</div>${G.flip?`<div class="fb">${cardHtml(it)}</div>`:`<div class="ff">${esc(it[0])}<small>Tap: what does it do?</small></div>`}</div><div class="ctl"><button class="btn ghost" data-sc="-1">◀</button><button class="btn ghost" data-sc="1">▶</button></div>`;return}
+ if(!G.qs){G.qs=shuffle(qfn()).slice(0,20);G.qi=0;G.ok=0}
+ if(G.qi>=G.qs.length){if(!G.saved){addXP(G.ok*3);G.saved=1}m.innerHTML=`<h2>${title}</h2>${tabs}<div class="result"><div class="big">${Math.round(G.ok/G.qs.length*100)}%</div><p>${G.ok} of ${G.qs.length} correct</p></div><div class="ctl"><button class="btn" data-sm="quiz">↻ New quiz</button></div>`;return}
+ const q=G.qs[G.qi];
+ m.innerHTML=`<h2>${title}</h2>${tabs}<div class="qn">${G.qi+1} / ${G.qs.length} · ✅ ${G.ok}</div><div class="q">${q.q}</div><div class="opts">${q.opts.map((o,k)=>`<button class="opt ${G.ans!==null?(o===q.a?'good':(k===G.ans?'bad':'')):''}" data-ra="${k}" ${G.ans!==null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+ ${G.ans!==null?`<div class="why ${q.opts[G.ans]===q.a?'g':'b'}"><b>${q.opts[G.ans]===q.a?'Correct!':'Not quite.'}</b> ${esc(q.why)}</div><div class="ctl"><button class="btn" id="rNext">Next ▶</button></div>`:''}`}
+function vRegs(m){const groups=[...new Set(REGS.map(r=>r[1]))];
+ vStudy(m,'⚖️ Regulations','regs',REGS,r=>`<b>${esc(r[0])}</b><p>${esc(r[3])}</p><p><b>For:</b> ${esc(r[4])}<br><b>Where:</b> ${esc(r[2])}</p><div class="trick"><b>Trick</b>${esc(r[5])}</div>`,
+ `<div class="trick"><b>Big picture</b>Law 15 of 2002 is the law. The QCARs are the rules under it. QCAR 1003 has the maintenance Parts (M, 145, 66, 147, CAMO). In each annex, Section A = organisation, Section B = authority (QCAA).</div>`+
+ groups.map(g=>`<div class="cathead" style="--c:#7c3aed">${esc(g)}</div>`+REGS.filter(r=>r[1]===g).map(r=>`<div class="rcard"><div class="rh"><b>${esc(r[0])}</b><span>${esc(r[2])}</span></div><p>${esc(r[3])}</p><p class="rf"><b>For:</b> ${esc(r[4])}</p><p class="rt">💡 ${esc(r[5])}</p></div>`).join('')).join(''),regQs)}
+function vParas(m){
+ vStudy(m,'🔢 Key Paragraphs','paras',PARAS,p=>`<b>${esc(p[0])}</b><p><b>${esc(p[1])}</b></p><p>${esc(p[2])}</p>`,
+ `<div class="trick"><b>How to read them</b>M.A.xxx = Part M, Section A (organisation). 145.A.xxx = Part 145, Section A. The B paragraphs are for the authority.</div><table class="ft">${PARAS.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td><b>${esc(p[1])}</b><br><small>${esc(p[2])}</small></td></tr>`).join('')}</table>`,paraQs)}
+
 // ---------- events
 document.addEventListener('click',e=>{const t=e.target.closest('button,#flip');if(!t)return;const d=t.dataset;
+ if((view==='regs'||view==='paras')&&G){const n=(view==='regs'?REGS:PARAS).length;
+  if(d.sm){G={mode:d.sm,i:0,flip:false,qs:null,qi:0,ans:null,ok:0};render();return}
+  if(t.id==='flip'){G.flip=!G.flip;render();return}
+  if(d.sc){G.i=(G.i+(+d.sc)+n)%n;G.flip=false;render();return}
+  if(d.ra!==undefined){G.ans=+d.ra;const q=G.qs[G.qi];if(q.opts[G.ans]===q.a)G.ok++;else vibrate();render();return}
+  if(t.id==='rNext'){G.qi++;G.ans=null;render();window.scrollTo(0,0);return}}
  if(d.go){go(d.go);return}
  if(d.proc){go('proc',d.proc);return}
  if(d.mission){cur=d.mission;view='mission';G=null;render();window.scrollTo(0,0);return}

@@ -618,11 +618,7 @@ const SUP_COMMON=["Register of Approved Companies (RAC)","Register of Approved D
 const DEFS=[
  ["Hazard","WHAT can cause harm. Example: oil on the hangar floor.","Safety Procedures Manual 8.3"],
  ["Risk","HOW LIKELY and HOW BAD the harm is. Risk = Likelihood x Severity.","Safety Procedures Manual 8.3"],
- ["Risk assessment","Find the hazard, give likelihood (1 to 5) and severity (A to E), read the 5x5 matrix colour, then mitigate and record in QRISP.","Safety Procedures Manual 8.3"],
- ["Likelihood scale","5 Frequent, 4 Occasional, 3 Remote, 2 Improbable, 1 Extremely improbable.","Safety Procedures Manual 8.3.1"],
- ["Severity scale","A Catastrophic, B Hazardous, C Major, D Minor, E Negligible.","Safety Procedures Manual 8.3.1"],
- ["Red / Yellow / Green risk","Red = intolerable, stop or mitigate. Yellow = tolerable with controls. Green = acceptable.","Safety Procedures Manual 8.3.3"],
- ["ALARP","As Low As Reasonably Practicable: reduce the risk as far as is sensible.","Safety Procedures Manual 8.4"],
+ ["Risk assessment","Find the hazard, give likelihood (1 to 5) and severity (A to E) on the 5x5 matrix. Red = stop, Yellow = with controls, Green = OK. Reduce it ALARP and record in QRISP.","Safety Procedures Manual 8.3"],
  ["ARMS","The risk assessment method used by the Technical department.","TPM 3.6.1 Appx-01"],
  ["SMS","Safety Management System: the company system to find hazards, manage risk and improve safety.","Technical SMS Procedure"],
  ["Fatigue","A physical and/or mental state from long work, not enough rest, stress or poor sleep. It reduces your ability to work safely.","Human Factors"],
@@ -1043,8 +1039,6 @@ function defQs(){const q=[];DEFS.forEach(d=>{
  q.push(mk('What is <b>'+esc(d[0])+'</b>?',d[1],DEFS.filter(x=>x!==d).map(x=>x[1]),'Where: '+d[2],null));
  q.push(mk('Which term is this?<div class="stepq">'+esc(d[1])+'</div>',d[0],DEFS.filter(x=>x!==d).map(x=>x[0]),'Where: '+d[2],null));});
  q.push(mk('Oil on the hangar floor is a:','Hazard',['Risk','Occurrence','Concession'],'Hazard = WHAT can cause harm. Risk = how likely and how bad.',null));
- q.push(mk('"How likely and how bad the harm is" is the:','Risk',['Hazard','Severity only','Likelihood only'],'Risk = Likelihood x Severity.',null));
- q.push(mk('A risk of <b>2A</b> means:','Likelihood 2 (Improbable), Severity A (Catastrophic)',['Likelihood A, Severity 2','Category A MEL item, 2 days','Second audit finding, level A'],'Number = likelihood, letter = severity.',null));
  return q}
 function vDefs(m){
  vStudy(m,'❓ What is...?','defs',DEFS,d=>`<b>${esc(d[0])}</b><p>${esc(d[1])}</p><p class="rf">📍 ${esc(d[2])}</p>`,

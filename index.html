@@ -63,6 +63,7 @@ h1{font-size:22px;margin:4px 0 6px}h2{font-size:18px;margin:22px 0 10px}h3{font-
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 .nav button{flex:1;border:0;background:none;padding:10px 0;font:inherit;font-size:12px;color:var(--mut);cursor:pointer}.nav button b{display:block;font-size:20px}.nav .on{color:var(--navy);font-weight:800}
 .rcard{background:var(--card);border:1px solid var(--line);border-left:5px solid #7c3aed;border-radius:12px;padding:10px 12px;margin-bottom:8px}.rcard p{margin:6px 0}.rh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.rh span{font-size:13px;color:var(--mut)}.rf{font-size:14px}.rt{font-size:14px;color:#6d28d9}
+.warn{color:#b45309;font-weight:600}.pchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pchip{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:20px;padding:6px 10px;font:inherit;font-size:13px}.pchip.on{background:#be123c;color:#fff;border-color:#be123c}
 .foot{color:var(--mut);font-size:12px;text-align:center}
 </style></head><body>
 <header><svg viewBox="0 0 64 64"><g transform="rotate(45 32 32)" fill="#fff"><path d="M32 4c2 0 3 2 3 5v16l20 12v5l-20-6v12l6 5v4l-9-3-9 3v-4l6-5V36L9 42v-5l20-12V9c0-3 1-5 3-5z"/></g></svg>
@@ -721,6 +722,99 @@ const LEG=[
  ["Part 47 applies to:","Civil aircraft in Qatar. NOT State aircraft (military, customs, police).",["All aircraft including military","Only foreign aircraft","Only helicopters"],"M10 p.14"]
 ];
 
+// Board questions bank: [group, question, model answer, where, verified(1/0)]
+const PASTQ=[
+ // ---------- REGULATIONS
+ ["Regulations","What are the QCAA rules? Name the laws and regulations.","Law 15 of 2002 is the Civil Aviation Law (15 chapters, 113 articles), amended by Law 21 of 2008, Law 3 of 2011 and Law 15 of 2018. The QCAA is now organised under Amiri Decision 66 of 2018. Under the law, the QCAA issues QCARs (hard law: WHAT) with AMC and GM (soft law: HOW).","M10 p.9-10, p.21",1],
+ ["Regulations","What is a QCAR?","Qatar Civil Aviation Regulation. A binding rule issued by the QCAA under Law 15 of 2002. QCAR 1001/2006 Part 47 (registration), 1002/2006 Part 21 (initial airworthiness), 1003/2006 (continuing airworthiness), 004/2017 (occurrence reporting), 001/2016 (air crew), 002/2016 (air operations).","M10 p.14-23",1],
+ ["Regulations","Explain QCAR 1003 of 2006.","Continuing airworthiness. It has 8 annexes: I Part-M, II Part-145, III Part-66, IV Part-147, Va Part-T, Vb Part-ML, Vc Part-CAMO, Vd Part-CAO. Each annex: Section A = organisation / person, Section B = Authority. Latest: Amendment 12 (10 Mar 2024).","M10 p.17-18",1],
+ ["Regulations","How are all the regulations linked?","Part 47 registers the aircraft. Part 21 certifies the design and gives the C of A. Then QCAR 1003 keeps it airworthy: Part-M (rules) and Part-CAMO (who manages), Part-145 (who maintains), Part-66 (who certifies), Part-147 (who trains). QCAR 002 gives the AOC to operate and QCAR 001 licenses the crew. Memory: Register, Build, Keep, Fix, Sign, Teach, Fly.","M10 p.23",1],
+ ["Regulations","What is Part 66 and how is it linked?","The aircraft maintenance licence (AML): categories A, B1, B2, B2L, B3, L and C. Part-147 trains the person, Part-66 licenses the person, and a Part-145 organisation gives the company authorisation to use the licence. Licence age 18, certifying staff 21. Valid 5 years (QCAA Form 19).","M10 p.29-46",1],
+ ["Regulations","What is Part-M?","QCAR 1003 Annex I. The measures to keep the aircraft airworthy, including its maintenance, and the conditions for the people and organisations involved. The owner / operator is responsible (M.A.201).","M10 Part-M p.206",1],
+ ["Regulations","What is Part-CAMO? Why is it important and how is it different from Part-M?","QCAR 1003 Annex Vc. The approval for the organisation that MANAGES continuing airworthiness. An AOC holder must have an approved CAMO. Part-M is the RULES for keeping the aircraft airworthy. Part-CAMO is the ORGANISATION approved to manage it. Qatar Airways CAMO: OT/002.","M10 p.23, CAME",1],
+ ["Regulations","What is Part-145?","QCAR 1003 Annex II. Approval of maintenance organisations (AMO): facilities, staff, tools, data, CRS and the MOE. Commercial and complex aircraft must be maintained by a Part-145 AMO. Qatar Airways: QCAA/AMO/03.","M10 p.23, p.74",1],
+ ["Regulations","What is Part-147?","QCAR 1003 Annex IV. Approval of maintenance training organisations: basic and type training and exams. Qatar Airways (QAMT): OT/MTO/02 (QCAA), EASA.147.0073.","MTOE",1],
+ ["Regulations","Explain Annex V and its parts.","Va Part-T: foreign-registered aircraft used by a Qatar operator. Vb Part-ML: light aircraft not used by a licensed air carrier. Vc Part-CAMO: continuing airworthiness management organisation. Vd Part-CAO: combined airworthiness organisation for non-complex aircraft.","M10 p.17",1],
+ ["Regulations","Which QCAR approvals does Qatar Airways hold? (Do not say Part-M.)","Part-145: QCAA/AMO/03 (also EASA.145.0115 and UK.145.01470). Part-CAMO: OT/002. Part-147: OT/MTO/02 (also EASA.147.0073).","MOE, CAME, MTOE",1],
+ ["Regulations","Part 47: what is it and what are its conditions?","QCAR 1001/2006. Registration of civil aircraft in Qatar, not State aircraft (military, customs, police). Section A = registration requirements, Section B = Authority. An AOC holder's aircraft must be registered under Part 47.","M10 p.14, p.23",1],
+ ["Regulations","Where do you find the aircraft registration on the aircraft?","Painted marks on the fuselage (aft, below L4/R4 doors), under the left wing, and on the nose landing gear door. The Certificate of Registration (C of R) in the documents folder. The fireproof identification plate (at the L1 door entrance / cockpit).","Part 47, aircraft",0],
+ ["Regulations","Why do we need to know about the registration?","Because it is the standard and requirement of the QCAA (Part 47). The aircraft must carry its nationality and registration marks and its C of R to fly.","Part 47",1],
+ ["Regulations","What is Part 21?","QCAR 1002/2006. Initial airworthiness: acceptance of type certificates and STCs, C of A, permit to fly, export C of A, Form 1, noise certificates, repairs, components and ADs. Design rules for large aeroplanes are CS-25.","M10 p.15, p.173",1],
+ ["Regulations","Hard law vs soft law?","Hard law = QCARs (binding, say WHAT). Soft law = AMC (one accepted way to comply) and GM (explains the meaning). You can use an Alternative Means of Compliance if the Authority accepts it.","M10 p.21",1],
+ ["Regulations","MOR and TOR reporting time?","TOR: within 12 hours. MOR to the Authority: within 72 hours.","CAP 1.8, CAP 2.8.10, M10 p.119",1],
+ // ---------- MANUALS
+ ["Manuals","How many MOEs, CAMEs, Capability Registers and MTOEs?","3 MOEs (QCAA, EASA, UK CAA). 1 CAME. 3 Capability Registers (QCAA, EASA, UK CAA). MTOE: QCAA OT/MTO/02 and EASA.147.0073.","MOE, CAME, QTR/DOC/026",1],
+ ["Manuals","What is the MOE and what are its supplements?","Maintenance Organisation Exposition: shows HOW our AMO meets Part-145. Parts 0, 1, 2, L2, 3, 4, 5, 6. 9 supplements: TPM, Shelf Life Manual, NDT Written Practices, Capability Registers, Authorised Staff List, RAC, Register of Approved Documents and Forms, Technical SMS Procedure, MRO / CAMO SMS Procedure.","MOE Part 0 / Part 5",1],
+ ["Manuals","What is the CAME and what are its supplements?","Continuing Airworthiness Management Exposition: how the CAMO (OT/002) manages airworthiness. Parts 0, 1, 2, 3, 4A, 4B, 5. 7 supplements (CTRL RJS): CAP, Technical SMS, RAC, LSM, Register of Approved Forms and Documents, Joint Procedure Manual, SMS Manual.","CAME",1],
+ ["Manuals","What is the MTOE?","Maintenance Training Organisation Exposition, prepared by QAMT. Shows how training meets Part-147. Parts 0 General, 1 Management, 2 Training and Examination, 3 Training System Quality, 4 Appendices.","MTOE",1],
+ ["Manuals","Difference between the 3 MOEs?","Same Part-145 system, approved by three authorities: QCAA (QCAA/AMO/03), EASA (EASA.145.0115), UK CAA (UK.145.01470). Parts 0 to 5 are common; Part 6 is for Qatar Airways operator procedures.","MOE",1],
+ ["Manuals","Parts of the TPM?","QTR/TEC/DOC/002 rev 7.0.0, an MOE supplement. Part 1 General, 2 Maintenance Procedures, 3 Management System, 4 Supply Chain MRO, 5 MRO Business Systems, 6 MRO Tech Services, 7 Workshops, 8 Technical Training, 9 Procurement, 10 Contracted Manpower, 13 Subcontractor, 14 Nationals' Development, 15 Customer, 16 Calibration, 18 Safety Programs and HF, 19 Engine Facility.","TPM Part 1",1],
+ ["Manuals","Sections of TPM Part 2 and Part 3?","Part 2 = Do the work: 2.1 General, 2.2 Standards / Authorisations, 2.3 Airworthiness Documentation, 2.4 Maintenance and Documentation, 2.5 Inspection, 2.6 Inventory, 2.7 Ground Handling and Safety, 2.9 Cabin and IFE, 2.11 Heavy Maintenance Planning. Part 3 = Manage the people: 3.2 Authorisations (3.2.1 system, 3.2.3 scope, 3.2.14 privileges), 3.3 Quality Notices, 3.6 risk (ARMS).","TPM",1],
+ ["Manuals","How do you know in the TPM which task is for QCAA and which for EASA?","They are separated by appendices under the same reference. Example: TPM 2.5.3 Appx-01 Robbery of A/C parts (QCAA).","TPM",0],
+ ["Manuals","Parts of the CAP?","Part 0 General, 1 Continuing Airworthiness Management Procedures, 2 Management System, 3 Contracted Maintenance, 4 Airworthiness Review, 4B Permit to Fly, A Appendices. Prepared under Part-M. VP-C&S approves CAP procedures.","CAP Part 0",0],
+ ["Manuals","Where are the cabin log and tech log procedures: TPM or CAP?","CAP. Tech log CAP 1.1.1, cabin log CAP 1.1.3 (line stations: LSM 3.3 and 3.4).","CAP 1.1.1, 1.1.3",1],
+ ["Manuals","What is the Capability Register?","QTR/DOC/026. The AMO's scope of work (inspection, test, repair, modification, overhaul). Approved by the QCAA. Minor additions in an approved ATA chapter: VP Safety. 3 registers: QCAA, EASA, UK CAA.","QTR/DOC/026",1],
+ ["Manuals","Which document has priority: MOE or TPM?","The MOE. It is the approved exposition; the TPM is its supplement and must follow it.","MOE / TPM",0],
+ // ---------- DEFECTS
+ ["Defects & MEL","All types of deferred defects?","MDD (MEL / CDL, needs the MEL Control Number from MOCC). ADD (does not affect airworthiness). CDD (cabin, in the cabin log). BDD (base deferred, more than 800 FH / 200 FC / 45 days). ND (non-defect, ATA 00).","CAP 1.20.1, CAP 1.1.3.3.4, TPM 2.4.6",1],
+ ["Defects & MEL","What is a BDD? Can it be raised in line?","Base Deferred Defect: not MDD, ADD or CDD, with a fix time of more than 800 FH / 200 FC / 45 days, so it waits for the hangar. In line, you raise an ADD and write 'Qualifies for the BDD'; MOCC / Planning checks it and gives the BDD number. Notice to crew stays until it is fixed.","TPM 2.4.6 Appx 1",1],
+ ["Defects & MEL","MEL categories and which can be extended?","A: as written in the remarks column. B: 3 days. C: 10 days. D: 120 days. Do not count the day it was written. B and C: one-time extension (RIE) by Qatar Airways. A, or any second extension: QCAA approval first.","CAP 1.1.2",1],
+ ["Defects & MEL","Who prepares the MEL?","The airline makes the MEL from the MMEL; QCAA approves it. VP Flight Operations Technical (VP-FOT) generates it and makes sure mandatory amendments are incorporated.","CAP 1.1.2",0],
+ ["Defects & MEL","At an outstation, can you raise an MEL item yourself?","No. You cannot defer under the MEL without MOCC. MOCC confirms the deferral and gives the MEL Control Number (and the AMOS work order where there is no AMOS).","CAP 1.1.1.4.5",0],
+ ["Defects & MEL","An ADD says 'duplicate inspection every 50 FH'. How do you update it after the inspection?","Do the inspection, record it in the tech log with the reference, write 'ADD REMAINS OPEN', and update the next due (FH) on the ADD / Deferral Index (QTR/PLN/056). Do not close it until the defect is fixed.","CAP 1.1.1",0],
+ ["Defects & MEL","Which cabin log items must go to the tech log? Say the last one.","32 items (communication, evacuation, oxygen, seats, signs, water). The 32nd: 'Any other defect that affects airworthiness or passenger / crew safety and security.' Mark 'TRANSFERRED TO AIRCRAFT TECH. LOG'.","CAP 1.1.3.4 Appx 1, LSM 3.4",1],
+ ["Defects & MEL","If you want to defer a task, what do you do?","Do not just skip it. Ask Planning / MOCC before it expires. For an AMP task, request an AMP variation within the limits of AMP Section 1. No variation for life-limited parts or QCAA mandatory intervals. Over the limits: NTO plus QCAA approval. If a limit is exceeded, raise a TOR.","CAP 1.2.2",1],
+ ["Defects & MEL","Weekly check cannot be done and it is expiring. What do you do?","Tell MOCC / Planning before it expires and request an AMP variation (CAP 1.2.2) within the AMP Section 1 limits. Never release the aircraft with an expired check. If it is exceeded, raise a TOR.","CAP 1.2.2",1],
+ ["Defects & MEL","Variation: what is it and who grants it?","A temporary change to the interval of an AMP task, inside the AMP Section 1 limits. Granted by the C&S department under the QCAA-approved AMP, and the QCAA is informed.","CAP 1.2.2",0],
+ ["Defects & MEL","Deviation vs Concession vs Variation?","Deviation: cannot follow approved maintenance data (AMM, SRM), handled by Engineering with an EA / DD / TSR, with OEM data. Concession: temporary deviation from an INTERNAL company procedure, form QTR/QA/032, approved by VP-C&S. Variation: temporary change to an AMP task interval (CAP 1.2.2).","CAP 1.2.2, QTR/QA/032",1],
+ ["Defects & MEL","Concession: example other than damage? Can it be used for a quarantine part awaiting documents?","Example: the MRO system is down, so records are kept on paper. A concession is only for internal procedures and cannot override regulations, so it cannot make a part without its release documents acceptable.","QTR/QA/032",1],
+ ["Defects & MEL","When you clear an entry using a Technical Notice, do you write only the TN?","No. Write the AMM reference first, then the TN reference.","CAP 1.1.1, CAP 1.9.13",1],
+ ["Defects & MEL","A part number is not in the IPC effectivity for your aircraft. What do you do?","Cross-check the Technical Notice (TN) and Engineering. Do not fit it until it is confirmed approved for that aircraft. If the data is wrong, raise a TOR.","CAP 1.9.13",0],
+ // ---------- REPORTING / SAFETY
+ ["Reporting & Safety","Types of occurrence reports and where you report them?","All in AQD (Aviation Quality Database). TOR (technical events and wrong maintenance data), VIR (voluntary, identity can be hidden), HR (hazard, anyone), OHS (injuries), GOR / CO_TOR, CO_TCR (confidential to VP Safety). ASR (pilots), CSR (cabin crew), FRF (fatigue). MOR = any of these that meets the reportable criteria.","CAP 1.8, CAP 2.8.10, TPM 2.3.1",1],
+ ["Reporting & Safety","TOR vs MOR?","TOR: internal technical report raised by maintenance within 12 hours (also for wrong or unclear maintenance data). MOR: a report that must go to the Authority within 72 hours when it meets the MOR criteria. Technical Safety reports TORs as MORs; Group Safety reports others (ASR, CSR).","TPM 2.3.1, CAP 2.11.1 Appx-01",1],
+ ["Reporting & Safety","Where do you find the MOR criteria? Give an example.","CAP 2.11.1 Appx-01 (line stations: LSM Appendix A1). Example: wrong maintenance data that could cause a hazard, a serious defect found, an incorrect assembly.","CAP 2.11.1 Appx-01",1],
+ ["Reporting & Safety","AMM or IPC discrepancy: what do you raise?","A TOR (TOR is also for inaccuracies or ambiguity in maintenance data). If it meets the MOR criteria, it is reported as an MOR.","TPM 2.3.1",1],
+ ["Reporting & Safety","What is a hazard? Example? Where do you report it?","A condition, object or activity that can cause injury, damage or loss. Example: oil on the hangar floor. Technical staff report it with a VIR in AQD.","Safety Procedures Manual 8.3, TPM 2.3.1",1],
+ ["Reporting & Safety","Hazard vs risk?","Hazard = WHAT can cause harm. Risk = HOW LIKELY and HOW BAD (likelihood 1 to 5 x severity A to E, 5x5 matrix).","Safety Procedures Manual 8.3",1],
+ ["Reporting & Safety","Dirty dozen?","Lack of communication, complacency, lack of knowledge, distraction, lack of teamwork, fatigue, lack of resources, pressure, lack of assertiveness, stress, lack of awareness, norms.","Human Factors",1],
+ ["Reporting & Safety","Give an example of lack of communication.","Shift change: a panel was left open but not written in the handover, so the next shift closes up without knowing. Prevent it: written handover (TPM 2.3.5) and tech log entries.","TPM 2.3.5",1],
+ ["Reporting & Safety","Just culture and the SMS cultures?","Just culture: trust, report errors without fear, but a clear line for unacceptable behaviour. Also reporting culture, learning culture and informed culture.","Technical SMS Procedure",1],
+ ["Reporting & Safety","A staff member is tired and fatigued. You are the supervisor. What do you do?","Remove him from critical tasks, give lighter work or full supervision, breaks, monitor him, advise a doctor, or send him off duty (not driving alone). Raise a fatigue report.","TPM (fatigue), FRF",0],
+ ["Reporting & Safety","Extreme weather in Doha: precautions?","Heat, humidity, sandstorms. Stay hydrated, avoid long exposure, take rest periods, brief the team. Line Shift Manager asks MOCC for hangar space for tasks that cannot be done safely outside.","TPM ground handling",0],
+ ["Reporting & Safety","What is EWIS?","Electrical Wiring Interconnection System: all wires, connectors and related parts. Protect it during work (no chafing, keep routing and clamps).","Human Factors / EWIS",1],
+ ["Reporting & Safety","What is CDCCL?","Critical Design Configuration Control Limitation: a design feature (mainly fuel tank safety) that must never be changed. If touched, write 'CDCCL requirements fulfilled'. Changing it needs OEM and authority approval.","CAP 1.1.1, ALS",1],
+ ["Reporting & Safety","Quality Notices: types and examples?","Issued by Compliance and Safety under VP-C&S, held in QTR/TEC/DOC/024. 3 types: Regulation / Policies / Procedures, Safety and Investigation, Audit Finding. Implementation is mandatory.","TPM 3.3.1, LSM 3.7",1],
+ ["Reporting & Safety","Technical Notices: categories?","Issued by Engineering (VP-E) to share maintenance and safety information. Categories: Safety related / Mandatory, Maintenance Advice, Information.","CAP 1.9.13",0],
+ // ---------- AUTHORISATION / CRS
+ ["Authorisation & CRS","What is a CRS and when can you issue it (conditions)?","Certificate of Release to Service: the work was done under Part-145 and is ready for service. Only when: approved data at the latest revision, approved parts with a serviceable label, calibrated tools, a controlled environment, task card signed step by step, date and time, AMO approval number and your authorisation number. No known non-compliance that endangers the flight.","MOE 2.16, TPM 2.2.4",1],
+ ["Authorisation & CRS","On which documents can a CRS be issued?","Line: tech log (ATLP). Base: final CRS by Category C in the M&E system (QTR/MNT/584 if the system is down), after B1/B2 inspection. Workshop, engine and NDT: Form 1 or internal release QTR/MNT/011.","TPM 2.2.4, 2.2.8",1],
+ ["Authorisation & CRS","A component is given to you to install. How do you issue the CRS?","Check the part: correct P/N and S/N against the IPC and effectivity, serviceable label / Form 1 valid, no damage, shelf life. Install per the AMM, test, record the IPC reference and the old / new P/N and S/N in the tech log, then sign the CRS.","CAP 1.1.1, TPM 2.2.4",1],
+ ["Authorisation & CRS","What do you check on a serviceable tag / Form 1?","P/N, S/N, description, quantity, status (overhauled, repaired, new), approval number of the organisation, signature and date, work done reference, and it matches the actual part.","Part 21 / TPM 2.6",0],
+ ["Authorisation & CRS","Who issues the serviceable label?","Stores (the authorised store keeper / inspector) after receiving inspection.","TPM 2.6",0],
+ ["Authorisation & CRS","A part from the pick slip has no visible P/N or S/N on the plate, but has a serviceable label. Do you accept it?","No. Reject it, raise a TOR, fit an investigation label and send it to the quarantine store.","TPM 2.6",1],
+ ["Authorisation & CRS","How do you make sure the tools are correct?","Tool listed in the AMM task, serviceable, calibration label in date, tool control (sign out / sign in, count before and after).","TPM 2.5 / tool control",1],
+ ["Authorisation & CRS","Where do you find your authorisation?","In AMPPS. The authorisation card has a QR code on the back that links to the certificate in AMPPS. Wear the card above the waist. Authorisation system: TPM 3.2.1.","TPM 3.2.1",1],
+ ["Authorisation & CRS","How early and how late can you renew your authorisation?","Apply in AMPPS from 60 days up to 7 days before expiry.","QN 1.1, TPM 3.2.1",0],
+ ["Authorisation & CRS","Away from work for one year: can you sign directly?","No. Certifying staff need at least 6 months of relevant experience in the preceding 2 years, plus continuation training. Otherwise the privilege is not valid until you meet the requirement again.","M10 p.36, TPM 3.2",1],
+ ["Authorisation & CRS","Category A: definition and scope? Where?","CRS for minor scheduled line maintenance and simple defect rectification, only for tasks endorsed on the authorisation that he personally performed.","TPM 3.2.2, M10 p.33",0],
+ ["Authorisation & CRS","Can Category A sign for others?","No. Only for tasks he personally performed.","M10 p.33, TPM 3.2.14",1],
+ ["Authorisation & CRS","B1 vs B1-Limited?","B1 full: structure, powerplant, mechanical and electrical; avionics only simple tests, no troubleshooting. B1-LIM Aircraft: airframe and powerplant, excluding electrical and avionics. B1-LIM BSI: borescope. B1-LIM Cabin: cabin maintenance only.","TPM 3.2.3",1],
+ ["Authorisation & CRS","My B1-Limited Cabin scope? Where?","Cabin tasks in transit, daily, weekly, A and C checks; portable emergency equipment; robbery of cabin items; MTC, ESWC and EO for cabin; raise and clear CDD, ADD, MDD, EDD for cabin items with only a simple operational test. Based on QCAA/AMO/03.","TPM 3.2.3 Appx-06",1],
+ ["Authorisation & CRS","Your duties and responsibilities? Where?","Licensed Aircraft Technician - Cabin: rectify cabin defects quickly and safely for a 5-star cabin, set priorities, follow procedures, complete documents before end of shift, check parts are approved, keep my authorisation valid.","TPM Table 2-1-3 Appx-09-15, TPM 3.2.14",1],
+ ["Authorisation & CRS","Shift handover: what do you do?","Stop at a safe point, record the work done and not done on the task card / handover sheet, sign, and brief the next engineer face to face. Open items stay open in the tech log.","TPM 2.3.5, MOE 2.26",1],
+ // ---------- SITUATIONS
+ ["Situations","Someone asks you to remove a passenger seat. What do you do first?","Open a tech log entry (and work order / task card) before starting any job on the aircraft. Then follow the AMM.","CAP 1.1.1",1],
+ ["Situations","A top-of-wing panel has 4 stuck screws and you must leave it open. What do you do?","Raise an NRC for the stuck screws, write the open panel in the tech log until closed, and fit a long streamer so it is visible from the ground. Hand it over.","CAP 1.1.1, TPM 2.3.5",0],
+ ["Situations","Robbery procedure?","MOCC Duty Manager approval. Raise E-AMR (NOTSTK), get approved data. Rob in order: bonded store, workshop, C-check aircraft, A-check aircraft, standby aircraft. Two robbery labels QTR/MNT/007, TLP entry and NRC.","TPM 2.5.3 (Appx-01 QCAA)",1],
+ ["Situations","Robbery from the next higher assembly (NHA) at stores?","Same robbery procedure: MOCC approval, approved data, robbery labels QTR/MNT/007 on donor and receiver, records updated, and the NHA marked as robbed (not serviceable) until the part is replaced.","TPM 2.5.3",0],
+ ["Situations","Cargo spillage: what do you do?","Find the source (aircraft system or cargo) and record in the tech log. Tell MOCC and the Line Shift Manager. Check the cargo manifest: harmless or hazardous. Clean and sample. Raise ADDs for re-inspection (14 days and 6 months) and a TOR.","TPM 2.7.29",0],
+ ["Situations","Fuel spillage precautions?","Stop the work, no ignition sources, tell the fire service, clean up. Raise a TOR if the spill is large (more than 6 feet).","TPM 2.7 ground handling",0],
+ ["Situations","Towing procedure reference?","TPM 2.7.3.","TPM 2.7.3",0],
+ ["Situations","Damage found on the aircraft: new or old? What do you do?","Check the ADBC (Aircraft Damage chart) for existing damage. If it is new or bigger, assess it per the SRM, record it, and raise a TOR if needed.","CAP 1.11.6",1],
+ ["Situations","Documents on board: where and which sections?","CAP 1.11.5 (QTR/PLN/026), LSM 3.9. Remember 6-5-3: Section 1 every flight, Section 2 Doha, Section 3 weekly. If a Section 1 document is missing: CAP 1.11.5.3.4.","CAP 1.11.5",1]
+];
+
 // ---------- helpers
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -762,7 +856,7 @@ function qMix(p){return [qFirst(p),qNext(p),qForm(p),qRef(p),qWho(p),...qDec(p)]
 let view='home',cur=null,G=null;
 function go(v,arg){view=v;cur=arg||cur;G=null;render();window.scrollTo(0,0)}
 function render(){touchDay();const m=$('#main');
- ({home:vHome,proc:vProc,mission:vMission,sim:vSim,board:vBoard,forms:vForms,exam:vExam,lib:vLib,regs:vRegs,paras:vParas,where:vWhere,man:vMan,defs:vDefs,leg:vLeg})[view](m);
+ ({home:vHome,proc:vProc,mission:vMission,sim:vSim,board:vBoard,forms:vForms,exam:vExam,lib:vLib,regs:vRegs,paras:vParas,where:vWhere,man:vMan,defs:vDefs,leg:vLeg,past:vPast})[view](m);
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===view||(view==='proc'&&b.dataset.go==='lib')||(view==='mission'&&b.dataset.go==='lib')));}
 
 // ---------- home
@@ -779,6 +873,7 @@ function vHome(m){const r=recommend().slice(0,3),d=daysLeft(),ms=mastery();
   <button class="game" data-go="sim" style="--c:#dc2626"><b>🛫 Shift Simulator</b><span>Real situations, all procedures mixed. 3 lives.</span></button>
   <button class="game" data-go="board" style="--c:#0d9488"><b>📚 Board 20</b><span>The 20 documents: where to find, what to say.</span></button>
   <button class="game" data-go="forms" style="--c:#d97706"><b>🧾 Form Match</b><span>Match every form number to its use.</span></button>
+  <button class="game" data-go="past" style="--c:#be123c"><b>🎯 Board Questions</b><span>${PASTQ.length} real questions from past boards. Say it, then check.</span></button>
   <button class="game" data-go="exam" style="--c:#2563eb"><b>🎓 Mock Board</b><span>24 questions: 50% regulation, 50% procedure. Pass 75%.</span></button>
   <button class="game" data-go="leg" style="--c:#b45309"><b>📜 Legislation (M10)</b><span>Laws, QCARs, Part-66, Part-145, findings. Board tester favourite.</span></button>
   <button class="game" data-go="where" style="--c:#dc2626"><b>📍 Where to Find</b><span>"Where can you find the MDD procedure?" Answer like the board.</span></button>
@@ -964,8 +1059,30 @@ function vLeg(m){
  vStudy(m,'📜 Legislation (M10)','leg',LEG,l=>`<p><small>${esc(l[0])}</small></p><p><b>${esc(l[1])}</b></p><p class="rf">📍 ${esc(l[3])}</p>`,
  `<div class="trick"><b>Ladder</b>Law 15 of 2002 (the law) &gt; QCARs (hard law: WHAT) &gt; AMC and GM (soft law: HOW) &gt; company manuals (MOE, CAME) &gt; procedures (TPM, CAP).</div><table class="ft">${LEG.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}<br><small>📍 ${esc(l[3])}</small></td></tr>`).join('')}</table>`,legQs)}
 
+
+// ---------- past board questions (self-check drill)
+function vPast(m){
+ const groups=[...new Set(PASTQ.map(x=>x[0]))];
+ if(!G)G={mode:'drill',grp:'All',q:null,i:0,show:false,ok:0,again:0};
+ const tabs=`<div class="tabs"><button class="${G.mode==='drill'?'on':''}" data-pm="drill">Drill</button><button class="${G.mode==='learn'?'on':''}" data-pm="learn">Learn</button></div>`;
+ const chips=`<div class="pchips">${['All',...groups].map(g=>`<button class="pchip ${G.grp===g?'on':''}" data-pg="${esc(g)}">${esc(g)}</button>`).join('')}</div>`;
+ const pool=PASTQ.filter(x=>G.grp==='All'||x[0]===G.grp);
+ const ans=x=>`<p>${esc(x[2])}</p><p class="rf">📍 ${esc(x[3])}${x[4]?'':' <span class="warn">⚠ check in the manual</span>'}</p>`;
+ if(G.mode==='learn'){m.innerHTML=`<h2>🎯 Board Questions</h2>${tabs}${chips}`+pool.map((x,k)=>`<div class="rcard" style="border-left-color:#be123c"><p><b>${k+1}. ${esc(x[1])}</b></p>${ans(x)}</div>`).join('');return}
+ if(!G.q){G.q=shuffle(pool.map(x=>PASTQ.indexOf(x)));G.i=0;G.ok=0;G.again=0;G.show=false}
+ if(G.i>=G.q.length){if(!G.saved){addXP(G.ok*2);G.saved=1}m.innerHTML=`<h2>🎯 Board Questions</h2>${tabs}${chips}<div class="result"><div class="big">✅ ${G.ok}</div><p>Knew it first time: ${G.ok}. Repeated: ${G.again}.</p></div><div class="ctl"><button class="btn" data-pr="1">↻ Again</button></div>`;return}
+ const x=PASTQ[G.q[G.i]];
+ m.innerHTML=`<h2>🎯 Board Questions</h2>${tabs}${chips}<div class="qn">${G.i+1} / ${G.q.length} · ${esc(x[0])}</div><div class="q">${esc(x[1])}</div>
+ ${G.show?`<div class="why g">${ans(x)}</div><div class="ctl"><button class="btn ghost" data-pk="0">🔁 Again</button><button class="btn" data-pk="1">✅ I knew it</button></div>`:`<p class="rf">Say your answer out loud like at the board, then tap.</p><div class="ctl"><button class="btn" data-ps="1">Show answer</button></div>`}`}
+
 // ---------- events
 document.addEventListener('click',e=>{const t=e.target.closest('button,#flip');if(!t)return;const d=t.dataset;
+ if(view==='past'&&G){
+  if(d.pm){G.mode=d.pm;render();return}
+  if(d.pg){G.grp=d.pg;G.q=null;G.saved=0;render();return}
+  if(d.pr){G.q=null;G.saved=0;render();return}
+  if(d.ps){G.show=true;render();return}
+  if(d.pk!==undefined){if(d.pk==='1'){if(!G.rep||!G.rep.has(G.q[G.i]))G.ok++}else{G.again++;G.rep=G.rep||new Set();G.rep.add(G.q[G.i]);G.q.push(G.q[G.i])}G.i++;G.show=false;render();window.scrollTo(0,0);return}}
  if((view==='regs'||view==='paras'||view==='where'||view==='man'||view==='defs'||view==='leg')&&G){const n=(view==='regs'?REGS:view==='paras'?PARAS:view==='man'?manFacts():view==='defs'?DEFS:view==='leg'?LEG:WHERE).length;
   if(d.sm){G={mode:d.sm,i:0,flip:false,qs:null,qi:0,ans:null,ok:0};render();return}
   if(t.id==='flip'){G.flip=!G.flip;render();return}

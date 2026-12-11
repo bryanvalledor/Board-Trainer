@@ -497,12 +497,15 @@ const REGS=[
  ["Part 66","Continuing airworthiness","QCAR 1003/2006 Annex III","The Aircraft Maintenance Licence (AML): categories A, B1, B2, B3 and C, basic knowledge modules and experience.","Engineers and technicians (the person)","66 = my licence"],
  ["Part 147","Continuing airworthiness","QCAR 1003/2006 Annex IV","Approval of Maintenance Training Organisations: basic training, type training and exams.","Training schools","147 = the school"],
  ["Part CAMO","Continuing airworthiness","QCAR 1003/2006 Annex Vc","Continuing Airworthiness Management Organisation: plans and controls airworthiness, CAME, airworthiness reviews. Qatar Airways: OT/002.","The CAMO (the airworthiness brain / planner)","CAMO = the brain that plans"],
- ["Part ARO","Air operations","QCAR 002 (Air Operations)","Authority Requirements for Air Operations: how the authority oversees operators, issues the AOC, audits and findings.","The authority (QCAA)","ARO = Authority"],
- ["Part ORO","Air operations","QCAR 002 (Air Operations)","Organisation Requirements for Air Operations: the operator's management system, manuals, crew training and flight time.","The air operator (AOC holder)","ORO = Organisation (Operator)"],
- ["Part CAT","Air operations","QCAR 002 (Air Operations)","Commercial Air Transport operations: how airline flights are flown, fuel, performance, MEL use.","Airlines (commercial flights)","CAT = Commercial Air Transport"],
- ["Part SPA","Air operations","QCAR 002 (Air Operations)","Specific Approvals: ETOPS, PBN / RNAV, low visibility operations, dangerous goods.","Operators that need special approvals","SPA = Special Approvals"],
- ["Part FCL","Aircrew","QCAR 001 Annex I","Flight Crew Licensing: pilot licences (PPL, CPL, ATPL), ratings and checks.","Pilots","FCL = Flight Crew Licence"],
- ["Part ORA","Aircrew","QCAR 001","Organisation Requirements for Aircrew: approval of pilot training organisations (ATO).","Pilot training schools","ORA = Organisation for Aircrew"],
+ ["Part-T","Continuing airworthiness","QCAR 1003/2006 Annex Va","Continuing airworthiness of aircraft registered in a FOREIGN country but used by a Qatar operator.","Qatar operators using foreign-registered (leased) aircraft","T = Third country (foreign) aircraft"],
+ ["Part-ML","Continuing airworthiness","QCAR 1003/2006 Annex Vb","Lighter continuing airworthiness rules for LIGHT aircraft not used by a licensed air carrier.","Owners of light aircraft","ML = Maintenance Light"],
+ ["Part-CAO","Continuing airworthiness","QCAR 1003/2006 Annex Vd","Combined Airworthiness Organisation: management and/or maintenance in one approval, for non-complex aircraft not used by a licensed air carrier.","Small organisations (non-complex aircraft)","CAO = Combined (CAMO + AMO light)"],
+ ["Part ARO","Air operations","QCAR 002 of 2016 (Air Operations)","Authority Requirements for Air Operations: how the authority oversees operators, issues the AOC, audits and findings.","The authority (QCAA)","ARO = Authority"],
+ ["Part ORO","Air operations","QCAR 002 of 2016 (Air Operations)","Organisation Requirements for Air Operations: the operator's management system, manuals, crew training and flight time.","The air operator (AOC holder)","ORO = Organisation (Operator)"],
+ ["Part CAT","Air operations","QCAR 002 of 2016 (Air Operations)","Commercial Air Transport operations: how airline flights are flown, fuel, performance, MEL use.","Airlines (commercial flights)","CAT = Commercial Air Transport"],
+ ["Part SPA","Air operations","QCAR 002 of 2016 (Air Operations)","Specific Approvals: ETOPS, PBN / RNAV, low visibility operations, dangerous goods.","Operators that need special approvals","SPA = Special Approvals"],
+ ["Part FCL","Aircrew","QCAR 001 of 2016 (Aircrew) Annex I","Flight Crew Licensing: pilot licences (PPL, CPL, ATPL), ratings and checks.","Pilots","FCL = Flight Crew Licence"],
+ ["Part ORA","Aircrew","QCAR 001 of 2016 (Aircrew)","Organisation Requirements for Aircrew: approval of pilot training organisations (ATO).","Pilot training schools","ORA = Organisation for Aircrew"],
  ["QCAR-004","Reporting","QCAR-004 of 2017","Occurrence reporting: what must be reported to the QCAA (MOR) and when.","Everyone: operators, AMOs, staff","004 = report it"]
 ];
 // Key paragraphs: [paragraph, title, meaning]
@@ -660,6 +663,64 @@ const DEFS=[
  ["Technical Notice (TN)","Engineering information notice.","CAP 1.9.13, LSM 3.6"]
 ];
 
+// Legislation facts from Module 10 notes: [question, answer, [wrong1,wrong2,wrong3], where]
+const LEG=[
+ ["How many annexes does QCAR 1003/2006 have?","8 (I M, II 145, III 66, IV 147, Va T, Vb ML, Vc CAMO, Vd CAO)",["5 (M, 145, 66, 147, CAMO)","4 (M, 145, 66, 147)","6 (M, 145, 66, 147, T, CAMO)"],"M10 p.17"],
+ ["In each QCAR 1003 annex, Section A and Section B are:","A = requirements for the organisation / person. B = procedure for the Authority.",["A = Authority, B = organisation","A = aircraft, B = components","A = line, B = base"],"M10 p.17"],
+ ["QCARs (hard law) say ___ ; AMC and GM (soft law) say ___.","WHAT must be done ; HOW it can be done",["HOW ; WHAT","WHO ; WHEN","WHEN ; WHERE"],"M10 p.21"],
+ ["What is an AMC?","Acceptable Means of Compliance: a non-binding standard showing one way to comply with the QCAR",["A binding Implementing Rule","An Airworthiness Maintenance Certificate","A manufacturer's maintenance manual"],"M10 p.21"],
+ ["What is GM?","Guidance Material: non-binding material that explains the meaning of a requirement",["General Maintenance task card","A binding regulation","A Ground Manual for handling"],"M10 p.21"],
+ ["Can an organisation use a different way than the AMC?","Yes, an Alternative Means of Compliance, if the Authority accepts it",["No, the AMC is mandatory","Only the manufacturer can","Only during an AOG"],"M10 p.21"],
+ ["Which national requirements did Qatar first adopt?","UK requirements, then EASA rules made into QCARs (Qatarised)",["FAA rules only","ICAO Annexes only, no national rules","GCC rules"],"M10 p.12"],
+ ["Law 15 of 2002 has:","15 chapters, 113 articles",["5 parts, 30 articles","12 chapters, 96 articles","20 chapters, 150 articles"],"M10 p.9"],
+ ["Law 15 of 2002 was amended by:","Law 21 of 2008, Law 3 of 2011 and Law 15 of 2018",["Law 16 of 2001 only","Amiri Decision 66 of 2018 only","QCAR 1003 of 2006"],"M10 p.9-10"],
+ ["What is the current rule for the QCAA organisation (Law 16 of 2001 repealed)?","Amiri Decision No. 66 of 2018 (reorganisation of the Civil Aviation Authority)",["Law 15 of 2018","Council of Ministers Resolution 4 of 1995","QCAR 004 of 2017"],"M10 p.10"],
+ ["QCAR 001 of 2016 is the:","Air Crew Regulation (pilot licences, medical)",["Air Operations Regulation (AOC)","Occurrence Reporting Regulation","Aircraft Registration Regulation"],"M10 p.23"],
+ ["QCAR 002 of 2016 is the:","Air Operations Regulation (AOC)",["Air Crew Regulation","Continuing Airworthiness Regulation","Occurrence Reporting Regulation"],"M10 p.23"],
+ ["QCAR 004 of 2017 is about:","Occurrence reporting: report, analyse and follow up occurrences. Aim: prevention, not blame.",["Aircraft registration","Maintenance licences","Air operator certificates"],"M10 p.20"],
+ ["QCAR 004 of 2017 came into effect on:","5 March 2017",["1 January 2017","30 September 2006","10 March 2024"],"M10 p.20"],
+ ["The QCAR 1003 parts first came into effect on:","30 September 2006",["5 March 2017","1 August 2001","10 March 2024"],"M10 p.12"],
+ ["Latest amendment to QCAR 1003/2006 in the notes:","Amendment 12, applicable 10 March 2024",["Amendment 3, 2016","QCAR 097 of 2022 only","Amendment 28, 2023"],"M10 p.18"],
+ ["To operate commercially, an operator needs:","An AOC under QCAR 002, a Part-CAMO approval, and aircraft registered under Part 47",["Only a Part-145 approval","Only a C of A","Only a Part-66 licence"],"M10 p.23"],
+ ["Who must maintain commercial / complex aircraft?","An organisation approved under QCAR 1003 Annex II (Part-145)",["Any licensed engineer alone","The manufacturer only","The CAMO only"],"M10 p.23"],
+ ["Part-66 licence categories are:","A, B1, B2, B2L, B3, L and C",["A, B1, B2 and C only","B1, B2 and C only","A, B, C and D"],"M10 p.29"],
+ ["B1.1 means:","Aeroplanes, turbine",["Aeroplanes, piston","Helicopters, turbine","Avionics"],"M10 p.29"],
+ ["Category B3 covers:","Piston-engine non-pressurised aeroplanes of 2,000 kg MTOM and below",["Turbine helicopters","All large aeroplanes","Avionics only"],"M10 p.29"],
+ ["Minimum age for a Part-66 licence / for Part-145 certifying staff:","18 years / 21 years",["21 / 25 years","16 / 18 years","18 / 18 years"],"M10 p.32"],
+ ["B1 privileges:","CRS for structure, powerplant, mechanical and electrical systems, and avionics needing only simple tests (no troubleshooting)",["CRS for all avionics with troubleshooting","Only base maintenance CRS","Only minor scheduled line maintenance"],"M10 p.33"],
+ ["Category A privileges:","CRS for minor scheduled line maintenance and simple defect rectification, only for tasks personally performed and endorsed",["CRS after a C-check","Any avionics task","Airworthiness reviews"],"M10 p.33"],
+ ["The Part-66 licence becomes invalid after:","5 years from last issue or change, unless sent to the Authority to verify",["2 years","1 year","It never expires"],"M10 p.46"],
+ ["Form used to renew the Part-66 licence:","QCAA Form 19",["QCAA Form 1","QCAA Form 3","QCAA Form 20b"],"M10 p.46"],
+ ["Is licence validity affected by recent experience?","No. The licence stays valid; only the privileges need recent experience.",["Yes, it is cancelled after 6 months","Yes, after 1 year without work","Only for category A"],"M10 p.46"],
+ ["Certifying staff recency (Part-145):","At least 6 months of relevant maintenance experience in the preceding 2 years",["1 month in the last year","12 months in the last 5 years","No recency needed"],"M10 p.36"],
+ ["Certifying staff must show their authorisation to an authorised person within:","24 hours",["72 hours","7 days","12 hours"],"M10 p.99"],
+ ["Personnel records are kept:","While the person works there, and at least 3 years after they leave or the authorisation is withdrawn",["1 year after leaving","5 years after leaving","Only while they work there"],"M10 p.99"],
+ ["Part-145 maintenance records are kept for:","3 years from the date the aircraft or component was released",["1 year","5 years","2 years"],"M10 p.118"],
+ ["Part-145 external occurrence report: report within","72 hours of identifying the condition",["12 hours","24 hours","7 days"],"M10 p.119"],
+ ["The maintenance man-hour plan is reviewed at least every:","3 months (significant deviation = more than 25% shortfall in a month)",["12 months","6 months","Every shift"],"M10 p.86"],
+ ["Who is normally the Accountable Manager?","The Chief Executive: ensures all maintenance can be financed and done to the required standard",["The Quality Manager","The Base Maintenance Manager","A certifying engineer"],"M10 p.84"],
+ ["QCAA Form 3 is:","The Part-145 maintenance organisation approval certificate",["The application form","The component release certificate","The licence renewal form"],"M10 p.75"],
+ ["QCAA Form 2 is:","The application for organisation approval (Part-145, CAMO, CAO)",["The approval certificate","The CRS form","The occurrence report"],"M10 p.75"],
+ ["QCAA Form 1 is:","The authorised release certificate for components",["The licence renewal","The organisation certificate","The Permit to Fly"],"M10 p.101"],
+ ["Part-145 class rating A:","Aircraft maintenance (base or line), components only while fitted",["Uninstalled engines and APU","Uninstalled components","NDT as a separate service"],"M10 p.79"],
+ ["Part-145 class rating B:","Uninstalled engines and APU",["Aircraft","Uninstalled components","NDT"],"M10 p.79"],
+ ["Part-145 class rating C:","Uninstalled components (not engines or APU)",["Aircraft","Engines and APU","NDT"],"M10 p.79"],
+ ["Part-145 class rating D1:","Non-Destructive Testing (NDT) as a task for another organisation",["Design approval","Aircraft painting","Line maintenance"],"M10 p.79"],
+ ["Line maintenance means:","Limited maintenance done while the aircraft stays in the operating environment",["Any maintenance other than base","Engine overhaul","Component shop work"],"M10 p.77"],
+ ["Base maintenance means:","Any aircraft maintenance other than line maintenance",["Only C-checks","Only engine changes","Transit checks"],"M10 p.77"],
+ ["Level 1 finding:","Non-compliance that ENDANGERS the flight (lowers safety seriously)",["Non-compliance that MAY endanger the flight","An observation only","A paperwork typo"],"M10 p.130"],
+ ["Level 2 finding:","Non-compliance that MAY endanger the flight",["Non-compliance that endangers the flight","An observation","A customer complaint"],"M10 p.130"],
+ ["After a finding, the organisation must:","Find the root cause, make a corrective action plan, and show it is done to the Authority",["Only fix the defect","Pay a fine","Wait for the next audit"],"M10 p.130"],
+ ["Root cause analysis looks for:","WHY it happened (system, human, organisation factors), not WHO did it",["Who to blame","Only the direct cause","The cost of the error"],"M10 p.130"],
+ ["What must be done with an Authority observation?","Give it due consideration and record the decision taken",["Ignore it","Treat it as a Level 1 finding","Close it in 24 hours"],"M10 p.130"],
+ ["Where are aircraft placards and markings defined?","In the aircraft type design (TCDS, STC, Flight Manual, AMM, IPC)",["Only in the MOE","Only in the CAME","In the tech log"],"M10 p.171"],
+ ["Why are placards important?","Missing or unreadable placards can cause mistakes (towing, refuelling) and damage",["Only for appearance","Only for passengers","They are optional"],"M10 p.171"],
+ ["Law 14 of 2014 is:","Cybercrime Prevention Law",["Personal Data Privacy Law","Civil Aviation Law","Civil Service Law"],"M10 p.347"],
+ ["Law 13 of 2016 is:","Personal Data Privacy Protection Law",["Cybercrime Prevention Law","Civil Aviation Law","Aircraft registration"],"M10 p.349"],
+ ["From 1 April 2022, a UK operator can accept an EASA Form 1 (after maintenance) only if:","The EU/EASA organisation applied for UK approval by 31 March 2022",["Always, no conditions","Never","Only for new parts from production"],"M10 p.322"],
+ ["Part 47 applies to:","Civil aircraft in Qatar. NOT State aircraft (military, customs, police).",["All aircraft including military","Only foreign aircraft","Only helicopters"],"M10 p.14"]
+];
+
 // ---------- helpers
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -701,7 +762,7 @@ function qMix(p){return [qFirst(p),qNext(p),qForm(p),qRef(p),qWho(p),...qDec(p)]
 let view='home',cur=null,G=null;
 function go(v,arg){view=v;cur=arg||cur;G=null;render();window.scrollTo(0,0)}
 function render(){touchDay();const m=$('#main');
- ({home:vHome,proc:vProc,mission:vMission,sim:vSim,board:vBoard,forms:vForms,exam:vExam,lib:vLib,regs:vRegs,paras:vParas,where:vWhere,man:vMan,defs:vDefs})[view](m);
+ ({home:vHome,proc:vProc,mission:vMission,sim:vSim,board:vBoard,forms:vForms,exam:vExam,lib:vLib,regs:vRegs,paras:vParas,where:vWhere,man:vMan,defs:vDefs,leg:vLeg})[view](m);
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===view||(view==='proc'&&b.dataset.go==='lib')||(view==='mission'&&b.dataset.go==='lib')));}
 
 // ---------- home
@@ -718,7 +779,8 @@ function vHome(m){const r=recommend().slice(0,3),d=daysLeft(),ms=mastery();
   <button class="game" data-go="sim" style="--c:#dc2626"><b>🛫 Shift Simulator</b><span>Real situations, all procedures mixed. 3 lives.</span></button>
   <button class="game" data-go="board" style="--c:#0d9488"><b>📚 Board 20</b><span>The 20 documents: where to find, what to say.</span></button>
   <button class="game" data-go="forms" style="--c:#d97706"><b>🧾 Form Match</b><span>Match every form number to its use.</span></button>
-  <button class="game" data-go="exam" style="--c:#2563eb"><b>🎓 Mock Board</b><span>25 questions. Pass mark 75%.</span></button>
+  <button class="game" data-go="exam" style="--c:#2563eb"><b>🎓 Mock Board</b><span>24 questions: 50% regulation, 50% procedure. Pass 75%.</span></button>
+  <button class="game" data-go="leg" style="--c:#b45309"><b>📜 Legislation (M10)</b><span>Laws, QCARs, Part-66, Part-145, findings. Board tester favourite.</span></button>
   <button class="game" data-go="where" style="--c:#dc2626"><b>📍 Where to Find</b><span>"Where can you find the MDD procedure?" Answer like the board.</span></button>
   <button class="game" data-go="defs" style="--c:#ea580c"><b>❓ What is...?</b><span>Hazard, risk, MDD, CRS... Say the meaning like the board.</span></button>
   <button class="game" data-go="man" style="--c:#0f766e"><b>📚 Manuals</b><span>MOE, CAME, CAP, TPM, LSM, RAC, MTOE: parts, sections, supplements.</span></button>
@@ -800,7 +862,7 @@ function vForms(m){
 
 // ---------- mock board
 function vExam(m){
- if(!G){const qs=shuffle(PROCS.flatMap(p=>qMix(p))).slice(0,9).concat(shuffle(regQs()).slice(0,4),shuffle(whereQs()).slice(0,3),shuffle(manQs()).slice(0,2),shuffle(defQs()).slice(0,2),shuffle(BOARD).slice(0,5).map(b=>mk('Where do you find: <b>'+esc(b[0])+'</b>?',b[1],BOARD.filter(x=>x[1]!==b[1]).map(x=>x[1]),b[2],null)));G={qs:shuffle(qs),qi:0,ok:0,ans:null,missed:new Set()}}
+ if(!G){const reg=shuffle(regQs()).slice(0,4).concat(shuffle(legQs()).slice(0,5),shuffle(paraQs()).slice(0,3));const pro=shuffle(PROCS.flatMap(p=>qMix(p))).slice(0,7).concat(shuffle(whereQs()).slice(0,2),shuffle(manQs()).slice(0,1),shuffle(BOARD).slice(0,2).map(b=>mk('Where do you find: <b>'+esc(b[0])+'</b>?',b[1],BOARD.filter(x=>x[1]!==b[1]).map(x=>x[1]),b[2],null)));const qs=reg.concat(pro);G={qs:shuffle(qs),qi:0,ok:0,ans:null,missed:new Set()}}
  if(G.qi>=G.qs.length){const pc=Math.round(G.ok/G.qs.length*100);if(!G.saved){addXP(G.ok*5);G.saved=1}
   m.innerHTML=`<h2>Mock Board</h2><div class="result"><div class="big">${pc}%</div><h2>${pc>=75?'PASS ✅':'Below 75% ❌'}</h2><p>${G.ok} / ${G.qs.length}. Pass mark 75% (QTR/DOC/201).</p></div>${G.missed.size?`<h3>Review</h3>${[...G.missed].map(id=>card(PBY[id])).join('')}`:''}<div class="ctl"><button class="btn" data-go="exam">↻ New exam</button><button class="btn ghost" data-go="home">Home</button></div>`;return}
  const q=G.qs[G.qi];
@@ -824,7 +886,7 @@ function vStudy(m,title,tabsKey,items,cardHtml,listHtml,qfn){
  if(!G){G={mode:'list',i:0,flip:false,qs:null,qi:0,ans:null,ok:0}}
  const tabs=`<div class="tabs"><button class="${G.mode==='list'?'on':''}" data-sm="list">Learn</button><button class="${G.mode==='cards'?'on':''}" data-sm="cards">Flashcards</button><button class="${G.mode==='quiz'?'on':''}" data-sm="quiz">Quiz</button></div>`;
  if(G.mode==='list'){m.innerHTML=`<h2>${title}</h2>${tabs}${listHtml}`;return}
- if(G.mode==='cards'){const it=items[G.i];m.innerHTML=`<h2>${title}</h2>${tabs}<div class="flash" id="flip"><div class="fn">${G.i+1} / ${items.length}</div>${G.flip?`<div class="fb">${cardHtml(it)}</div>`:`<div class="ff">${esc(it[0])}<small>${view==='where'?'Tap: where do you find it?':view==='man'||view==='defs'?'Tap: what is it?':'Tap: what does it do?'}</small></div>`}</div><div class="ctl"><button class="btn ghost" data-sc="-1">◀</button><button class="btn ghost" data-sc="1">▶</button></div>`;return}
+ if(G.mode==='cards'){const it=items[G.i];m.innerHTML=`<h2>${title}</h2>${tabs}<div class="flash" id="flip"><div class="fn">${G.i+1} / ${items.length}</div>${G.flip?`<div class="fb">${cardHtml(it)}</div>`:`<div class="ff">${esc(it[0])}<small>${view==='where'?'Tap: where do you find it?':view==='leg'?'Tap: show the answer':view==='man'||view==='defs'?'Tap: what is it?':'Tap: what does it do?'}</small></div>`}</div><div class="ctl"><button class="btn ghost" data-sc="-1">◀</button><button class="btn ghost" data-sc="1">▶</button></div>`;return}
  if(!G.qs){G.qs=shuffle(qfn()).slice(0,20);G.qi=0;G.ok=0}
  if(G.qi>=G.qs.length){if(!G.saved){addXP(G.ok*3);G.saved=1}m.innerHTML=`<h2>${title}</h2>${tabs}<div class="result"><div class="big">${Math.round(G.ok/G.qs.length*100)}%</div><p>${G.ok} of ${G.qs.length} correct</p></div><div class="ctl"><button class="btn" data-sm="quiz">↻ New quiz</button></div>`;return}
  const q=G.qs[G.qi];
@@ -896,9 +958,15 @@ function vDefs(m){
  vStudy(m,'❓ What is...?','defs',DEFS,d=>`<b>${esc(d[0])}</b><p>${esc(d[1])}</p><p class="rf">📍 ${esc(d[2])}</p>`,
  `<div class="trick"><b>How to answer</b>Say what it is in one line, give one example, then say where to find it. Example: "A hazard is what can cause harm, like oil on the floor. Risk is how likely and how bad. It is in the Safety Procedures Manual 8.3."</div><table class="ft">${DEFS.map(d=>`<tr><td><b>${esc(d[0])}</b></td><td>${esc(d[1])}<br><small>📍 ${esc(d[2])}</small></td></tr>`).join('')}</table>`,defQs)}
 
+
+function legQs(){return LEG.map(l=>mk(esc(l[0]),l[1],l[2],'📍 '+l[3],null))}
+function vLeg(m){
+ vStudy(m,'📜 Legislation (M10)','leg',LEG,l=>`<p><small>${esc(l[0])}</small></p><p><b>${esc(l[1])}</b></p><p class="rf">📍 ${esc(l[3])}</p>`,
+ `<div class="trick"><b>Ladder</b>Law 15 of 2002 (the law) &gt; QCARs (hard law: WHAT) &gt; AMC and GM (soft law: HOW) &gt; company manuals (MOE, CAME) &gt; procedures (TPM, CAP).</div><table class="ft">${LEG.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}<br><small>📍 ${esc(l[3])}</small></td></tr>`).join('')}</table>`,legQs)}
+
 // ---------- events
 document.addEventListener('click',e=>{const t=e.target.closest('button,#flip');if(!t)return;const d=t.dataset;
- if((view==='regs'||view==='paras'||view==='where'||view==='man'||view==='defs')&&G){const n=(view==='regs'?REGS:view==='paras'?PARAS:view==='man'?manFacts():view==='defs'?DEFS:WHERE).length;
+ if((view==='regs'||view==='paras'||view==='where'||view==='man'||view==='defs'||view==='leg')&&G){const n=(view==='regs'?REGS:view==='paras'?PARAS:view==='man'?manFacts():view==='defs'?DEFS:view==='leg'?LEG:WHERE).length;
   if(d.sm){G={mode:d.sm,i:0,flip:false,qs:null,qi:0,ans:null,ok:0};render();return}
   if(t.id==='flip'){G.flip=!G.flip;render();return}
   if(d.sc){G.i=(G.i+(+d.sc)+n)%n;G.flip=false;render();return}

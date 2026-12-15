@@ -66,11 +66,40 @@ h1{font-size:22px;margin:4px 0 6px}h2{font-size:18px;margin:22px 0 10px}h3{font-
 .warn{color:#b45309;font-weight:600}.pchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pchip{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:20px;padding:6px 10px;font:inherit;font-size:13px}.pchip.on{background:#be123c;color:#fff;border-color:#be123c}
 .pchips.row{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.pchips.row .pchip{flex:none}
 .foot{color:var(--mut);font-size:12px;text-align:center}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 12px;margin:12px 0}
+.planh{display:flex;justify-content:space-between;align-items:baseline;padding:8px 2px 4px}.planh b{font-size:17px}.planh span{font-size:13px;color:var(--mut)}
+.pstep{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.pstep:first-of-type{border-top:0}
+.pico{width:38px;height:38px;flex:none;border-radius:50%;background:#eef2f6;display:grid;place-items:center;font-size:18px}
+.pstep.done .pico{background:var(--good);color:#fff;font-weight:800}.pstep.done .ptx b{text-decoration:line-through;color:var(--mut)}
+.ptx{flex:1;min-width:0}.ptx b{display:block}.ptx span{display:block;font-size:13px;color:var(--mut)}
+.sbtn{flex:none;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.pstep.done .sbtn{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.wrow{display:grid;grid-template-columns:1fr auto;gap:6px 8px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:11px 14px;margin:0 0 8px;font:inherit;color:inherit;cursor:pointer}
+.wn{font-weight:700}.wc{font-size:13px;color:var(--mut);align-self:center}.wrow .sbar{grid-column:1/3}
+.sbar{display:flex;height:8px;background:#e5e7eb;border-radius:9px;overflow:hidden;margin:4px 0}.sbar i{display:block;height:100%}.sbar .s1{background:var(--good)}.sbar .s2{background:#f59e0b}
+.toggle{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.toggle>div{flex:1}.toggle b{display:block}.toggle span{font-size:13px;color:var(--mut)}
+.sw{flex:none;width:52px;height:32px;border-radius:20px;border:0;background:#cbd5e1;position:relative;cursor:pointer;padding:0}.sw i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+.sw.on{background:var(--good)}.sw.on i{left:23px}
+.hook{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.hh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.hh b{color:var(--c);font-size:17px}.hh span{font-size:13px;color:var(--mut)}
+.hk{background:#f8fafc;border-left:4px solid var(--c);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:17px;font-weight:700;line-height:1.4}
+.hf{padding-left:20px;margin:6px 0}.hf li{margin-bottom:7px}.hf small{display:block;color:var(--mut)}
+li.hid{background:#f1f5f9;border:2px dashed #cbd5e1!important;color:var(--mut);cursor:pointer;border-radius:10px;padding:8px 10px;list-style-position:inside}
+.steps li.hid{padding:10px 12px 10px 48px}
+.hookmini{background:#f8fafc;border-left:5px solid var(--c);border-radius:10px;padding:10px 12px;margin-top:10px}.hookmini b{display:block;color:var(--c);font-size:13px;margin-bottom:2px}
+.src{font-size:12px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.03em;margin-top:12px}
+.sayit{text-align:center;color:var(--mut);font-size:15px;margin:14px 0 0}
+.pbar{height:6px;background:var(--line);border-radius:9px;margin:8px 0 0;overflow:hidden}.pbar i{display:block;height:100%;background:var(--teal);transition:width .2s}
+.bigbtn{display:block;width:100%;text-align:left;background:linear-gradient(135deg,#0b1f33,#0d9488);color:#fff;border:0;border-radius:14px;padding:16px;margin:8px 0 14px;font:inherit;cursor:pointer}.bigbtn b{display:block;font-size:18px}.bigbtn span{font-size:14px;opacity:.85}
+.rowh{display:flex;justify-content:space-between;align-items:center;gap:8px}.rowh h3{margin:18px 0 8px}
+.pchip.on[data-hide]{background:var(--navy);border-color:var(--navy)}
+.nav button{position:relative}#dueBadge{position:absolute;top:4px;left:50%;margin-left:6px;background:#dc2626;color:#fff;border-radius:10px;font-size:11px;font-weight:800;padding:1px 6px;line-height:16px}
+.games{grid-template-columns:1fr 1fr}.game{min-height:96px}
 </style></head><body>
 <header><svg viewBox="0 0 64 64"><g transform="rotate(45 32 32)" fill="#fff"><path d="M32 4c2 0 3 2 3 5v16l20 12v5l-20-6v12l6 5v4l-9-3-9 3v-4l6-5V36L9 42v-5l20-12V9c0-3 1-5 3-5z"/></g></svg>
 <div><b>Procedure Trainer</b><small>B1L-Cabin · Base certifying staff</small></div></header>
 <main id="main"></main>
-<nav class="nav"><button data-go="home"><b>🏠</b>Home</button><button data-go="lib"><b>📋</b>Procedures</button><button data-go="sim"><b>🛫</b>Simulator</button><button data-go="board"><b>📚</b>Board 20</button><button data-go="exam"><b>🎓</b>Mock</button></nav>
+<nav class="nav"><button data-go="home"><b>🏠</b>Today</button><button data-go="review"><b>🔁</b>Review<span id="dueBadge" style="display:none"></span></button><button data-go="drill"><b>🎯</b>Drill</button><button data-go="hooks"><b>🧠</b>Hooks</button><button data-go="exam"><b>🎓</b>Mock</button></nav>
 <script>
 // Procedure data. Each step: [text, who, form]. dec: [question, answer, "wrong1|wrong2|wrong3", why]
 const CATS=[
@@ -496,7 +525,7 @@ const REGS=[
  ["Part 21", "Initial airworthiness", "QCAR 1002/2006", "Initial Airworthiness and Certification of Aircraft, Parts and Appliances: accepts the type certificate of the State of Design, STC, C of A (Form 25), noise certificate (Form 45), Form 1, export C of A (Form 47), repairs, permit to fly (Form 20a/20b), ID plates. QCAA does NOT use the production and design organisation subparts (F, G, J).", "The aircraft owner / operator and the Authority", "21 = the birth certificate (C of A)", "Certification of Aircraft, Parts and Appliances", "M10 p.173"],
  ["Part M", "Continuing airworthiness", "QCAR 1003/2006 Annex I", "Keeping the aircraft and its parts airworthy: maintenance programme, tech log, records, components, Airworthiness Review Certificate (ARC).", "The owner / operator and the aircraft", "M = Maintain the aircraft airworthy", "Continuing Airworthiness", "M10 p.17"],
  ["Part 145", "Continuing airworthiness", "QCAR 1003/2006 Annex II", "Approval of Maintenance Organisations (AMO): facilities, staff, tools, data, certifying staff, CRS, MOE. Qatar Airways: QCAA/AMO/03.", "The maintenance organisation (the workshop / hangar)", "145 = the workshop", "Maintenance Organisation", "M10 p.17"],
- ["Part 66", "Continuing airworthiness", "QCAR 1003/2006 Annex III", "The Aircraft Maintenance Licence (AML): categories A, B1, B2, B3 and C, basic knowledge modules and experience.", "Engineers and technicians (the person)", "66 = my licence", "Certifying Staff - Maintenance", "M10 p.17"],
+ ["Part 66", "Continuing airworthiness", "QCAR 1003/2006 Annex III", "The Aircraft Maintenance Licence (AML): categories A, B1, B2, B2L, B3, L and C (M10 p.29), basic knowledge modules and experience.", "Engineers and technicians (the person)", "66 = my licence", "Certifying Staff - Maintenance", "M10 p.17"],
  ["Part 147", "Continuing airworthiness", "QCAR 1003/2006 Annex IV", "Approval of Maintenance Training Organisations: basic training, type training and exams.", "Training schools", "147 = the school", "Maintenance Training Organisation", "M10 p.17"],
  ["Part CAMO", "Continuing airworthiness", "QCAR 1003/2006 Annex Vc", "Continuing Airworthiness Management Organisation: plans and controls airworthiness, CAME, airworthiness reviews. Qatar Airways: OT/002.", "The CAMO (the airworthiness brain / planner)", "CAMO = the brain that plans", "Continuing Airworthiness Management Organisation", "M10 p.17"],
  ["Part-T", "Continuing airworthiness", "QCAR 1003/2006 Annex Va", "Continuing airworthiness of aircraft registered in a FOREIGN country but used by a Qatar operator.", "Qatar operators using foreign-registered (leased) aircraft", "T = Third country (foreign) aircraft", "Continuing Airworthiness of Aircraft registered in a Foreign Country", "M10 p.17"],
@@ -1409,6 +1438,47 @@ const BANKQ=[
 ["proc", "In the Line Station Manual, which part is \"Communication Procedures\"?", "Part 07", ["Part 01", "Part 02", "Part 03", "Part 04", "Part 05", "Part 06"], "LSM (QTR/TEC/DOC/008)", "Trick: Line = 008, chapter 3 = papers", 1]
 ];
 
+// Memory hooks for the 6 weak topics (from the Dec 14 mock board). [key, name, colour, hook, [[fact, where]]]
+const HOOKS=[
+ ["jss","Job, Scope, Sign","#db2777","Job 2-1-3, Scope 3.2.3, Sign 3.2.14. The numbers grow in the same order: my job, what I can sign, how I sign.",
+  [["My job (duties and responsibilities): LAT - Cabin, reports to the Aircraft Maintenance Supervisor - Cabin","TPM Table 2-1-3 Appx-09-15"],
+   ["My scope: B1 Limited - Cabin authorisation, what I CAN sign","TPM 3.2.3 Appx-06"],
+   ["Certification privileges: HOW I must sign (all certifying staff)","TPM 3.2.14"],
+   ["Authorisation system","TPM 3.2.1"]]],
+ ["tor","TOR 12 h / MOR 72 h","#dc2626","TOR 12, MOR 72: tell the company in half a day, tell the authority in 3 days. Keep it 5 years.",
+  [["Raise a TOR in AQD within 12 hours","CAP 1.8, TPM 2.3.1"],
+   ["If it meets the MOR criteria, it goes to the authority within 72 hours","CAP 1.8, CAP 2.8.10"],
+   ["The list of MOR criteria","CAP 2.11.1 Appx-01"],
+   ["MOR criteria at line stations","LSM Appendix A1"],
+   ["Reports stay in AQD for 5 years","CAP 1.8, CAP 2.8.10"],
+   ["GOR = General Occurrence Report","CAP 2.8.10.3.3"],
+   ["The rule: QCAR-004 Occurrence Reporting","M10 p.20"]]],
+ ["bdd","BDD limits","#0d9488","800, 200, 45: more than 800 FH, 200 FC or 45 days, and it waits for the Base (hangar).",
+  [["BDD = Base Deferred Defect: not MDD, ADD or CDD, fix time more than 800 FH / 200 FC / 45 days","TPM 2.4.6 Appx 1"],
+   ["In line: raise an ADD and write \"Qualifies for the BDD\". MOCC / Planning checks it and gives the BDD number","TPM 2.4.6 Appx 1"],
+   ["Notice to crew stays until it is fixed","TPM 2.4.6 Appx 1"],
+   ["Deferred defect system (MDD, ADD, CDD, BDD)","CAP 1.20.1"]]],
+ ["apr","Approval numbers","#2563eb","AMO 03 does the work, OT 002 manages it, MTO 02 trains the people. Part-145 has three passports: Qatar, EASA, UK.",
+  [["Part-145: QCAA/AMO/03, EASA.145.0115, UK.145.01470","MOE"],
+   ["Part-CAMO: OT/002","CAME"],
+   ["Part-147: OT/MTO/02, EASA.147.0073","MTOE"],
+   ["Never say Part-M is an approval. Part-M is the rules, Part-CAMO is the approved organisation","M10 p.23"]]],
+ ["crs","CRS conditions","#7c3aed","Data, Parts, Tools, Place, Cards, Date, AMO, Me. Eight checks, in the same order as the procedure.",
+  [["Data: work done to approved maintenance data, latest revision","MOE 2.16, TPM 2.2.4"],
+   ["Parts: approved parts from Stores with a serviceable label","TPM 2.2.4"],
+   ["Tools: serviceable, calibrated tools and test equipment","TPM 2.2.4"],
+   ["Place: work done in a controlled environment","MOE 2.16, TPM 2.2.4"],
+   ["Cards: task cards signed step by step","TPM 2.2.4"],
+   ["Date, AMO approval number and my authorisation number recorded","TPM 3.2.14"],
+   ["Me: only work I did or supervised, inside my scope","TPM 3.2.14"]]],
+ ["p66","Part-66 categories","#16a34a","Seven: A, B1, B2, B2L, B3, L, C. The B family has four, then L, then C on top.",
+  [["Licence categories: A, B1, B2, B2L, B3, L and C","M10 p.29"],
+   ["Licence age 18, certifying staff 21, valid 5 years (QCAA Form 19)","M10 p.29-46"],
+   ["B1: structure, powerplant, mechanical and electrical systems, avionics needing only simple tests","M10 p.33"],
+   ["B3: piston-engine non-pressurised aeroplanes of 2,000 kg MTOM and below","M10 p.29"]]]
+];
+
+
 // ---------- helpers
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1419,9 +1489,16 @@ const PBY=Object.fromEntries(PROCS.map(p=>[p.id,p]));
 let LS=null;try{LS=window.localStorage;LS.setItem('_t','1')}catch(e){LS=null}
 let S={p:{},xp:0,streak:0,day:''};
 try{const r=LS&&LS.getItem('pt1');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+// v20 memory fields (added, old fields untouched)
+if(!S.sr||typeof S.sr!=='object')S.sr={};      // spaced review: id -> [box, due day, times wrong, times seen]
+if(typeof S.say!=='boolean')S.say=true;          // "say it first" mode
+if(!S.td||typeof S.td!=='object')S.td={};        // today's plan ticks
 const save=()=>{try{LS&&LS.setItem('pt1',JSON.stringify(S))}catch(e){}};
 const today=()=>new Date().toISOString().slice(0,10);
+const dn=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
 function touchDay(){const t=today();if(S.day===t)return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=(S.day===y)?S.streak+1:1;S.day=t;save()}
+function plan(){if(S.td.d!==dn())S.td={d:dn(),r:0,w:0,m:0};return S.td}
+function tick(k){plan()[k]=1;save()}
 const stars=id=>(S.p[id]&&S.p[id].stars)||0;
 const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const daysLeft=()=>Math.max(0,Math.ceil((new Date(BOARD_DATE+'T08:00:00+03:00')-new Date())/864e5));
@@ -1431,67 +1508,186 @@ function addXP(n){S.xp+=n;save()}
 const allForms=()=>{const m={};PROCS.forEach(p=>p.forms.forEach(f=>{m[f[0]]=f[1]}));return m};
 const FORMS=allForms();
 function vibrate(){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
+const hs=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33+s.charCodeAt(i))|0;return (h>>>0).toString(36)};
+const plain=s=>String(s).replace(/<[^>]*>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const qid=q=>q.id||('q'+hs(plain(q.q)+'|'+q.a));
+// "Which paragraph" questions (M.A.xxx, 145.A.xxx, CAMO.A.xxx) are left out of drills, review and quizzes (Bryan, 15 Dec: not needed for the board)
+const PARA_RE=/\b(M|145|CAMO|66|147)\.A\.\d/;
+const isPara=q=>PARA_RE.test(plain(q.q)+' '+q.a);
 
-// ---------- question generators: {q, a, opts[], why, pid}
-function mk(q,a,wr,why,pid){const w=shuffle([...new Set(wr.filter(x=>x&&x!==a))]).slice(0,3);return{q,a,opts:shuffle([a,...w]),why:why||'',pid}}
+// ---------- question generators: {q, a, opts[], why, pid, wr[]}
+function mk(q,a,wr,why,pid){const all=[...new Set(wr.filter(x=>x&&x!==a))];const w=shuffle(all).slice(0,3);return{q,a,opts:shuffle([a,...w]),why:why||'',pid,wr:all}}
 function qDec(p){return p.dec.map(d=>mk(d[0],d[1],d[2].split('|'),d[3]||p.trick,p.id))}
-function qNext(p){if(p.steps.length<3)return null;const i=Math.floor(Math.random()*(p.steps.length-1));
+function qNext(p,i){if(p.steps.length<3)return null;if(i===undefined)i=Math.floor(Math.random()*(p.steps.length-1));
  return mk('<span class="ctx">'+esc(p.t)+'</span>After this step, what comes NEXT?<div class="stepq">'+esc(p.steps[i][0])+'</div>',p.steps[i+1][0],p.steps.filter((s,k)=>k!==i&&k!==i+1).map(s=>s[0]),'Step '+(i+2)+' of '+p.steps.length+'. '+p.trick,p.id)}
 function qFirst(p){return mk('<span class="ctx">'+esc(p.t)+'</span>'+esc(p.trig)+'<br><b>What is your FIRST step?</b>',p.steps[0][0],p.steps.slice(1).map(s=>s[0]),p.trick,p.id)}
-function qForm(p){if(!p.forms.length)return null;const f=pick(p.forms);const codes=Object.keys(FORMS).filter(c=>c!==f[0]&&/^(QTR|QCAA)/.test(c));
+function qForm(p,f){if(!p.forms.length)return null;f=f||pick(p.forms);const codes=Object.keys(FORMS).filter(c=>c!==f[0]&&/^(QTR|QCAA)/.test(c));
  return mk('<span class="ctx">'+esc(p.t)+'</span>Which form / record is the <b>'+esc(f[1])+'</b>?',f[0],codes,'Where to find: '+p.ref,p.id)}
 function qRef(p){return mk('Where do you find the procedure: <b>'+esc(p.t)+'</b>?',p.ref,PROCS.filter(x=>x.ref!==p.ref).map(x=>x.ref),p.trick,p.id)}
-function qWho(p){const s=p.steps.filter(x=>x[1]&&x[1]!=='CS'&&x[1]!=='All'&&x[1]!=='Team');if(!s.length)return null;const st=pick(s);
+const whoSteps=p=>p.steps.filter(x=>x[1]&&x[1]!=='CS'&&x[1]!=='All'&&x[1]!=='Team');
+function qWho(p,st){const s=whoSteps(p);if(!s.length)return null;st=st||pick(s);
  const whos=[...new Set(PROCS.flatMap(x=>x.steps.map(y=>y[1])))].filter(w=>w&&w!==st[1]&&w!=='All'&&w!=='Team');
  return mk('<span class="ctx">'+esc(p.t)+'</span>Who does this?<div class="stepq">'+esc(st[0])+'</div>',st[1],whos,p.trick,p.id)}
 function qMix(p){return [qFirst(p),qNext(p),qForm(p),qRef(p),qWho(p),...qDec(p)].filter(Boolean)}
+function boardQs(){return BOARD.map(b=>mk('Where do you find / what is the reference for: <b>'+esc(b[0])+'</b>?',b[1],BOARD.filter(x=>x[1]!==b[1]).map(x=>x[1]),b[2]+' Trick: '+b[3],null))}
+function boardTrickQs(){return BOARD.map(b=>mk('Which memory trick belongs to <b>'+esc(b[0])+'</b>?',b[3],BOARD.filter(x=>x!==b).map(x=>x[3]),b[1],null))}
+
+// ---------- weak topics (Dec 14 mock board) and memory hooks
+const HK=Object.fromEntries(HOOKS.map(h=>[h[0],{name:h[1],col:h[2],hook:h[3],facts:h[4]}]));
+const WEAK_RE={
+ jss:/2-1-3|3\.2\.3|3\.2\.14|job description|certification privileges|duties and responsibilit|scope of (certification|authori)|my scope|B1 Limited.{0,3}Cabin/i,
+ tor:/\bMOR\b|occurrence report|\bAQD\b|QCAR[- ]?004|72 hours|12 hours|TOR (report|criteria|reporting)|\bGOR\b/i,
+ bdd:/\bBDD\b|base deferred|800 FH|TPM 2\.4\.6/i,
+ apr:/AMO\/03|EASA\.145|UK\.145|OT\/002|OT\/MTO|147\.0073|approval number/i,
+ crs:/before (you |I )?sign|conditions?.{0,40}(CRS|release)|145\.A\.50|MOE 2\.16|TPM 2\.2\.4|certificate of release/i,
+ p66:/Part[- ]?66|\bB2L\b|\bB3\b|licen[cs]e categor|\bAML\b|aircraft maintenance licen/i
+};
+function tagsOf(q){const t=plain(q.q)+' '+q.a;const out=Object.keys(WEAK_RE).filter(k=>WEAK_RE[k].test(t));
+ if(q.pid==='crs8'&&!out.includes('crs'))out.push('crs');if(q.pid==='tor'&&!out.includes('tor'))out.push('tor');
+ if(q.bi!==undefined&&BANKQ[q.bi][0]==='p66'&&!out.includes('p66'))out.push('p66');return out}
+
+// ---------- every question in the app, in one list (for review and the drill)
+const BT=Object.fromEntries(BANK_TOPICS.map(t=>[t[0],{name:t[1],col:t[2]}]));
+const bid=r=>{let h=5381;const s=r[0]+':'+r[1];for(let i=0;i<s.length;i++)h=(h*33+s.charCodeAt(i))|0;return 'b'+(h>>>0).toString(36)};
+const BIDS=BANKQ.map(bid);
+function bankWhy(r){return (r[5]?r[5]+' ':'')+'📍 '+r[4]+(r[6]?'':' (page not checked)')}
+const pastQ=x=>({k:'say',q:esc(x[1]),a:x[2],why:'📍 '+x[3]+(x[4]?'':' (check in the manual)'),grp:x[0]});
+let ALLQ=null,QBY={};
+function catalog(){if(ALLQ)return ALLQ;const L=[];
+ const add=(q,src)=>{if(!q||!q.q||isPara(q))return;q.k=q.k||'mc';if(q.k==='mc'&&(!q.wr||q.wr.length<3))return;const id=qid(q);if(QBY[id])return;q.id=id;q.src=src;q.tags=tagsOf(q);QBY[id]=q;L.push(q)};
+ PROCS.forEach(p=>{add(qFirst(p),'Procedures');for(let i=0;i<p.steps.length-1;i++)add(qNext(p,i),'Procedures');p.forms.forEach(f=>add(qForm(p,f),'Procedures'));add(qRef(p),'Procedures');whoSteps(p).forEach(st=>add(qWho(p,st),'Procedures'));qDec(p).forEach(q=>add(q,'Procedures'))});
+ PASTQ.forEach(x=>add(pastQ(x),'Board Questions'));
+ boardQs().concat(boardTrickQs()).forEach(q=>add(q,'Board 20'));
+ legQs().forEach(q=>add(q,'Legislation (M10)'));
+ regQs().forEach(q=>add(q,'Regulations'));
+ whereQs().forEach(q=>add(q,'Where to Find'));
+ manQs().forEach(q=>add(q,'Manuals'));
+ defQs().forEach(q=>add(q,'What is...?'));
+ BANKQ.forEach((r,i)=>{const q=mk(esc(r[1]),r[2],r[3],bankWhy(r),null);q.id=BIDS[i];q.bi=i;add(q,'Question Bank')});
+ ALLQ=L;return L}
+
+// ---------- memory engine: missed questions come back after 1, 2, 4, 7, 14 days
+const INT=[0,1,2,4,7,14,30];
+function rec(id,ok,track){if(!id)return;const d=dn();let r=S.sr[id];
+ if(!r){if(ok&&!track)return;r=S.sr[id]=[0,d,0,0]}
+ r[3]=(r[3]||0)+1;
+ if(ok){if(r[0]===0){r[0]=2;r[1]=d+INT[2]}else if(r[1]<=d){r[0]=Math.min(r[0]+1,6);r[1]=d+INT[r[0]]}}
+ else{r[0]=1;r[1]=d+1;r[2]=(r[2]||0)+1}
+ save()}
+function dueIds(){catalog();const d=dn();return Object.keys(S.sr).filter(id=>QBY[id]&&S.sr[id][0]>0&&S.sr[id][0]<6&&S.sr[id][1]<=d)
+ .sort((a,b)=>(S.sr[a][1]-S.sr[b][1])||((S.sr[b][2]||0)-(S.sr[a][2]||0)))}
+// Old Question Bank "Missed" list joins the review once (keeps S.bm as it is)
+if(!S.mig20){if(S.bm&&typeof S.bm==='object'){const d=dn();Object.keys(S.bm).forEach(id=>{if(S.bm[id]&&!S.sr[id])S.sr[id]=[1,d,1,1]})}S.mig20=1;save()}
+function topicStat(k){catalog();const pool=ALLQ.filter(q=>q.tags.includes(k));let strong=0,shaky=0;
+ pool.forEach(q=>{const r=S.sr[q.id];if(!r)return;if(r[0]>=3)strong++;else shaky++});return {n:pool.length,strong,shaky,fresh:pool.length-strong-shaky}}
+function statBar(st){const w=x=>Math.round(x/Math.max(1,st.n)*100);return `<div class="sbar"><i class="s1" style="width:${w(st.strong)}%"></i><i class="s2" style="width:${w(st.shaky)}%"></i></div>`}
 
 // ---------- router
 let view='home',cur=null,G=null;
 function go(v,arg){view=v;cur=arg||cur;G=null;render();window.scrollTo(0,0)}
+const NAVOF={proc:'home',mission:'home',lib:'home',sim:'home',board:'home',forms:'home',regs:'home',paras:'home',where:'home',man:'home',defs:'home',leg:'home',past:'home',bank:'home'};
 function render(){touchDay();const m=$('#main');
- ({home:vHome,proc:vProc,mission:vMission,sim:vSim,board:vBoard,forms:vForms,exam:vExam,lib:vLib,regs:vRegs,paras:vParas,where:vWhere,man:vMan,defs:vDefs,leg:vLeg,past:vPast,bank:vBank})[view](m);
- document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===view||(view==='proc'&&b.dataset.go==='lib')||(view==='mission'&&b.dataset.go==='lib')));}
+ ({home:vHome,proc:vProc,mission:vMission,sim:vSim,board:vBoard,forms:vForms,exam:vExam,lib:vLib,regs:vRegs,paras:vParas,where:vWhere,man:vMan,defs:vDefs,leg:vLeg,past:vPast,bank:vBank,drill:vDrill,review:vReview,run:vRun,hooks:vHooks})[view](m);
+ const nv=view==='run'?(G&&G.kind==='rev'?'review':'drill'):(NAVOF[view]||view);
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===nv));
+ const n=dueIds().length,bd=$('#dueBadge');if(bd){bd.textContent=n>99?'99+':n;bd.style.display=n?'':'none'}}
 
 // ---------- home
 function recommend(){return PROCS.slice().sort((a,b)=>{const sa=stars(a.id),sb=stars(b.id);if(sa!==sb)return sa-sb;const la=(S.p[a.id]||{}).last||'',lb=(S.p[b.id]||{}).last||'';return la<lb?-1:1})}
-function vHome(m){const r=recommend().slice(0,3),d=daysLeft(),ms=mastery();
+function vHome(m){const d=daysLeft(),pl=plan(),due=dueIds().length,rp=recommend()[0],done=(pl.r?1:0)+(pl.w?1:0)+(pl.m?1:0);
+ const step=(ok,ico,title,sub,btn)=>`<div class="pstep ${ok?'done':''}"><div class="pico">${ok?'✓':ico}</div><div class="ptx"><b>${title}</b><span>${sub}</span></div>${btn}</div>`;
  m.innerHTML=`<div class="hero"><div><div class="big">${d}</div><div class="sub">days to the board</div></div>
- <div><div class="big">${ms}%</div><div class="sub">procedures mastered</div></div>
- <div><div class="big">${S.streak||0}🔥</div><div class="sub">day streak · Lv ${level()}</div></div></div>
- <div class="bar"><i style="width:${ms}%"></i></div>
- <h2>Today's missions</h2>
- ${r.map(p=>card(p)).join('')}
- <h2>Games</h2>
- <div class="games">
-  <button class="game" data-go="sim" style="--c:#dc2626"><b>🛫 Shift Simulator</b><span>Real situations, all procedures mixed. 3 lives.</span></button>
-  <button class="game" data-go="board" style="--c:#0d9488"><b>📚 Board 20</b><span>The 20 documents: where to find, what to say.</span></button>
-  <button class="game" data-go="forms" style="--c:#d97706"><b>🧾 Form Match</b><span>Match every form number to its use.</span></button>
-  <button class="game" data-go="past" style="--c:#be123c"><b>🎯 Board Questions</b><span>${PASTQ.length} real questions from past boards. Say it, then check.</span></button>
-  <button class="game" data-go="exam" style="--c:#2563eb"><b>🎓 Mock Board</b><span>24 questions: 50% regulation, 50% procedure. Pass 75%.</span></button>
-  <button class="game" data-go="bank" style="--c:#475569"><b>🗂️ Question Bank</b><span>${BANKQ.length} more questions: ICAO, laws, Part 66, 145, M, 21, MEL, AWN, procedures.</span></button>
-  <button class="game" data-go="leg" style="--c:#b45309"><b>📜 Legislation (M10)</b><span>Laws, QCARs, Part-66, Part-145, findings. Board tester favourite.</span></button>
-  <button class="game" data-go="where" style="--c:#dc2626"><b>📍 Where to Find</b><span>"Where can you find the MDD procedure?" Answer like the board.</span></button>
-  <button class="game" data-go="defs" style="--c:#ea580c"><b>❓ What is...?</b><span>Hazard, risk, MDD, CRS... Say the meaning like the board.</span></button>
-  <button class="game" data-go="man" style="--c:#0f766e"><b>📚 Manuals</b><span>MOE, CAME, CAP, TPM, LSM, RAC, MTOE: parts, sections, supplements.</span></button>
-  <button class="game" data-go="regs" style="--c:#7c3aed"><b>⚖️ Regulations</b><span>Every Part: what it does, who it is for, where it is.</span></button>
-  <button class="game" data-go="paras" style="--c:#0891b2"><b>🔢 Key Paragraphs</b><span>145.A.50, M.A.901 and more: what each one means.</span></button>
+ <div><div class="big">${S.streak||0}🔥</div><div class="sub">day streak</div></div>
+ <div><div class="big">${level()}</div><div class="sub">level · ${S.xp} XP</div></div></div>
+ <div class="plan"><div class="planh"><b>Today's plan</b><span>${done} of 3 done</span></div>
+ ${step(pl.r,'🔁','Review',due?`${due} question${due===1?'':'s'} due today`:'Nothing due. Missed questions come back here.',`<button class="sbtn" data-go="review">${due?'Start':'Open'}</button>`)}
+ ${step(pl.w,'🎯','Weak-areas drill','20 questions on your 6 weak topics',`<button class="sbtn" data-drill="all">Start</button>`)}
+ ${step(pl.m,'📋','Learn one procedure',esc(rp.t)+' '+starStr(stars(rp.id)),`<button class="sbtn" data-proc="${rp.id}">Open</button>`)}
  </div>
- <h2>All procedures</h2>${CATS.map(c=>`<div class="cathead" style="--c:${c[2]}">${c[1]}</div>`+PROCS.filter(p=>p.cat===c[0]).map(p=>card(p)).join('')).join('')}
- <p class="foot">Progress is saved on this device.</p>`}
+ <h2>Your weak topics</h2><p class="hint">Green = strong, amber = still shaky, grey = not drilled yet. Tap one to drill it.</p>
+ ${HOOKS.map(h=>{const st=topicStat(h[0]);return `<button class="wrow" data-drill="${h[0]}" style="--c:${h[2]}"><span class="wn">${esc(h[1])}</span><span class="wc">${st.strong} / ${st.n} strong</span>${statBar(st)}</button>`}).join('')}
+ <div class="ctl"><button class="btn ghost" data-go="hooks">🧠 Read the memory hooks</button></div>
+ <div class="toggle"><div><b>Say it first</b><span>In Review and Drill, say the answer out loud before you see the choices. This trains recall, like the board.</span></div><button class="sw ${S.say?'on':''}" data-say="1" aria-label="Say it first"><i></i></button></div>
+ <h2>Practice</h2>
+ <div class="games">
+  <button class="game" data-go="exam" style="--c:#2563eb"><b>🎓 Mock Board</b><span>24 questions, 50/50. Pass 75%.</span></button>
+  <button class="game" data-go="past" style="--c:#be123c"><b>🎯 Board Questions</b><span>${PASTQ.length} real past questions. Say it, then check.</span></button>
+  <button class="game" data-go="sim" style="--c:#dc2626"><b>🛫 Shift Simulator</b><span>Real situations, 3 lives.</span></button>
+  <button class="game" data-go="bank" style="--c:#475569"><b>🗂️ Question Bank</b><span>${BANKQ.length} questions by topic.</span></button>
+  <button class="game" data-go="board" style="--c:#0d9488"><b>📚 Board 20</b><span>The 20 documents.</span></button>
+  <button class="game" data-go="leg" style="--c:#b45309"><b>📜 Legislation (M10)</b><span>Laws, QCARs, Part-66, 145.</span></button>
+  <button class="game" data-go="regs" style="--c:#7c3aed"><b>⚖️ Regulations</b><span>Every Part and its title.</span></button>
+  <button class="game" data-go="where" style="--c:#dc2626"><b>📍 Where to Find</b><span>Answer like the board.</span></button>
+  <button class="game" data-go="man" style="--c:#0f766e"><b>📚 Manuals</b><span>Parts, sections, supplements.</span></button>
+  <button class="game" data-go="defs" style="--c:#ea580c"><b>❓ What is...?</b><span>Meanings in one line.</span></button>
+  <button class="game" data-go="forms" style="--c:#d97706"><b>🧾 Form Match</b><span>Form numbers and uses.</span></button>
+ </div>
+ <h2>All procedures</h2><p class="hint">${mastery()}% mastered. Open one, then tap "Test me" to recall the steps.</p>${CATS.map(c=>`<div class="cathead" style="--c:${c[2]}">${c[1]}</div>`+PROCS.filter(p=>p.cat===c[0]).map(p=>card(p)).join('')).join('')}
+ <p class="foot">Progress is saved on this device. v20</p>`}
 function card(p){const c=CAT[p.cat];return `<button class="pcard" data-proc="${p.id}" style="--c:${c.col}"><span class="pt">${esc(p.t)}</span><span class="pr">${esc(p.ref)}</span><span class="st">${starStr(stars(p.id))}</span></button>`}
 function vLib(m){m.innerHTML=`<h2>Procedure library</h2>`+CATS.map(c=>`<div class="cathead" style="--c:${c[2]}">${c[1]}</div>`+PROCS.filter(p=>p.cat===c[0]).map(p=>card(p)).join('')).join('')}
 
-// ---------- learn
-function vProc(m){const p=PBY[cur],c=CAT[p.cat];
+// ---------- learn a procedure (with "Test me": hide the steps and recall them)
+function vProc(m){const p=PBY[cur],c=CAT[p.cat];if(!G)G={hide:false,rv:{}};tick('m');
+ const steps=p.steps.map((s,i)=>G.hide&&!G.rv[i]?`<li class="hid" data-rv="${i}"><span>Step ${i+1}: say it, then tap</span></li>`:`<li><span>${esc(s[0])}</span><span class="chips">${s[1]?`<i class="who">${esc(s[1])}</i>`:''}${s[2]?`<i class="form">${esc(s[2])}</i>`:''}</span></li>`).join('');
  m.innerHTML=`<div class="phead" style="--c:${c.col}"><div class="pcat">${c.name}</div><h1>${esc(p.t)}</h1><div class="ref">📍 Where to find: <b>${esc(p.ref)}</b></div><div class="st">${starStr(stars(p.id))}</div></div>
  <div class="trig"><b>Situation</b>${esc(p.trig)}</div>
- <h3>Steps</h3><ol class="steps">${p.steps.map(s=>`<li><span>${esc(s[0])}</span><span class="chips">${s[1]?`<i class="who">${esc(s[1])}</i>`:''}${s[2]?`<i class="form">${esc(s[2])}</i>`:''}</span></li>`).join('')}</ol>
- ${p.forms.length?`<h3>Forms</h3><table class="ft">${p.forms.map(f=>`<tr><td><b>${esc(f[0])}</b></td><td>${esc(f[1])}</td></tr>`).join('')}</table>`:''}
  <div class="trick"><b>Memory trick</b>${esc(p.trick)}</div>
+ <div class="rowh"><h3>Steps</h3><button class="pchip ${G.hide?'on':''}" data-hide="1">${G.hide?'Show all steps':'🙈 Test me'}</button></div>
+ <ol class="steps">${steps}</ol>
+ ${p.forms.length?`<h3>Forms</h3><table class="ft">${p.forms.map(f=>`<tr><td><b>${esc(f[0])}</b></td><td>${esc(f[1])}</td></tr>`).join('')}</table>`:''}
  <h3>Traps</h3><ul class="traps">${p.traps.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
  <div class="ans"><b>Board answer</b>${esc(p.board)}</div>
  <div class="ctl"><button class="btn" data-mission="${p.id}">▶ Start mission</button><button class="btn ghost" data-go="home">Home</button></div>`}
+
+// ---------- memory hooks
+function vHooks(m){if(!G)G={hid:{}};
+ m.innerHTML=`<h2>🧠 Memory hooks</h2><p class="hint">One hook for each weak topic. Read the hook out loud. Then tap "Test me", say each fact, and tap to check.</p>`+
+ HOOKS.map(h=>{const st=topicStat(h[0]),hid=G.hid[h[0]];return `<div class="hook" style="--c:${h[2]}"><div class="hh"><b>${esc(h[1])}</b><span>${st.strong} / ${st.n} strong</span></div>${statBar(st)}
+ <div class="hk">${esc(h[3])}</div>
+ <ul class="hf">${h[4].map((f,i)=>hid&&!hid[i]?`<li class="hid" data-hr="${h[0]}:${i}">Fact ${i+1}: say it, then tap</li>`:`<li>${esc(f[0])} <small>📍 ${esc(f[1])}</small></li>`).join('')}</ul>
+ <div class="ctl"><button class="btn ghost" data-ht="${h[0]}">${hid?'Show all':'🙈 Test me'}</button><button class="btn" data-drill="${h[0]}">🎯 Drill this</button></div></div>`}).join('')}
+
+// ---------- drill picker
+function vDrill(m){
+ m.innerHTML=`<h2>🎯 Weak-areas drill</h2><p class="hint">Questions from every part of the app, only on your weak topics from the 14 Dec mock board (14.5 / 20). Missed ones come back at the end, and again tomorrow in Review.</p>
+ <button class="bigbtn" data-drill="all"><b>All 6 topics, mixed</b><span>20 questions</span></button>`+
+ HOOKS.map(h=>{const st=topicStat(h[0]);return `<button class="wrow" data-drill="${h[0]}" style="--c:${h[2]}"><span class="wn">${esc(h[1])}</span><span class="wc">${st.n} questions · ${st.strong} strong</span>${statBar(st)}</button>`}).join('')}
+function startDrill(t){catalog();const d=dn();
+ const score=q=>{const r=S.sr[q.id];if(!r)return 1;if(r[1]<=d&&r[0]<6)return 0;return 2+r[0]};
+ const order=pool=>{const g={};shuffle(pool).forEach(q=>{const s=score(q);(g[s]=g[s]||[]).push(q)});return Object.keys(g).sort((a,b)=>a-b).flatMap(k=>g[k])};
+ let ids;
+ if(t==='all'){const per=HOOKS.map(h=>order(ALLQ.filter(q=>q.tags.includes(h[0]))));const seen=new Set();ids=[];let i=0;
+  while(ids.length<20&&per.some(l=>l.length)){const l=per[i%per.length];i++;while(l.length){const q=l.shift();if(!seen.has(q.id)){seen.add(q.id);ids.push(q.id);break}}}}
+ else ids=order(ALLQ.filter(q=>q.tags.includes(t))).slice(0,20).map(q=>q.id);
+ view='run';G={kind:'drill',t,ids,i:0,ok:0,first:new Set(),again:new Set(),missed:[]};render();window.scrollTo(0,0)}
+
+// ---------- review (spaced)
+function vReview(m){const ids=dueIds();
+ if(!ids.length){m.innerHTML=`<h2>🔁 Review</h2><div class="result"><div class="big">✅</div><h2>Nothing due today</h2><p>Every question you miss in any game comes back here after 1 day, then 2, 4, 7 and 14 days, until you know it.</p></div><div class="ctl"><button class="btn" data-drill="all">🎯 Weak-areas drill</button><button class="btn ghost" data-go="home">Home</button></div>`;tick('r');return}
+ view='run';G={kind:'rev',t:'',ids:ids.slice(0,20),i:0,ok:0,first:new Set(),again:new Set(),missed:[]};vRun(m)}
+
+// ---------- one runner for Review and Drill
+function vRun(m){const total=G.ids.length,title=G.kind==='rev'?'🔁 Review':'🎯 '+(G.t==='all'?'Weak-areas drill':HK[G.t].name);
+ const hdr=`<div class="mhead"><button class="x" data-go="${G.kind==='rev'?'home':'drill'}">✕</button><div><b>${esc(title)}</b><div class="stg">${Math.min(G.i+1,total)} of ${total}${G.again.size?' · '+G.again.size+' to repeat':''}</div></div><div class="err">✅ ${G.ok}</div></div><div class="pbar"><i style="width:${Math.round(G.i/Math.max(1,total)*100)}%"></i></div>`;
+ if(!total){m.innerHTML=hdr+`<p class="hint">No questions found.</p>`;return}
+ if(G.i>=total){if(!G.saved){addXP(G.ok*4);tick(G.kind==='rev'?'r':'w');G.saved=1}const fr=G.first.size||1,pc=Math.round(G.ok/fr*100),more=G.kind==='rev'?dueIds().length:0;
+  m.innerHTML=hdr+`<div class="result"><div class="big">${pc}%</div><h2>${pc>=75?'Above the pass mark ✅':'Keep going, it sticks with repeats'}</h2><p>${G.ok} of ${G.first.size} right first time. +${G.ok*4} XP</p></div>
+  ${G.missed.length?`<h3>Remember these</h3>${G.missed.map(id=>{const q=QBY[id];return `<div class="rcard" style="border-left-color:#b91c1c"><p class="rf">${esc(plain(q.q))}</p><p><b>${esc(q.a)}</b></p><p class="rf">${esc(plain(q.why))}</p></div>`}).join('')}<p class="hint">These come back tomorrow in Review.</p>`:'<p class="hint">No mistakes. These come back in a few days to keep them fresh.</p>'}
+  <div class="ctl">${more?`<button class="btn" data-go="review">🔁 ${more} more due</button>`:''}<button class="btn ${more?'ghost':''}" data-drill="${G.kind==='rev'?'all':G.t}">🎯 New drill</button><button class="btn ghost" data-go="home">Home</button></div>`;return}
+ const id=G.ids[G.i],q=QBY[id];
+ if(!G.cur||G.cur.id!==id||G.cur.n!==G.i)G.cur={id,n:G.i,ph:(q.k==='say'||S.say)?'say':'pick',opts:q.k==='mc'?shuffle([q.a,...shuffle(q.wr).slice(0,3)]):null,ans:null};
+ const C=G.cur,src=`<div class="src">${esc(q.src)}${q.tags.length?' · '+q.tags.map(k=>esc(HK[k].name)).join(', '):''}${G.i>=G.first.size&&G.first.has(id)?' · repeat':''}</div>`;
+ let body=src+`<div class="q">${q.q}</div>`;
+ if(C.ph==='say'){body+=`<p class="sayit">🗣️ Say your answer out loud first.</p><div class="ctl"><button class="btn" data-rs="1">${q.k==='say'?'Show answer':'Show choices'}</button></div>`}
+ else if(q.k==='say'){body+=`<div class="why g"><p>${esc(q.a)}</p><p class="rf">${esc(q.why)}</p></div><div class="ctl"><button class="btn ghost" data-rk="0">🔁 Not yet</button><button class="btn" data-rk="1">✅ I knew it</button></div>`}
+ else{body+=`<div class="opts">${C.opts.map((o,k)=>`<button class="opt ${C.ans!==null?(o===q.a?'good':(k===C.ans?'bad':'')):''}" data-ro="${k}" ${C.ans!==null?'disabled':''}>${esc(o)}</button>`).join('')}</div>`;
+  if(C.ans!==null){const ok=C.opts[C.ans]===q.a;body+=`<div class="why ${ok?'g':'b'}"><b>${ok?'Correct!':'Not quite.'}</b> ${esc(plain(q.why))}${ok||G.i>=G.first.size?'':'<br><small>It comes back at the end of this round.</small>'}</div>`+(ok?'':hookBox(q))+`<div class="ctl"><button class="btn" data-rn="1">Next ▶</button></div>`}}
+ m.innerHTML=hdr+body}
+function hookBox(q){if(!q.tags.length)return '';const h=HK[q.tags[0]];return `<div class="hookmini" style="--c:${h.col}"><b>🧠 ${esc(h.name)}</b>${esc(h.hook)}</div>`}
+function runAnswer(ok){const id=G.ids[G.i],firstTime=!G.first.has(id);
+ if(firstTime){G.first.add(id);if(ok)G.ok++;rec(id,ok,G.kind==='drill')}
+ if(!ok){vibrate();if(!G.missed.includes(id))G.missed.push(id);if(!G.again.has(id)){G.again.add(id);G.ids.push(id)}}}
 
 // ---------- mission: stage 1 order, stage 2 missing step, stage 3 questions
 function vMission(m){const p=PBY[cur];
@@ -1501,7 +1697,7 @@ function vMission(m){const p=PBY[cur];
   m.innerHTML=hdr+`<div class="trig"><b>Situation</b>${esc(p.trig)}</div><p class="hint">Tap the steps in the right order.</p>
   <ol class="built">${G.ord.map(i=>`<li>${esc(p.steps[i][0])}</li>`).join('')}${done<p.steps.length?`<li class="ph">Step ${done+1}?</li>`:''}</ol>
   <div class="pool">${G.pool.filter(i=>!G.ord.includes(i)).map(i=>`<button class="chip" data-ord="${i}">${esc(p.steps[i][0])}</button>`).join('')}</div>`;
-  if(done===p.steps.length){G.stage=2;setTimeout(()=>render(),500)}return}
+  if(done===p.steps.length){const g=G;setTimeout(()=>{if(view==='mission'&&G===g&&G.stage===1){G.stage=2;render()}},500)}return}
  if(G.stage===2){if(!G.miss){const i=Math.floor(Math.random()*p.steps.length);const others=PROCS.filter(x=>x.id!==p.id).flatMap(x=>x.steps.map(s=>s[0]));G.miss={i,q:mk('',p.steps[i][0],shuffle(others).slice(0,6),'',p.id),pick:null}}
   const M=G.miss;
   m.innerHTML=hdr+`<p class="hint">One step is missing. Which one?</p><ol class="built">${p.steps.map((s,k)=>k===M.i?`<li class="ph">?</li>`:`<li>${esc(s[0])}</li>`).join('')}</ol>
@@ -1513,7 +1709,7 @@ function vMission(m){const p=PBY[cur];
   ${G.ans!==null?`<div class="why ${q.opts[G.ans]===q.a?'g':'b'}"><b>${q.opts[G.ans]===q.a?'Correct!':'Not quite.'}</b> ${esc(q.why)}</div><div class="ctl"><button class="btn" id="nextQ">Next ▶</button></div>`:''}`;return}
  // result
  const e=G.err,st=e===0?3:e<=2?2:1;
- if(!G.saved){const prev=S.p[p.id]||{stars:0,plays:0};S.p[p.id]={stars:Math.max(prev.stars||0,st),plays:(prev.plays||0)+1,last:today()};addXP(20+st*10);G.saved=1}
+ if(!G.saved){const prev=S.p[p.id]||{stars:0,plays:0};S.p[p.id]={stars:Math.max(prev.stars||0,st),plays:(prev.plays||0)+1,last:today()};addXP(20+st*10);tick('m');G.saved=1}
  m.innerHTML=hdr+`<div class="result"><div class="stars">${starStr(st)}</div><h2>${st===3?'Perfect mission!':st===2?'Good job!':'Keep training'}</h2><p>${e} mistake${e===1?'':'s'}. +${20+st*10} XP</p></div>
  <div class="ans"><b>Say this at the board</b>${esc(p.board)}</div><div class="trick"><b>Memory trick</b>${esc(p.trick)}</div>
  <div class="ctl"><button class="btn" data-mission="${p.id}">↻ Again</button><button class="btn ghost" data-nextp="1">Next mission ▶</button><button class="btn ghost" data-go="home">Home</button></div>`}
@@ -1521,7 +1717,7 @@ function vMission(m){const p=PBY[cur];
 // ---------- shift simulator
 function vSim(m){
  if(!G){const qs=shuffle(PROCS).flatMap(p=>shuffle(qMix(p)).slice(0,1));G={qs:shuffle(qs).slice(0,15),qi:0,lives:3,pts:0,combo:0,ans:null,missed:new Set()}}
- const hud=`<div class="mhead"><button class="x" data-go="home">✕</button><div><b>Shift Simulator</b><div class="stg">Card ${Math.min(G.qi+1,G.qs.length)} of ${G.qs.length}</div></div><div class="err">${'❤️'.repeat(G.lives)}${'🖤'.repeat(3-G.lives)}</div></div><div class="score">⭐ ${G.pts}${G.combo>1?` · combo x${G.combo}`:''}</div>`;
+ const hud=`<div class="mhead"><button class="x" data-go="home">✕</button><div><b>Shift Simulator</b><div class="stg">Card ${Math.min(G.qi+1,G.qs.length)} of ${G.qs.length}</div></div><div class="err">${'❤️'.repeat(Math.max(0,G.lives))}${'🖤'.repeat(3-Math.max(0,G.lives))}</div></div><div class="score">⭐ ${G.pts}${G.combo>1?` · combo x${G.combo}`:''}</div>`;
  if((G.lives<=0&&G.ans===null)||G.qi>=G.qs.length){if(!G.saved){addXP(G.pts);G.saved=1;S.best=Math.max(S.best||0,G.pts);save()}
   m.innerHTML=hud+`<div class="result"><h2>${G.lives>0?'Shift complete! ✈️':'Out of lives'}</h2><p>Score ${G.pts} · Best ${S.best||0}</p></div>
   ${G.missed.size?`<h3>Review these procedures</h3>${[...G.missed].map(id=>card(PBY[id])).join('')}`:'<p class="hint">No mistakes. Excellent shift.</p>'}
@@ -1536,9 +1732,9 @@ function vBoard(m){
  const tabs=`<div class="tabs"><button class="${G.mode==='cards'?'on':''}" data-bm="cards">Flashcards</button><button class="${G.mode==='quiz'?'on':''}" data-bm="quiz">Quiz</button><button class="${G.mode==='list'?'on':''}" data-bm="list">One page</button></div>`;
  if(G.mode==='list'){m.innerHTML=`<h2>Board 20: procedure assessment</h2>${tabs}<table class="ft">${BOARD.map((b,i)=>`<tr><td>${i+1}. <b>${esc(b[0])}</b><br><small>${esc(b[3])}</small></td><td>${esc(b[1])}</td></tr>`).join('')}</table>`;return}
  if(G.mode==='cards'){const b=BOARD[G.i];
-  m.innerHTML=`<h2>Board 20</h2>${tabs}<div class="flash" id="flip"><div class="fn">${G.i+1} / 20</div>${G.flip?`<div class="fb"><b>${esc(b[1])}</b><p>${esc(b[2])}</p><div class="trick"><b>Trick</b>${esc(b[3])}</div></div>`:`<div class="ff">${esc(b[0])}<small>Tap: where is it, what to say?</small></div>`}</div>
+  m.innerHTML=`<h2>Board 20</h2>${tabs}<div class="flash" id="flip"><div class="fn">${G.i+1} / ${BOARD.length}</div>${G.flip?`<div class="fb"><b>${esc(b[1])}</b><p>${esc(b[2])}</p><div class="trick"><b>Trick</b>${esc(b[3])}</div></div>`:`<div class="ff">${esc(b[0])}<small>Say it: where is it, what to say? Then tap.</small></div>`}</div>
   <div class="ctl"><button class="btn ghost" data-bc="-1">◀</button><button class="btn ghost" data-bc="1">▶</button></div>`;return}
- if(!G.qs){const a=shuffle(BOARD.map(b=>mk('Where do you find / what is the reference for: <b>'+esc(b[0])+'</b>?',b[1],BOARD.filter(x=>x[1]!==b[1]).map(x=>x[1]),b[2]+' Trick: '+b[3],null)));const t=shuffle(BOARD.map(b=>mk('Which memory trick belongs to <b>'+esc(b[0])+'</b>?',b[3],BOARD.filter(x=>x!==b).map(x=>x[3]),b[1],null))).slice(0,10);G.qs=a.concat(t);G.qi=0}
+ if(!G.qs){G.qs=shuffle(boardQs()).concat(shuffle(boardTrickQs()).slice(0,10));G.qi=0}
  if(G.qi>=G.qs.length){m.innerHTML=`<h2>Board 20</h2>${tabs}<div class="result"><h2>${Math.round(G.ok/G.qs.length*100)}%</h2><p>${G.ok} of ${G.qs.length} correct</p></div><div class="ctl"><button class="btn" data-bm="quiz">↻ Again</button></div>`;return}
  const q=G.qs[G.qi];
  m.innerHTML=`<h2>Board 20</h2>${tabs}<div class="qn">${G.qi+1} / ${G.qs.length}</div><div class="q">${q.q}</div><div class="opts">${q.opts.map((o,k)=>`<button class="opt ${G.ans!==null?(o===q.a?'good':(k===G.ans?'bad':'')):''}" data-ba="${k}" ${G.ans!==null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
@@ -1552,9 +1748,9 @@ function vForms(m){
 
 // ---------- mock board
 function vExam(m){
- if(!G){const reg=shuffle(regQs()).slice(0,4).concat(shuffle(legQs()).slice(0,5),shuffle(paraQs()).slice(0,3));const pro=shuffle(PROCS.flatMap(p=>qMix(p))).slice(0,7).concat(shuffle(whereQs()).slice(0,2),shuffle(manQs()).slice(0,1),shuffle(BOARD).slice(0,2).map(b=>mk('Where do you find: <b>'+esc(b[0])+'</b>?',b[1],BOARD.filter(x=>x[1]!==b[1]).map(x=>x[1]),b[2],null)));const qs=reg.concat(pro);G={qs:shuffle(qs),qi:0,ok:0,ans:null,missed:new Set()}}
+ if(!G){const reg=shuffle(regQs()).slice(0,4).concat(shuffle(legQs().filter(q=>!isPara(q))).slice(0,8));const pro=shuffle(PROCS.flatMap(p=>qMix(p))).slice(0,7).concat(shuffle(whereQs()).slice(0,2),shuffle(manQs()).slice(0,1),shuffle(BOARD).slice(0,2).map(b=>mk('Where do you find: <b>'+esc(b[0])+'</b>?',b[1],BOARD.filter(x=>x[1]!==b[1]).map(x=>x[1]),b[2],null)));const qs=reg.concat(pro);G={qs:shuffle(qs),qi:0,ok:0,ans:null,missed:new Set()}}
  if(G.qi>=G.qs.length){const pc=Math.round(G.ok/G.qs.length*100);if(!G.saved){addXP(G.ok*5);G.saved=1}
-  m.innerHTML=`<h2>Mock Board</h2><div class="result"><div class="big">${pc}%</div><h2>${pc>=75?'PASS ✅':'Below 75% ❌'}</h2><p>${G.ok} / ${G.qs.length}. Pass mark 75% (QTR/DOC/201).</p></div>${G.missed.size?`<h3>Review</h3>${[...G.missed].map(id=>card(PBY[id])).join('')}`:''}<div class="ctl"><button class="btn" data-go="exam">↻ New exam</button><button class="btn ghost" data-go="home">Home</button></div>`;return}
+  m.innerHTML=`<h2>Mock Board</h2><div class="result"><div class="big">${pc}%</div><h2>${pc>=75?'PASS ✅':'Below 75% ❌'}</h2><p>${G.ok} / ${G.qs.length}. Pass mark 75% (QTR/DOC/201).</p>${G.ok<G.qs.length?'<p class="hint">The questions you missed are now in Review for tomorrow.</p>':''}</div>${G.missed.size?`<h3>Review</h3>${[...G.missed].map(id=>card(PBY[id])).join('')}`:''}<div class="ctl"><button class="btn" data-go="exam">↻ New exam</button><button class="btn ghost" data-go="home">Home</button></div>`;return}
  const q=G.qs[G.qi];
  m.innerHTML=`<div class="mhead"><button class="x" data-go="home">✕</button><div><b>Mock Board</b><div class="stg">${G.qi+1} / ${G.qs.length}</div></div><div class="err">✅ ${G.ok}</div></div><div class="q">${q.q}</div><div class="opts">${q.opts.map((o,k)=>`<button class="opt ${G.ans!==null?(o===q.a?'good':(k===G.ans?'bad':'')):''}" data-ea="${k}" ${G.ans!==null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
  ${G.ans!==null?`<div class="why ${q.opts[G.ans]===q.a?'g':'b'}">${esc(q.why)}</div><div class="ctl"><button class="btn" id="eNext">Next ▶</button></div>`:''}`}
@@ -1578,7 +1774,7 @@ function vStudy(m,title,tabsKey,items,cardHtml,listHtml,qfn){
  if(!G){G={mode:'list',i:0,flip:false,qs:null,qi:0,ans:null,ok:0}}
  const tabs=`<div class="tabs"><button class="${G.mode==='list'?'on':''}" data-sm="list">Learn</button><button class="${G.mode==='cards'?'on':''}" data-sm="cards">Flashcards</button><button class="${G.mode==='quiz'?'on':''}" data-sm="quiz">Quiz</button></div>`;
  if(G.mode==='list'){m.innerHTML=`<h2>${title}</h2>${tabs}${listHtml}`;return}
- if(G.mode==='cards'){const it=items[G.i];m.innerHTML=`<h2>${title}</h2>${tabs}<div class="flash" id="flip"><div class="fn">${G.i+1} / ${items.length}</div>${G.flip?`<div class="fb">${cardHtml(it)}</div>`:`<div class="ff">${esc(it[0])}<small>${view==='where'?'Tap: where do you find it?':view==='leg'?'Tap: show the answer':view==='man'||view==='defs'?'Tap: what is it?':'Tap: what does it do?'}</small></div>`}</div><div class="ctl"><button class="btn ghost" data-sc="-1">◀</button><button class="btn ghost" data-sc="1">▶</button></div>`;return}
+ if(G.mode==='cards'){const it=items[G.i];m.innerHTML=`<h2>${title}</h2>${tabs}<div class="flash" id="flip"><div class="fn">${G.i+1} / ${items.length}</div>${G.flip?`<div class="fb">${cardHtml(it)}</div>`:`<div class="ff">${esc(it[0])}<small>${view==='where'?'Say where you find it, then tap.':view==='leg'?'Say the answer, then tap.':view==='man'||view==='defs'?'Say what it is, then tap.':'Say what it does, then tap.'}</small></div>`}</div><div class="ctl"><button class="btn ghost" data-sc="-1">◀</button><button class="btn ghost" data-sc="1">▶</button></div>`;return}
  if(!G.qs){G.qs=shuffle(qfn()).slice(0,20);G.qi=0;G.ok=0}
  if(G.qi>=G.qs.length){if(!G.saved){addXP(G.ok*3);G.saved=1}m.innerHTML=`<h2>${title}</h2>${tabs}<div class="result"><div class="big">${Math.round(G.ok/G.qs.length*100)}%</div><p>${G.ok} of ${G.qs.length} correct</p></div><div class="ctl"><button class="btn" data-sm="quiz">↻ New quiz</button></div>`;return}
  const q=G.qs[G.qi];
@@ -1656,11 +1852,8 @@ function vLeg(m){
 
 
 // ---------- question bank (moved from Board Quiz)
-const BT=Object.fromEntries(BANK_TOPICS.map(t=>[t[0],{name:t[1],col:t[2]}]));
-const bid=r=>{let h=5381;const s=r[0]+':'+r[1];for(let i=0;i<s.length;i++)h=(h*33+s.charCodeAt(i))|0;return 'b'+(h>>>0).toString(36)};
-const BIDS=BANKQ.map(bid);
-function bankPool(t){return BANKQ.map((r,i)=>i).filter(i=>t==='all'||(t==='missed'?S.bm[BIDS[i]]:BANKQ[i][0]===t))}
-function bankWhy(r){return (r[5]?r[5]+' ':'')+'📍 '+r[4]+(r[6]?'':' (page not checked)')}
+const BPARA=BANKQ.map(r=>PARA_RE.test(r[1]+' '+r[2]));
+function bankPool(t,quiz){return BANKQ.map((r,i)=>i).filter(i=>!(quiz&&BPARA[i])&&(t==='all'||(t==='missed'?S.bm[BIDS[i]]:BANKQ[i][0]===t)))}
 function vBank(m){vBank2(m);const r=document.getElementById('kChips'),c=r&&r.querySelector('.pchip.on');if(r&&c)r.scrollLeft=Math.max(0,c.offsetLeft-r.offsetLeft-20)}
 function vBank2(m){
  if(!S.bm||typeof S.bm!=='object')S.bm={};if(!S.bs||typeof S.bs!=='object')S.bs={};
@@ -1669,7 +1862,7 @@ function vBank2(m){
  const tabs=`<div class="tabs"><button class="${G.mode==='quiz'?'on':''}" data-km="quiz">Quiz</button><button class="${G.mode==='learn'?'on':''}" data-km="learn">Learn</button></div>`;
  const chips=`<div class="pchips row" id="kChips">${[['all','All ('+BANKQ.length+')'],['missed','Missed ('+nMiss+')'],...BANK_TOPICS.map(t=>[t[0],t[1]+' ('+BANKQ.filter(r=>r[0]===t[0]).length+')'])].map(([k,n])=>`<button class="pchip ${G.t===k?'on':''}" data-kt="${k}">${esc(n)}</button>`).join('')}</div>`;
  const head=`<h2>🗂️ Question Bank</h2>${tabs}${chips}`;
- const pool=bankPool(G.t);
+ const pool=bankPool(G.t,G.mode==='quiz');
  if(G.mode==='learn'){m.innerHTML=head+(pool.length?pool.map(i=>{const r=BANKQ[i];return `<div class="rcard" style="border-left-color:${BT[r[0]].col}"><p><b>${esc(r[1])}</b></p><p>${esc(r[2])}</p>${r[5]?`<p class="rt">💡 ${esc(r[5])}</p>`:''}<p class="rf">📍 ${esc(r[4])}${r[6]?'':' <span class="warn">⚠ page not checked</span>'}</p></div>`}).join(''):'<p class="rf">No missed questions. Well done.</p>');return}
  if(!pool.length&&!G.qs){m.innerHTML=head+'<p class="rf">No missed questions. Well done.</p>';return}
  if(!G.qs){const fresh=shuffle(pool.filter(i=>!S.bs[BIDS[i]])),seen=shuffle(pool.filter(i=>S.bs[BIDS[i]]));G.qs=[...fresh,...seen].slice(0,20).map(i=>{const r=BANKQ[i];const q=mk(esc(r[1]),r[2],r[3],bankWhy(r),null);q.bi=i;return q});G.qi=0;G.ok=0;G.ans=null;G.saved=0}
@@ -1694,45 +1887,65 @@ function vPast(m){
  ${G.show?`<div class="why g">${ans(x)}</div><div class="ctl"><button class="btn ghost" data-pk="0">🔁 Again</button><button class="btn" data-pk="1">✅ I knew it</button></div>`:`<p class="rf">Say your answer out loud like at the board, then tap.</p><div class="ctl"><button class="btn" data-ps="1">Show answer</button></div>`}`}
 
 // ---------- events
-document.addEventListener('click',e=>{const t=e.target.closest('button,#flip');if(!t)return;const d=t.dataset;
+const okOf=(q,k)=>q.opts[k]===q.a;
+document.addEventListener('click',e=>{const t=e.target.closest('button,#flip,li[data-rv],li[data-hr]');if(!t)return;const d=t.dataset;
+ if(d.drill){startDrill(d.drill);return}
+ if(d.say){S.say=!S.say;save();render();return}
+ if(view==='run'&&G){
+  if(d.rs&&G.cur){G.cur.ph='pick';render();return}
+  if(d.ro!==undefined&&G.cur&&G.cur.ans===null){G.cur.ans=+d.ro;runAnswer(G.cur.opts[G.cur.ans]===QBY[G.cur.id].a);render();return}
+  if(d.rk!==undefined&&G.cur){runAnswer(d.rk==='1');G.i++;G.cur=null;render();window.scrollTo(0,0);return}
+  if(d.rn){G.i++;G.cur=null;render();window.scrollTo(0,0);return}}
+ if(view==='proc'&&G){
+  if(d.hide){G.hide=!G.hide;G.rv={};render();return}
+  if(d.rv!==undefined){G.rv[d.rv]=1;render();return}}
+ if(view==='hooks'&&G){
+  if(d.ht){G.hid[d.ht]=G.hid[d.ht]?null:{};render();return}
+  if(d.hr){const [k,i]=d.hr.split(':');if(G.hid[k])G.hid[k][i]=1;render();return}}
  if(view==='past'&&G){
   if(d.pm){G.mode=d.pm;render();return}
   if(d.pg){G.grp=d.pg;G.q=null;G.saved=0;render();return}
   if(d.pr){G.q=null;G.saved=0;render();return}
   if(d.ps){G.show=true;render();return}
-  if(d.pk!==undefined){if(d.pk==='1'){if(!G.rep||!G.rep.has(G.q[G.i]))G.ok++}else{G.again++;G.rep=G.rep||new Set();G.rep.add(G.q[G.i]);G.q.push(G.q[G.i])}G.i++;G.show=false;render();window.scrollTo(0,0);return}}
+  if(d.pk!==undefined){const x=PASTQ[G.q[G.i]];const first=!G.rep||!G.rep.has(G.q[G.i]);if(first)rec(qid(pastQ(x)),d.pk==='1',false);
+   if(d.pk==='1'){if(first)G.ok++}else{G.again++;G.rep=G.rep||new Set();G.rep.add(G.q[G.i]);G.q.push(G.q[G.i])}G.i++;G.show=false;render();window.scrollTo(0,0);return}}
  if(view==='bank'&&G){
   if(d.km){G={mode:d.km,t:G.t,qs:null,qi:0,ans:null,ok:0};render();return}
   if(d.kt){G={mode:G.mode,t:d.kt,qs:null,qi:0,ans:null,ok:0};render();return}
   if(d.kr){G.qs=null;render();return}
-  if(d.ka!==undefined&&G.qs&&G.ans===null){G.ans=+d.ka;const q=G.qs[G.qi],id=BIDS[q.bi];S.bs[id]=1;if(q.opts[G.ans]===q.a){G.ok++;delete S.bm[id]}else{S.bm[id]=1;vibrate()}save();render();return}
+  if(d.ka!==undefined&&G.qs&&G.ans===null){G.ans=+d.ka;const q=G.qs[G.qi],id=BIDS[q.bi];S.bs[id]=1;const ok=okOf(q,G.ans);if(ok){G.ok++;delete S.bm[id]}else{S.bm[id]=1;vibrate()}rec(id,ok,false);save();render();return}
   if(t.id==='kNext'){G.qi++;G.ans=null;render();window.scrollTo(0,0);return}}
  if((view==='regs'||view==='paras'||view==='where'||view==='man'||view==='defs'||view==='leg')&&G){const n=(view==='regs'?REGS:view==='paras'?PARAS:view==='man'?manFacts():view==='defs'?DEFS:view==='leg'?LEG:WHERE).length;
   if(d.sm){G={mode:d.sm,i:0,flip:false,qs:null,qi:0,ans:null,ok:0};render();return}
   if(t.id==='flip'){G.flip=!G.flip;render();return}
   if(d.sc){G.i=(G.i+(+d.sc)+n)%n;G.flip=false;render();return}
-  if(d.ra!==undefined){G.ans=+d.ra;const q=G.qs[G.qi];if(q.opts[G.ans]===q.a)G.ok++;else vibrate();render();return}
+  if(d.ra!==undefined&&G.qs&&G.ans===null){G.ans=+d.ra;const q=G.qs[G.qi],ok=okOf(q,G.ans);if(ok)G.ok++;else vibrate();rec(qid(q),ok,false);render();return}
   if(t.id==='rNext'){G.qi++;G.ans=null;render();window.scrollTo(0,0);return}}
  if(d.go){go(d.go);return}
  if(d.proc){go('proc',d.proc);return}
  if(d.mission){cur=d.mission;view='mission';G=null;render();window.scrollTo(0,0);return}
  if(d.nextp){const r=recommend().filter(p=>p.id!==cur);cur=r[0].id;view='proc';G=null;render();window.scrollTo(0,0);return}
- if(d.ord!==undefined){const i=+d.ord,need=G.ord.length;if(i===need){G.ord.push(i)}else{G.err++;vibrate();t.classList.add('shake');setTimeout(()=>t.classList.remove('shake'),400);$('.err').textContent='❌ '+G.err;return}render();return}
- if(d.miss!==undefined){const M=G.miss;M.pick=+d.miss;if(M.q.opts[M.pick]!==M.q.a){G.err++;vibrate()}render();return}
- if(t.id==='toQ'){G.stage=3;G.ans=null;render();return}
- if(d.qa!==undefined){G.ans=+d.qa;const q=G.qs[G.qi];if(q.opts[G.ans]!==q.a){G.err++;vibrate()}render();return}
- if(t.id==='nextQ'){G.qi++;G.ans=null;render();window.scrollTo(0,0);return}
- if(d.sa!==undefined){G.ans=+d.sa;const q=G.qs[G.qi];if(q.opts[G.ans]===q.a){G.combo++;G.pts+=10*Math.min(G.combo,5)}else{G.combo=0;G.lives--;G.missed.add(q.pid);vibrate()}render();return}
- if(t.id==='simNext'){G.qi++;G.ans=null;render();window.scrollTo(0,0);return}
- if(d.bm){G={mode:d.bm,i:0,flip:false,qs:null,qi:0,ans:null,ok:0};render();return}
- if(t.id==='flip'){G.flip=!G.flip;render();return}
- if(d.bc){G.i=(G.i+(+d.bc)+20)%20;G.flip=false;render();return}
- if(d.ba!==undefined){G.ans=+d.ba;const q=G.qs[G.qi];if(q.opts[G.ans]===q.a)G.ok++;else vibrate();render();return}
- if(t.id==='bNext'){G.qi++;G.ans=null;render();return}
- if(d.ml!==undefined){G.sel=+d.ml;render();return}
- if(d.mr!==undefined){if(G.sel===null)return;const f=G.set[G.sel];if(f[1]===G.right[+d.mr]){G.done.push(f[0]);G.sel=null}else{G.err++;vibrate()}render();return}
- if(d.ea!==undefined){G.ans=+d.ea;const q=G.qs[G.qi];if(q.opts[G.ans]===q.a)G.ok++;else{vibrate();q.pid&&G.missed.add(q.pid)}render();return}
- if(t.id==='eNext'){G.qi++;G.ans=null;render();window.scrollTo(0,0);return}
+ if(view==='mission'&&G){
+  if(d.ord!==undefined){const i=+d.ord,need=G.ord.length;if(i===need){G.ord.push(i)}else{G.err++;vibrate();t.classList.add('shake');setTimeout(()=>t.classList.remove('shake'),400);const er=$('.err');if(er)er.textContent='❌ '+G.err;return}render();return}
+  if(d.miss!==undefined&&G.miss&&G.miss.pick===null){const M=G.miss;M.pick=+d.miss;if(M.q.opts[M.pick]!==M.q.a){G.err++;vibrate()}render();return}
+  if(t.id==='toQ'){G.stage=3;G.ans=null;render();return}
+  if(d.qa!==undefined&&G.ans===null){G.ans=+d.qa;const q=G.qs[G.qi],ok=okOf(q,G.ans);if(!ok){G.err++;vibrate()}rec(qid(q),ok,false);render();return}
+  if(t.id==='nextQ'){G.qi++;G.ans=null;render();window.scrollTo(0,0);return}}
+ if(view==='sim'&&G){
+  if(d.sa!==undefined&&G.ans===null){G.ans=+d.sa;const q=G.qs[G.qi],ok=okOf(q,G.ans);if(ok){G.combo++;G.pts+=10*Math.min(G.combo,5)}else{G.combo=0;G.lives--;G.missed.add(q.pid);vibrate()}rec(qid(q),ok,false);render();return}
+  if(t.id==='simNext'){G.qi++;G.ans=null;render();window.scrollTo(0,0);return}}
+ if(view==='board'&&G){
+  if(d.bm){G={mode:d.bm,i:0,flip:false,qs:null,qi:0,ans:null,ok:0};render();return}
+  if(t.id==='flip'){G.flip=!G.flip;render();return}
+  if(d.bc){G.i=(G.i+(+d.bc)+BOARD.length)%BOARD.length;G.flip=false;render();return}
+  if(d.ba!==undefined&&G.qs&&G.ans===null){G.ans=+d.ba;const q=G.qs[G.qi],ok=okOf(q,G.ans);if(ok)G.ok++;else vibrate();rec(qid(q),ok,false);render();return}
+  if(t.id==='bNext'){G.qi++;G.ans=null;render();return}}
+ if(view==='forms'&&G){
+  if(d.ml!==undefined){G.sel=+d.ml;render();return}
+  if(d.mr!==undefined){if(G.sel===null)return;const f=G.set[G.sel];if(f[1]===G.right[+d.mr]){G.done.push(f[0]);G.sel=null}else{G.err++;vibrate()}render();return}}
+ if(view==='exam'&&G){
+  if(d.ea!==undefined&&G.ans===null){G.ans=+d.ea;const q=G.qs[G.qi],ok=okOf(q,G.ans);if(ok)G.ok++;else{vibrate();q.pid&&G.missed.add(q.pid)}rec(qid(q),ok,false);render();return}
+  if(t.id==='eNext'){G.qi++;G.ans=null;render();window.scrollTo(0,0);return}}
 });
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}

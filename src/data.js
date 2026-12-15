@@ -422,7 +422,7 @@ const REGS=[
  ["Part 21", "Initial airworthiness", "QCAR 1002/2006", "Initial Airworthiness and Certification of Aircraft, Parts and Appliances: accepts the type certificate of the State of Design, STC, C of A (Form 25), noise certificate (Form 45), Form 1, export C of A (Form 47), repairs, permit to fly (Form 20a/20b), ID plates. QCAA does NOT use the production and design organisation subparts (F, G, J).", "The aircraft owner / operator and the Authority", "21 = the birth certificate (C of A)", "Certification of Aircraft, Parts and Appliances", "M10 p.173"],
  ["Part M", "Continuing airworthiness", "QCAR 1003/2006 Annex I", "Keeping the aircraft and its parts airworthy: maintenance programme, tech log, records, components, Airworthiness Review Certificate (ARC).", "The owner / operator and the aircraft", "M = Maintain the aircraft airworthy", "Continuing Airworthiness", "M10 p.17"],
  ["Part 145", "Continuing airworthiness", "QCAR 1003/2006 Annex II", "Approval of Maintenance Organisations (AMO): facilities, staff, tools, data, certifying staff, CRS, MOE. Qatar Airways: QCAA/AMO/03.", "The maintenance organisation (the workshop / hangar)", "145 = the workshop", "Maintenance Organisation", "M10 p.17"],
- ["Part 66", "Continuing airworthiness", "QCAR 1003/2006 Annex III", "The Aircraft Maintenance Licence (AML): categories A, B1, B2, B3 and C, basic knowledge modules and experience.", "Engineers and technicians (the person)", "66 = my licence", "Certifying Staff - Maintenance", "M10 p.17"],
+ ["Part 66", "Continuing airworthiness", "QCAR 1003/2006 Annex III", "The Aircraft Maintenance Licence (AML): categories A, B1, B2, B2L, B3, L and C (M10 p.29), basic knowledge modules and experience.", "Engineers and technicians (the person)", "66 = my licence", "Certifying Staff - Maintenance", "M10 p.17"],
  ["Part 147", "Continuing airworthiness", "QCAR 1003/2006 Annex IV", "Approval of Maintenance Training Organisations: basic training, type training and exams.", "Training schools", "147 = the school", "Maintenance Training Organisation", "M10 p.17"],
  ["Part CAMO", "Continuing airworthiness", "QCAR 1003/2006 Annex Vc", "Continuing Airworthiness Management Organisation: plans and controls airworthiness, CAME, airworthiness reviews. Qatar Airways: OT/002.", "The CAMO (the airworthiness brain / planner)", "CAMO = the brain that plans", "Continuing Airworthiness Management Organisation", "M10 p.17"],
  ["Part-T", "Continuing airworthiness", "QCAR 1003/2006 Annex Va", "Continuing airworthiness of aircraft registered in a FOREIGN country but used by a Qatar operator.", "Qatar operators using foreign-registered (leased) aircraft", "T = Third country (foreign) aircraft", "Continuing Airworthiness of Aircraft registered in a Foreign Country", "M10 p.17"],
@@ -1334,3 +1334,44 @@ const BANKQ=[
 ["proc", "In the Line Station Manual, which part is \"Inventory Control Procedures\"?", "Part 05", ["Part 01", "Part 02", "Part 03", "Part 04", "Part 06", "Part 07"], "LSM (QTR/TEC/DOC/008)", "Trick: Line = 008, chapter 3 = papers", 1],
 ["proc", "In the Line Station Manual, which part is \"Communication Procedures\"?", "Part 07", ["Part 01", "Part 02", "Part 03", "Part 04", "Part 05", "Part 06"], "LSM (QTR/TEC/DOC/008)", "Trick: Line = 008, chapter 3 = papers", 1]
 ];
+
+// Memory hooks for the 6 weak topics (from the Dec 14 mock board). [key, name, colour, hook, [[fact, where]]]
+const HOOKS=[
+ ["jss","Job, Scope, Sign","#db2777","Job 2-1-3, Scope 3.2.3, Sign 3.2.14. The numbers grow in the same order: my job, what I can sign, how I sign.",
+  [["My job (duties and responsibilities): LAT - Cabin, reports to the Aircraft Maintenance Supervisor - Cabin","TPM Table 2-1-3 Appx-09-15"],
+   ["My scope: B1 Limited - Cabin authorisation, what I CAN sign","TPM 3.2.3 Appx-06"],
+   ["Certification privileges: HOW I must sign (all certifying staff)","TPM 3.2.14"],
+   ["Authorisation system","TPM 3.2.1"]]],
+ ["tor","TOR 12 h / MOR 72 h","#dc2626","TOR 12, MOR 72: tell the company in half a day, tell the authority in 3 days. Keep it 5 years.",
+  [["Raise a TOR in AQD within 12 hours","CAP 1.8, TPM 2.3.1"],
+   ["If it meets the MOR criteria, it goes to the authority within 72 hours","CAP 1.8, CAP 2.8.10"],
+   ["The list of MOR criteria","CAP 2.11.1 Appx-01"],
+   ["MOR criteria at line stations","LSM Appendix A1"],
+   ["Reports stay in AQD for 5 years","CAP 1.8, CAP 2.8.10"],
+   ["GOR = General Occurrence Report","CAP 2.8.10.3.3"],
+   ["The rule: QCAR-004 Occurrence Reporting","M10 p.20"]]],
+ ["bdd","BDD limits","#0d9488","800, 200, 45: more than 800 FH, 200 FC or 45 days, and it waits for the Base (hangar).",
+  [["BDD = Base Deferred Defect: not MDD, ADD or CDD, fix time more than 800 FH / 200 FC / 45 days","TPM 2.4.6 Appx 1"],
+   ["In line: raise an ADD and write \"Qualifies for the BDD\". MOCC / Planning checks it and gives the BDD number","TPM 2.4.6 Appx 1"],
+   ["Notice to crew stays until it is fixed","TPM 2.4.6 Appx 1"],
+   ["Deferred defect system (MDD, ADD, CDD, BDD)","CAP 1.20.1"]]],
+ ["apr","Approval numbers","#2563eb","AMO 03 does the work, OT 002 manages it, MTO 02 trains the people. Part-145 has three passports: Qatar, EASA, UK.",
+  [["Part-145: QCAA/AMO/03, EASA.145.0115, UK.145.01470","MOE"],
+   ["Part-CAMO: OT/002","CAME"],
+   ["Part-147: OT/MTO/02, EASA.147.0073","MTOE"],
+   ["Never say Part-M is an approval. Part-M is the rules, Part-CAMO is the approved organisation","M10 p.23"]]],
+ ["crs","CRS conditions","#7c3aed","Data, Parts, Tools, Place, Cards, Date, AMO, Me. Eight checks, in the same order as the procedure.",
+  [["Data: work done to approved maintenance data, latest revision","MOE 2.16, TPM 2.2.4"],
+   ["Parts: approved parts from Stores with a serviceable label","TPM 2.2.4"],
+   ["Tools: serviceable, calibrated tools and test equipment","TPM 2.2.4"],
+   ["Place: work done in a controlled environment","MOE 2.16, TPM 2.2.4"],
+   ["Cards: task cards signed step by step","TPM 2.2.4"],
+   ["Date, AMO approval number and my authorisation number recorded","TPM 3.2.14"],
+   ["Me: only work I did or supervised, inside my scope","TPM 3.2.14"]]],
+ ["p66","Part-66 categories","#16a34a","Seven: A, B1, B2, B2L, B3, L, C. The B family has four, then L, then C on top.",
+  [["Licence categories: A, B1, B2, B2L, B3, L and C","M10 p.29"],
+   ["Licence age 18, certifying staff 21, valid 5 years (QCAA Form 19)","M10 p.29-46"],
+   ["B1: structure, powerplant, mechanical and electrical systems, avionics needing only simple tests","M10 p.33"],
+   ["B3: piston-engine non-pressurised aeroplanes of 2,000 kg MTOM and below","M10 p.29"]]]
+];
+

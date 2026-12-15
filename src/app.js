@@ -39,7 +39,7 @@ function qMix(p){return [qFirst(p),qNext(p),qForm(p),qRef(p),qWho(p),...qDec(p)]
 let view='home',cur=null,G=null;
 function go(v,arg){view=v;cur=arg||cur;G=null;render();window.scrollTo(0,0)}
 function render(){touchDay();const m=$('#main');
- ({home:vHome,proc:vProc,mission:vMission,sim:vSim,board:vBoard,forms:vForms,exam:vExam,lib:vLib,regs:vRegs,paras:vParas,where:vWhere,man:vMan,defs:vDefs,leg:vLeg,past:vPast})[view](m);
+ ({home:vHome,proc:vProc,mission:vMission,sim:vSim,board:vBoard,forms:vForms,exam:vExam,lib:vLib,regs:vRegs,paras:vParas,where:vWhere,man:vMan,defs:vDefs,leg:vLeg,past:vPast,bank:vBank})[view](m);
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===view||(view==='proc'&&b.dataset.go==='lib')||(view==='mission'&&b.dataset.go==='lib')));}
 
 // ---------- home
@@ -58,6 +58,7 @@ function vHome(m){const r=recommend().slice(0,3),d=daysLeft(),ms=mastery();
   <button class="game" data-go="forms" style="--c:#d97706"><b>🧾 Form Match</b><span>Match every form number to its use.</span></button>
   <button class="game" data-go="past" style="--c:#be123c"><b>🎯 Board Questions</b><span>${PASTQ.length} real questions from past boards. Say it, then check.</span></button>
   <button class="game" data-go="exam" style="--c:#2563eb"><b>🎓 Mock Board</b><span>24 questions: 50% regulation, 50% procedure. Pass 75%.</span></button>
+  <button class="game" data-go="bank" style="--c:#475569"><b>🗂️ Question Bank</b><span>${BANKQ.length} more questions: ICAO, laws, Part 66, 145, M, 21, MEL, AWN, procedures.</span></button>
   <button class="game" data-go="leg" style="--c:#b45309"><b>📜 Legislation (M10)</b><span>Laws, QCARs, Part-66, Part-145, findings. Board tester favourite.</span></button>
   <button class="game" data-go="where" style="--c:#dc2626"><b>📍 Where to Find</b><span>"Where can you find the MDD procedure?" Answer like the board.</span></button>
   <button class="game" data-go="defs" style="--c:#ea580c"><b>❓ What is...?</b><span>Hazard, risk, MDD, CRS... Say the meaning like the board.</span></button>
@@ -243,6 +244,29 @@ function vLeg(m){
  `<div class="trick"><b>Ladder</b>Law 15 of 2002 (the law) &gt; QCARs (hard law: WHAT) &gt; AMC and GM (soft law: HOW) &gt; company manuals (MOE, CAME) &gt; procedures (TPM, CAP).</div><table class="ft">${LEG.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}<br><small>📍 ${esc(l[3])}</small></td></tr>`).join('')}</table>`,legQs)}
 
 
+// ---------- question bank (moved from Board Quiz)
+const BT=Object.fromEntries(BANK_TOPICS.map(t=>[t[0],{name:t[1],col:t[2]}]));
+const bid=r=>{let h=5381;const s=r[0]+':'+r[1];for(let i=0;i<s.length;i++)h=(h*33+s.charCodeAt(i))|0;return 'b'+(h>>>0).toString(36)};
+const BIDS=BANKQ.map(bid);
+function bankPool(t){return BANKQ.map((r,i)=>i).filter(i=>t==='all'||(t==='missed'?S.bm[BIDS[i]]:BANKQ[i][0]===t))}
+function bankWhy(r){return (r[5]?r[5]+' ':'')+'📍 '+r[4]+(r[6]?'':' (page not checked)')}
+function vBank(m){vBank2(m);const r=document.getElementById('kChips'),c=r&&r.querySelector('.pchip.on');if(r&&c)r.scrollLeft=Math.max(0,c.offsetLeft-r.offsetLeft-20)}
+function vBank2(m){
+ if(!S.bm||typeof S.bm!=='object')S.bm={};if(!S.bs||typeof S.bs!=='object')S.bs={};
+ if(!G)G={mode:'quiz',t:'all',qs:null,qi:0,ans:null,ok:0};
+ const nMiss=BIDS.filter(id=>S.bm[id]).length;
+ const tabs=`<div class="tabs"><button class="${G.mode==='quiz'?'on':''}" data-km="quiz">Quiz</button><button class="${G.mode==='learn'?'on':''}" data-km="learn">Learn</button></div>`;
+ const chips=`<div class="pchips row" id="kChips">${[['all','All ('+BANKQ.length+')'],['missed','Missed ('+nMiss+')'],...BANK_TOPICS.map(t=>[t[0],t[1]+' ('+BANKQ.filter(r=>r[0]===t[0]).length+')'])].map(([k,n])=>`<button class="pchip ${G.t===k?'on':''}" data-kt="${k}">${esc(n)}</button>`).join('')}</div>`;
+ const head=`<h2>🗂️ Question Bank</h2>${tabs}${chips}`;
+ const pool=bankPool(G.t);
+ if(G.mode==='learn'){m.innerHTML=head+(pool.length?pool.map(i=>{const r=BANKQ[i];return `<div class="rcard" style="border-left-color:${BT[r[0]].col}"><p><b>${esc(r[1])}</b></p><p>${esc(r[2])}</p>${r[5]?`<p class="rt">💡 ${esc(r[5])}</p>`:''}<p class="rf">📍 ${esc(r[4])}${r[6]?'':' <span class="warn">⚠ page not checked</span>'}</p></div>`}).join(''):'<p class="rf">No missed questions. Well done.</p>');return}
+ if(!pool.length&&!G.qs){m.innerHTML=head+'<p class="rf">No missed questions. Well done.</p>';return}
+ if(!G.qs){const fresh=shuffle(pool.filter(i=>!S.bs[BIDS[i]])),seen=shuffle(pool.filter(i=>S.bs[BIDS[i]]));G.qs=[...fresh,...seen].slice(0,20).map(i=>{const r=BANKQ[i];const q=mk(esc(r[1]),r[2],r[3],bankWhy(r),null);q.bi=i;return q});G.qi=0;G.ok=0;G.ans=null;G.saved=0}
+ if(G.qi>=G.qs.length){if(!G.saved){addXP(G.ok*3);G.saved=1}m.innerHTML=head+`<div class="result"><div class="big">${Math.round(G.ok/G.qs.length*100)}%</div><p>${G.ok} of ${G.qs.length} correct</p></div><div class="ctl"><button class="btn" data-kr="1">↻ New quiz</button></div>`;return}
+ const q=G.qs[G.qi];
+ m.innerHTML=head+`<div class="qn">${G.qi+1} / ${G.qs.length} · ✅ ${G.ok} · ${esc(BT[BANKQ[q.bi][0]].name)}</div><div class="q">${q.q}</div><div class="opts">${q.opts.map((o,k)=>`<button class="opt ${G.ans!==null?(o===q.a?'good':(k===G.ans?'bad':'')):''}" data-ka="${k}" ${G.ans!==null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+ ${G.ans!==null?`<div class="why ${q.opts[G.ans]===q.a?'g':'b'}"><b>${q.opts[G.ans]===q.a?'Correct!':'Not quite.'}</b> ${esc(q.why)}</div><div class="ctl"><button class="btn" id="kNext">Next ▶</button></div>`:''}`}
+
 // ---------- past board questions (self-check drill)
 function vPast(m){
  const groups=[...new Set(PASTQ.map(x=>x[0]))];
@@ -266,6 +290,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,#flip');i
   if(d.pr){G.q=null;G.saved=0;render();return}
   if(d.ps){G.show=true;render();return}
   if(d.pk!==undefined){if(d.pk==='1'){if(!G.rep||!G.rep.has(G.q[G.i]))G.ok++}else{G.again++;G.rep=G.rep||new Set();G.rep.add(G.q[G.i]);G.q.push(G.q[G.i])}G.i++;G.show=false;render();window.scrollTo(0,0);return}}
+ if(view==='bank'&&G){
+  if(d.km){G={mode:d.km,t:G.t,qs:null,qi:0,ans:null,ok:0};render();return}
+  if(d.kt){G={mode:G.mode,t:d.kt,qs:null,qi:0,ans:null,ok:0};render();return}
+  if(d.kr){G.qs=null;render();return}
+  if(d.ka!==undefined&&G.qs&&G.ans===null){G.ans=+d.ka;const q=G.qs[G.qi],id=BIDS[q.bi];S.bs[id]=1;if(q.opts[G.ans]===q.a){G.ok++;delete S.bm[id]}else{S.bm[id]=1;vibrate()}save();render();return}
+  if(t.id==='kNext'){G.qi++;G.ans=null;render();window.scrollTo(0,0);return}}
  if((view==='regs'||view==='paras'||view==='where'||view==='man'||view==='defs'||view==='leg')&&G){const n=(view==='regs'?REGS:view==='paras'?PARAS:view==='man'?manFacts():view==='defs'?DEFS:view==='leg'?LEG:WHERE).length;
   if(d.sm){G={mode:d.sm,i:0,flip:false,qs:null,qi:0,ans:null,ok:0};render();return}
   if(t.id==='flip'){G.flip=!G.flip;render();return}

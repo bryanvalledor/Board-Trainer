@@ -24,6 +24,8 @@ Live site: https://bryanvalledor.github.io/Board-Trainer/
 - `DEFS`: "What is...?" `[term, meaning, where]`
 - `LEG`: Module 10 legislation facts `[question, answer, [3 wrong answers], where]`
 - `PASTQ`: real board questions `[group, question, model answer, where, verified 1/0]`
+- `BANK_TOPICS`: Question Bank topics `[key, name, colour]`
+- `BANKQ`: Question Bank (moved from the old Board Quiz app in v19) `[topic, question, answer, [3+ wrong answers], where, note, checked 1/0]`. `checked 0` means the reference is topic level only and shows "page not checked".
 
 ## How to release a change
 1. Edit `src/data.js` (or `src/app.js`).

@@ -142,7 +142,7 @@ function vHome(m){const d=daysLeft(),pl=plan(),due=dueIds().length,rp=recommend(
   <button class="game" data-go="forms" style="--c:#d97706"><b>🧾 Form Match</b><span>Form numbers and uses.</span></button>
  </div>
  <h2>All procedures</h2><p class="hint">${mastery()}% mastered. Open one, then tap "Test me" to recall the steps.</p>${CATS.map(c=>`<div class="cathead" style="--c:${c[2]}">${c[1]}</div>`+PROCS.filter(p=>p.cat===c[0]).map(p=>card(p)).join('')).join('')}
- <p class="foot">Progress is saved on this device. v20</p>`}
+ <p class="foot">Progress is saved on this device. v21</p>`}
 function card(p){const c=CAT[p.cat];return `<button class="pcard" data-proc="${p.id}" style="--c:${c.col}"><span class="pt">${esc(p.t)}</span><span class="pr">${esc(p.ref)}</span><span class="st">${starStr(stars(p.id))}</span></button>`}
 function vLib(m){m.innerHTML=`<h2>Procedure library</h2>`+CATS.map(c=>`<div class="cathead" style="--c:${c[2]}">${c[1]}</div>`+PROCS.filter(p=>p.cat===c[0]).map(p=>card(p)).join('')).join('')}
 

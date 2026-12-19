@@ -426,10 +426,10 @@ const PROCS=[
   ["Raise an ADD to replace the copy with the original","CS",""],
   ["CAMO Planning issues a work package to place the original","CAMO Planning",""]],
  forms:[["QTR/PLN/026","Aircraft Documents Folder Contents List"]],
- traps:["Section 1 = 6 documents, checked before every departure.","Illegible Section 1 document: raise an ADD."],
- trick:"6-5-3: every flight, Doha, weekly. Section 1 missing = MOCC + TOR + copy + ADD.",
- board:"For a missing Section 1 document I inform MOCC and raise a TOR, a certified true copy from FLYdocs is placed, and I raise an ADD to replace it with the original. CAP 1.11.5.",
- dec:[["How many Section 1 documents?","6","10|5|3",""],
+ traps:["Section 1 = 10 documents on the real form (3 permanent + 7 renewable), not 6.","The form adds: a signed true copy goes on board with a Technical Log entry.","Illegible Section 1 document: raise an ADD."],
+ trick:"Section 1 = 3 + 7 = 10 (memory aid: the aircraft RAN, then A Radio In Cabin Really Annoys Us). Section 1 missing = MOCC + TOR + copy + ADD.",
+ board:"For a missing Section 1 document I inform MOCC and raise a TOR, a certified true copy from FLYdocs is placed with a Tech Log entry, and I raise an ADD to replace it with the original. CAP 1.11.5.",
+ dec:[["How many Section 1 documents are on the real folder list?","10 (3 permanent + 7 renewable)","6|5|14",""],
   ["Which is Section 1?","Radio Station Licence","Weight and Balance Report|Fuel Credit Card|BRAKE-OFF placard",""],
   ["Who makes the certified true copy?","Line Maintenance Duty Shift Manager or MOCC Duty Manager","The captain|Stores|The QCAA",""]]},
 
@@ -512,7 +512,7 @@ const BOARD=[
  ["TOR / MOR / GOR / VIR","CAP 1.8, CAP 2.8.10","TOR 12 h, MOR 72 h, AQD 5 years. GOR = General Occurrence Report.","12 tell, 72 authority"],
  ["Maintenance Programme Variation","CAP 1.2.2","Temporary interval change, limits in AMP Section 1, trial max 50 FH.","Vary the interval"],
  ["Technical Log Book","CAP 1.1.1","4 copies, block letters, MAREP, VOID rules.","White Yellow Blue White"],
- ["Documents carried on board","CAP 1.11.5","Folder QTR/PLN/026: Section 1 (6), 2 (5), 3 (3).","6-5-3"],
+ ["Documents carried on board","CAP 1.11.5","Folder QTR/PLN/026: Section 1 = QCAR mandatory, 3 permanent + 7 renewable. Section 2 = QR operational. Section 3 = QR maintenance items the LAE replenishes.","3 + 7 = 10 (RAN)"],
  ["Quality Notices","TPM 3.3.1, LSM 3.7","From Compliance and Safety. Implementation mandatory.","Q goes with C"],
  ["Shift / task handover","TPM 2.3.5","Record, sign, open entry, tell. Form QTR/MNT/706.","Stop, Sign, Open, Tell"],
  ["Technical Notices","CAP 1.9.13","From Engineering: safety/mandatory, advice, information.","T goes with E"]
@@ -848,7 +848,7 @@ const PASTQ=[
  ["Situations","Fuel spillage precautions?","Stop the work, no ignition sources, tell the fire service, clean up. Raise a TOR if the spill is large (more than 6 feet).","TPM 2.7 ground handling",0],
  ["Situations","Towing procedure reference?","TPM 2.7.3.","TPM 2.7.3",0],
  ["Situations","Damage found on the aircraft: new or old? What do you do?","Check the ADBC (Aircraft Damage chart) for existing damage. If it is new or bigger, assess it per the SRM, record it, and raise a TOR if needed.","CAP 1.11.6",1],
- ["Situations","Documents on board: where and which sections?","CAP 1.11.5 (QTR/PLN/026), LSM 3.9. Remember 6-5-3: Section 1 every flight, Section 2 Doha, Section 3 weekly. If a Section 1 document is missing: CAP 1.11.5.3.4.","CAP 1.11.5",1]
+ ["Situations","Documents on board: where and which sections?","CAP 1.11.5 (QTR/PLN/026), LSM 3.9. Section 1 = QCAR mandatory: 3 permanent (C of R, C of A, Noise) and 7 renewable (ARC, Radio Station Licence, Certificate of Insurance, Part CAMO certificate Form 14, P-RNAV approval, AOC, UAE GCAA insurance). Section 2 = QR operational documents. Section 3 = QR maintenance items the LAE replenishes. If a Section 1 document is missing: CAP 1.11.5.3.4.","CAP 1.11.5",1]
 ];
 
 // ---------- Question Bank (moved from Board Quiz, Dec 2026): [topic, question, answer, [wrong answers], where, note, ref checked 1/0]
@@ -1072,7 +1072,7 @@ const BANKQ=[
 ["proc", "Safety critical maintenance tasks are separated by at least:", "One flight cycle", ["One day", "Two shifts", "One A-check"], "Company procedures (CAP / TPM)", "", 0],
 ["proc", "How many tool tokens does each mechanic or engineer get?", "6", ["4", "8", "10"], "Company procedures (CAP / TPM)", "", 0],
 ["proc", "Removed components in heavy maintenance have a holding card with:", "A solid colour frame", ["A lined colour frame", "No frame", "A red frame"], "TPM 2.2.8 (HM Return to Service)", "Light maintenance uses a lined frame.", 1],
-["proc", "Documents folder Section 3 (maintenance documents and placards) is checked:", "At the weekly check", ["Before every departure", "At the C-check", "Monthly"], "CAP 1.11.5 (Documents carried on board), LSM 3.9", "Trick: 6-5-3: every flight 6, Doha 5, weekly 3", 1],
+["proc", "On the folder list, Section 3 items (tags, One-Off forms, placards) are:", "Replenished by the LAE as they are used", ["Renewed by the QCAA every year", "Kept only at Doha", "Changed only at the C-check"], "CAP 1.11.5 (QTR/PLN/026 folder list)", "Section 3 = QR maintenance items.", 1],
 ["proc", "How many \"DO NOT USE THIS SEAT\" placards are in the folder?", "2", ["1", "3", "4"], "Company procedures (CAP / TPM)", "", 0],
 ["proc", "Which is a mandatory document on board?", "Noise Certificate", ["Weight and balance report", "Transit check sheet", "Fuel carnet card"], "Company procedures (CAP / TPM)", "", 0],
 ["proc", "Cabin fluid spillage: the re-inspection ADD is due within:", "14 days", ["3 days", "30 days", "120 days"], "Company procedures (CAP / TPM)", "", 0],
@@ -1268,12 +1268,12 @@ const BANKQ=[
 ["proc", "Is a CRS needed for a VOID entry in the TLB?", "No", ["Yes, always", "Only at Doha", "Only for MEL items"], "CAP 1.1.1 (Technical Log Book and Deferrals)", "Trick: White, Yellow, Blue, White = Records, Deferral, Station, Stays. RED = MEL, YELLOW = DD", 1],
 ["proc", "Who is accountable for the ETOPS procedure?", "VP-E", ["VP-CM", "SMBM", "MOCC Duty Manager"], "CAP 1.9.10 (ETOPS Procedure), LSM 3.5", "", 1],
 ["proc", "Who develops the ETOPS procedure and gets ETOPS approval with Flight Operations?", "EM-REL (Engineering Manager - Reliability)", ["VP-CM", "The planner", "Stores"], "CAP 1.9.10 (ETOPS Procedure), LSM 3.5", "", 1],
-["proc", "Section 1 documents are checked:", "For presence before every departure (part of the pre-flight check)", ["Only at the weekly check", "Only at Doha", "Only at the C-check"], "CAP 1.11.5 (Documents carried on board), LSM 3.9", "Trick: 6-5-3: every flight 6, Doha 5, weekly 3", 1],
-["proc", "Section 2 documents are checked:", "During the pre-flight check before departure from Doha only", ["Before every departure", "At the C-check only", "Never"], "CAP 1.11.5 (Documents carried on board), LSM 3.9", "Trick: 6-5-3: every flight 6, Doha 5, weekly 3", 1],
-["proc", "Section 3 documents and placards are checked:", "During the weekly check", ["Before every departure", "Only at Doha pre-flight", "At the A-check"], "CAP 1.11.5 (Documents carried on board), LSM 3.9", "Trick: 6-5-3: every flight 6, Doha 5, weekly 3", 1],
+["proc", "How many Section 1 documents are on the real folder list?", "10 (3 permanent + 7 renewable)", ["6", "5", "14"], "CAP 1.11.5 (QTR/PLN/026 folder list)", "Memory aid: RAN = the 3 permanent (Registration, Airworthiness, Noise). A Radio In Cabin Really Annoys Us = the 7 renewable.", 1],
+["proc", "Which Section 1 certificates are permanent (no expiry)?", "C of R, C of A and Noise Certificate", ["ARC, Radio Station Licence and Certificate of Insurance", "C of A, ARC and AOC", "C of R, ARC and Noise Certificate"], "CAP 1.11.5 (QTR/PLN/026 folder list)", "Memory aid: RAN = the 3 permanent (Registration, Airworthiness, Noise). A Radio In Cabin Really Annoys Us = the 7 renewable.", 1],
+["proc", "Which Section 1 documents may be a copy, not the original?", "AOC, RNAV approval, Part CAMO certificate and the insurance certificates", ["C of R and C of A", "Noise Certificate and ARC", "Radio Station Licence and C of A"], "CAP 1.11.5 (QTR/PLN/026 folder list)", "Memory aid: 3 insurances and 3 approvals can be copies. A missing original: signed true copy + Tech Log entry.", 1],
 ["proc", "A missing CRS replaced by a certified true copy stays on board:", "Until the next applicable maintenance event", ["For 72 hours", "For 30 days", "Until the next flight"], "CAP 1.11.5 (Documents carried on board), LSM 3.9", "", 1],
 ["proc", "The Fuel Credit Card is found expired. Certifying staff:", "Raise an ADD; MOCC informs Fuel OCC", ["Ignore it", "Raise a TOR only", "Ground the aircraft"], "CAP 1.11.5 (Documents carried on board), LSM 3.9", "", 1],
-["proc", "Which is on the flight crew iPad, not in the paper folder?", "QCAA Form-14 (Part CAMO certificate)", ["Certificate of Registration", "Noise Certificate", "Radio Station Licence"], "The Reviewer, ch. 11. Documents on Board (CAP 1.11.5)", "", 1],
+["proc", "Where is the AOC kept, per the folder list?", "In the EFB / LPC document library / company iPads", ["In Section 3 of the folder", "At Stores", "With the Captain's licence"], "CAP 1.11.5 (QTR/PLN/026 folder list)", "", 1],
 ["proc", "Placard 3c INOPERATIVE (MEL InOp) is form:", "QTR/MNT/005", ["QTR/MNT/686", "QTR/MNT/007", "QTR/MNT/008"], "QTR/MNT/005", "", 1],
 ["proc", "Cargo compartment damage label is form:", "QTR/MNT/686", ["QTR/MNT/005", "QTR/MNT/072", "QTR/PLN/026"], "QTR/MNT/686", "", 1],
 ["proc", "Certifying staff releasing an aircraft must ensure the documents are:", "Available and legible on board before departure", ["Emailed to MOCC", "Signed by the captain", "Scanned to AMOS"], "The Reviewer, ch. 11. Documents on Board (CAP 1.11.5)", "", 1],
@@ -1623,7 +1623,7 @@ function vHome(m){const d=daysLeft(),pl=plan(),due=dueIds().length,rp=recommend(
   <button class="game" data-go="forms" style="--c:#d97706"><b>🧾 Form Match</b><span>Form numbers and uses.</span></button>
  </div>
  <h2>All procedures</h2><p class="hint">${mastery()}% mastered. Open one, then tap "Test me" to recall the steps.</p>${CATS.map(c=>`<div class="cathead" style="--c:${c[2]}">${c[1]}</div>`+PROCS.filter(p=>p.cat===c[0]).map(p=>card(p)).join('')).join('')}
- <p class="foot">Progress is saved on this device. v20</p>`}
+ <p class="foot">Progress is saved on this device. v21</p>`}
 function card(p){const c=CAT[p.cat];return `<button class="pcard" data-proc="${p.id}" style="--c:${c.col}"><span class="pt">${esc(p.t)}</span><span class="pr">${esc(p.ref)}</span><span class="st">${starStr(stars(p.id))}</span></button>`}
 function vLib(m){m.innerHTML=`<h2>Procedure library</h2>`+CATS.map(c=>`<div class="cathead" style="--c:${c[2]}">${c[1]}</div>`+PROCS.filter(p=>p.cat===c[0]).map(p=>card(p)).join('')).join('')}
 
